@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Package Builder Wireframe (Mobile) — Sri Lanka Travel Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22b4e9',
+        'on-primary': '#0F172A',
+        'secondary': '#f0783b',
+        'on-secondary': '#0F172A',
+        'whatsapp': '#16A34A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-card': '#F8FAFC',
+        'on-surface-card': '#0F172A',
+        'border': '#E2E8F0',
+        'muted': '#64748B',
+        'status-available-bg': '#DCFCE7',
+        'status-available-text': '#166534',
+        'status-booked-bg': '#FEE2E2',
+        'status-booked-text': '#991B1B',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border">
+    <div class="px-md h-[64px] flex items-center justify-between gap-sm">
+      <a href="#" class="flex items-center gap-xs shrink-0">
+        <div class="w-8 h-8 rounded border border-dashed border-border bg-surface-card flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface text-[18px]">explore</span>
+        </div>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">CEYLON TRAILS</span>
+      </a>
+
+      <div class="flex items-center gap-xs shrink-0">
+        <div class="inline-flex items-center rounded-full border border-border bg-surface-card p-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="m-lang-en" onclick="setLang(&#39;en&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change" data-design-text-token="label-sm">EN</button>
+          <button type="button" id="m-lang-si" onclick="setLang(&#39;si&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">සිං</button>
+        </div>
+
+        <label for="m-currency-select" class="sr-only">Currency</label>
+        <select id="m-currency-select" onchange="setCurrency(this.value)" class="rounded border border-border bg-surface-card text-on-surface font-label text-label-sm px-sm py-xs focus:border-primary focus:ring-0">
+          <option value="LKR" selected>LKR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" id="menu-toggle-btn" class="w-9 h-9 rounded border border-border bg-surface-card flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden border-t border-border bg-surface-card px-md py-md flex-col gap-sm">
+      <a href="#" class="font-label text-label-md text-on-surface py-xs" data-design-text-token="label-md">Packages</a>
+      <a href="#" aria-current="page" class="font-label text-label-md text-on-surface underline decoration-primary py-xs" data-design-text-token="label-md">Build a Trip</a>
+      <a href="#" class="font-label text-label-md text-on-surface py-xs" data-design-text-token="label-md">Rent a Ride</a>
+      <a href="#" class="font-label text-label-md text-on-surface py-xs" data-design-text-token="label-md">Our Fleet</a>
+    </nav>
+  </header>
+
+  <!-- Top Progress Indicator (Steps 1 to 5) -->
+  <div class="bg-surface-card border-b border-border px-md py-sm">
+    <div class="flex items-center justify-between gap-xs mb-xs">
+      <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Custom Trip Builder</span>
+      <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Steps 1–5</span>
+    </div>
+    <div class="grid grid-cols-5 gap-xs" aria-label="Step progress">
+      <a href="#step-1" class="flex flex-col gap-xs">
+        <div class="h-1.5 rounded-full bg-primary"></div>
+        <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">1. Route</span>
+      </a>
+      <a href="#step-2" class="flex flex-col gap-xs">
+        <div class="h-1.5 rounded-full bg-primary"></div>
+        <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">2. Dates</span>
+      </a>
+      <a href="#step-3" class="flex flex-col gap-xs">
+        <div class="h-1.5 rounded-full bg-primary"></div>
+        <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">3. Ride</span>
+      </a>
+      <a href="#step-4" class="flex flex-col gap-xs">
+        <div class="h-1.5 rounded-full bg-border"></div>
+        <span class="font-label text-label-sm text-muted text-center" data-design-text-token="label-sm">4. Stay</span>
+      </a>
+      <a href="#step-5" class="flex flex-col gap-xs">
+        <div class="h-1.5 rounded-full bg-border"></div>
+        <span class="font-label text-label-sm text-muted text-center" data-design-text-token="label-sm">5. Extras</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Single-Column Vertical Flow -->
+  <main class="flex-1 px-md py-lg flex flex-col gap-lg">
+
+    <div class="flex flex-col gap-xs">
+      <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+        Build Your Custom Trip
+      </h1>
+      <p class="font-body text-body-md text-muted text-pretty" data-design-text-token="body-md">
+        Configure each step below—your estimate updates live in the bottom bar.
+      </p>
+    </div>
+
+    <!-- STEP 1: Route & Stops -->
+    <section id="step-1" class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">1</span>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Route &amp; Stops</h2>
+      </div>
+
+      <!-- Segmented Toggle -->
+      <div class="grid grid-cols-2 rounded border border-border bg-surface p-xs" role="group" aria-label="Route mode">
+        <button type="button" id="m-mode-fixed" onclick="setRouteMode(&#39;fixed&#39;)" class="rounded py-xs font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">Fixed Route</button>
+        <button type="button" id="m-mode-custom" onclick="setRouteMode(&#39;custom&#39;)" class="rounded py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Custom Stops</button>
+      </div>
+
+      <!-- Destination Tags -->
+      <div class="flex flex-wrap items-center gap-xs">
+        <button type="button" onclick="toggleStop(this)" data-selected="true" class="m-stop-tag rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">check</span>Colombo
+        </button>
+        <button type="button" onclick="toggleStop(this)" data-selected="true" class="m-stop-tag rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">check</span>Kandy
+        </button>
+        <button type="button" onclick="toggleStop(this)" data-selected="true" class="m-stop-tag rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">check</span>Ella
+        </button>
+        <button type="button" onclick="toggleStop(this)" data-selected="false" class="m-stop-tag rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">add</span>Sigiriya
+        </button>
+        <button type="button" onclick="toggleStop(this)" data-selected="false" class="m-stop-tag rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">add</span>Yala
+        </button>
+        <button type="button" onclick="toggleStop(this)" data-selected="false" class="m-stop-tag rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]">add</span>Mirissa
+        </button>
+      </div>
+
+      <!-- Compact 2D Fallback Mini Map Strip -->
+      <div class="rounded border border-dashed border-border bg-surface p-sm flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0">map</span>
+          <span id="m-route-text" class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Colombo → Kandy → Ella</span>
+        </div>
+        <span id="m-route-km" class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">280 km</span>
+      </div>
+    </section>
+
+    <!-- STEP 2: Dates & Travelers -->
+    <section id="step-2" class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">2</span>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dates &amp; Travelers</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="m-start-date" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Start Date</label>
+          <input id="m-start-date" type="date" value="2026-12-15" onchange="recalc()" class="w-full rounded border border-border bg-surface px-sm py-sm font-label text-label-sm text-on-surface focus:border-primary focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="m-end-date" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">End Date</label>
+          <input id="m-end-date" type="date" value="2026-12-18" onchange="recalc()" class="w-full rounded border border-border bg-surface px-sm py-sm font-label text-label-sm text-on-surface focus:border-primary focus:ring-0">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <div class="rounded border border-border bg-surface px-sm py-sm flex items-center justify-between gap-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Adults</span>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" onclick="stepCount(&#39;adults&#39;, -1)" aria-label="Decrease adults" class="w-6 h-6 rounded border border-border bg-surface-card font-label text-label-sm">-</button>
+            <span id="m-adults" class="font-label text-label-md tabular-nums w-4 text-center" data-design-text-token="label-md">2</span>
+            <button type="button" onclick="stepCount(&#39;adults&#39;, 1)" aria-label="Increase adults" class="w-6 h-6 rounded border border-border bg-surface-card font-label text-label-sm">+</button>
+          </div>
+        </div>
+        <div class="rounded border border-border bg-surface px-sm py-sm flex items-center justify-between gap-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Children</span>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" onclick="stepCount(&#39;children&#39;, -1)" aria-label="Decrease children" class="w-6 h-6 rounded border border-border bg-surface-card font-label text-label-sm">-</button>
+            <span id="m-children" class="font-label text-label-md tabular-nums w-4 text-center" data-design-text-token="label-md">0</span>
+            <button type="button" onclick="stepCount(&#39;children&#39;, 1)" aria-label="Increase children" class="w-6 h-6 rounded border border-border bg-surface-card font-label text-label-sm">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Vehicle Selection (Car, KDH Van, Bus) -->
+    <section id="step-3" class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">3</span>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Vehicle (With Driver)</h2>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <label onclick="selectVehicle(&#39;sedan&#39;, 14500)" class="m-veh-card cursor-pointer rounded border border-border bg-surface p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-vehicle" value="sedan" class="text-primary focus:ring-0">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sedan Car (1–3 pax)</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">3 Seats • 2 Bags</span>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">LKR 14,500/d</span>
+        </label>
+
+        <label onclick="selectVehicle(&#39;kdh&#39;, 22000)" class="m-veh-card cursor-pointer rounded border-2 border-primary bg-surface p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-vehicle" value="kdh" checked class="text-primary focus:ring-0">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">KDH Van (4–9 pax)</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">9 Seats • 6 Bags</span>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">LKR 22,000/d</span>
+        </label>
+
+        <label onclick="selectVehicle(&#39;rosa&#39;, 38000)" class="m-veh-card cursor-pointer rounded border border-border bg-surface p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-vehicle" value="rosa" class="text-primary focus:ring-0">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Rosa Bus (10–25 pax)</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">25 Seats • 18 Bags</span>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">LKR 38,000/d</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 4: Accommodation -->
+    <section id="step-4" class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">4</span>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Accommodation</h2>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <div onclick="selectStay(&#39;curated&#39;)" class="m-stay-card cursor-pointer rounded border-2 border-primary bg-surface p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-stay" value="curated" checked class="text-primary focus:ring-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Agency Curated Stay</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-xs pl-lg">
+            <button type="button" onclick="event.stopPropagation(); selectTier(12000, this)" class="m-tier rounded-full border border-border bg-surface-card px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">Budget</button>
+            <button type="button" onclick="event.stopPropagation(); selectTier(18000, this)" class="m-tier rounded-full border border-primary bg-primary text-on-primary px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">Mid-Range</button>
+            <button type="button" onclick="event.stopPropagation(); selectTier(35000, this)" class="m-tier rounded-full border border-border bg-surface-card px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">Luxury</button>
+          </div>
+        </div>
+
+        <div onclick="selectStay(&#39;partner&#39;)" class="m-stay-card cursor-pointer rounded border border-border bg-surface p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-stay" value="partner" class="text-primary focus:ring-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Select Partner Hotel</span>
+          </div>
+          <select onclick="event.stopPropagation()" aria-label="Partner Hotel" class="w-full rounded border border-border bg-surface-card px-sm py-xs font-label text-label-sm text-on-surface focus:border-primary focus:ring-0">
+            <option>98 Acres Resort — Ella</option>
+            <option>Heritance Kandalama</option>
+            <option>Jetwing Lighthouse — Galle</option>
+          </select>
+        </div>
+
+        <div onclick="selectStay(&#39;byo&#39;)" class="m-stay-card cursor-pointer rounded border border-border bg-surface p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <input type="radio" name="m-stay" value="byo" class="text-primary focus:ring-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">I&#39;ll arrange my own stay</span>
+          </div>
+          <span class="rounded-full bg-status-available-bg text-status-available-text px-sm py-xs font-label text-label-sm shrink-0" data-design-text-token="label-sm">Deducts stay</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: Utilities & Add-ons -->
+    <section id="step-5" class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">5</span>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Utilities &amp; Add-ons</h2>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <label class="rounded border border-border bg-surface p-md flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tour Guide</span>
+            <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">+LKR 15,000</span>
+          </div>
+          <input type="checkbox" checked onchange="recalc()" data-addon="15000" class="m-addon sr-only peer">
+          <div class="w-11 h-6 rounded-full bg-border peer-checked:bg-primary relative transition-colors after:content-[&#39;&#39;] after:absolute after:top-xs after:left-xs after:w-4 after:h-4 after:rounded-full after:bg-surface after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <label class="rounded border border-border bg-surface p-md flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Meals Included</span>
+            <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">+LKR 12,000</span>
+          </div>
+          <input type="checkbox" onchange="recalc()" data-addon="12000" class="m-addon sr-only peer">
+          <div class="w-11 h-6 rounded-full bg-border peer-checked:bg-primary relative transition-colors after:content-[&#39;&#39;] after:absolute after:top-xs after:left-xs after:w-4 after:h-4 after:rounded-full after:bg-surface after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <label class="rounded border border-border bg-surface p-md flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Safari / Activity Tickets</span>
+            <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">+LKR 18,000</span>
+          </div>
+          <input type="checkbox" onchange="recalc()" data-addon="18000" class="m-addon sr-only peer">
+          <div class="w-11 h-6 rounded-full bg-border peer-checked:bg-primary relative transition-colors after:content-[&#39;&#39;] after:absolute after:top-xs after:left-xs after:w-4 after:h-4 after:rounded-full after:bg-surface after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <label class="rounded border border-border bg-surface p-md flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Airport Pickup</span>
+            <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">+LKR 10,000</span>
+          </div>
+          <input type="checkbox" checked onchange="recalc()" data-addon="10000" class="m-addon sr-only peer">
+          <div class="w-11 h-6 rounded-full bg-border peer-checked:bg-primary relative transition-colors after:content-[&#39;&#39;] after:absolute after:top-xs after:left-xs after:w-4 after:h-4 after:rounded-full after:bg-surface after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <label class="rounded border border-border bg-surface p-md flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Photographer</span>
+            <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">+LKR 20,000</span>
+          </div>
+          <input type="checkbox" onchange="recalc()" data-addon="20000" class="m-addon sr-only peer">
+          <div class="w-11 h-6 rounded-full bg-border peer-checked:bg-primary relative transition-colors after:content-[&#39;&#39;] after:absolute after:top-xs after:left-xs after:w-4 after:h-4 after:rounded-full after:bg-surface after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Sticky Bottom Price Bar -->
+  <div class="sticky bottom-0 z-40 bg-surface border-t border-border shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+    <!-- Expandable Breakdown Drawer -->
+    <div id="breakdown-drawer" class="hidden border-b border-border bg-surface-card px-md py-md flex-col gap-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Route &amp; Vehicle</span>
+        <span id="m-sub-vehicle" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">LKR 66,000</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Accommodation</span>
+        <span id="m-sub-stay" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">LKR 54,000</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Utilities &amp; Add-ons</span>
+        <span id="m-sub-addons" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">LKR 25,000</span>
+      </div>
+    </div>
+
+    <!-- Bottom Bar Row -->
+    <div class="px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <span id="m-total" class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 145,000</span>
+        <button type="button" onclick="toggleBreakdown()" class="self-start font-label text-label-sm text-on-surface underline decoration-primary" data-design-text-token="label-sm">
+          View Breakdown
+        </button>
+      </div>
+      <a href="#whatsapp-quote" class="inline-flex items-center justify-center gap-xs rounded bg-whatsapp text-on-surface font-label text-label-md px-md py-sm shrink-0" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-[18px]">chat</span>
+        Send to WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const mState = {
+      currency: "LKR",
+      adults: 2,
+      children: 0,
+      vehicleDaily: 22000,
+      stayMode: "curated",
+      stayNightly: 18000,
+      nights: 3
+    };
+    const RATES = { LKR: 1, USD: 0.0033, EUR: 0.0031 };
+
+    function fmt(lkr) {
+      if (mState.currency === "LKR") return "LKR " + lkr.toLocaleString("en-US");
+      return mState.currency + " " + Math.round(lkr * RATES[mState.currency]).toLocaleString("en-US");
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const btn = document.getElementById("menu-toggle-btn");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      menu.classList.toggle("flex", isHidden);
+      btn.setAttribute("aria-expanded", String(isHidden));
+    }
+
+    function toggleBreakdown() {
+      const drawer = document.getElementById("breakdown-drawer");
+      const isHidden = drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !isHidden);
+      drawer.classList.toggle("flex", isHidden);
+    }
+
+    function setLang(lang) {
+      const enBtn = document.getElementById("m-lang-en");
+      const siBtn = document.getElementById("m-lang-si");
+      enBtn.className = lang === "en"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change";
+      siBtn.className = lang === "si"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change";
+    }
+
+    function setRouteMode(mode) {
+      document.getElementById("m-mode-fixed").className = mode === "fixed"
+        ? "rounded py-xs font-label text-label-sm bg-primary text-on-primary"
+        : "rounded py-xs font-label text-label-sm text-muted";
+      document.getElementById("m-mode-custom").className = mode === "custom"
+        ? "rounded py-xs font-label text-label-sm bg-primary text-on-primary"
+        : "rounded py-xs font-label text-label-sm text-muted";
+    }
+
+    function toggleStop(btn) {
+      const selected = btn.getAttribute("data-selected") === "true";
+      btn.setAttribute("data-selected", selected ? "false" : "true");
+      const icon = btn.querySelector(".material-symbols-outlined");
+      if (!selected) {
+        btn.className = "m-stop-tag rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm inline-flex items-center gap-xs";
+        icon.textContent = "check";
+      } else {
+        btn.className = "m-stop-tag rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm inline-flex items-center gap-xs";
+        icon.textContent = "add";
+      }
+      const active = Array.from(document.querySelectorAll(".m-stop-tag[data-selected='true']")).map(
+        (el) => el.textContent.replace("check", "").trim()
+      );
+      document.getElementById("m-route-text").textContent = active.length ? active.join(" → ") : "Select stops";
+      document.getElementById("m-route-km").textContent = (active.length * 93) + " km";
+    }
+
+    function stepCount(type, delta) {
+      if (type === "adults") {
+        mState.adults = Math.max(1, mState.adults + delta);
+        document.getElementById("m-adults").textContent = mState.adults;
+      } else {
+        mState.children = Math.max(0, mState.children + delta);
+        document.getElementById("m-children").textContent = mState.children;
+      }
+      recalc();
+    }
+
+    function selectVehicle(id, rate) {
+      mState.vehicleDaily = rate;
+      document.querySelectorAll(".m-veh-card").forEach((card) => {
+        const val = card.querySelector("input").value;
+        card.className = val === id
+          ? "m-veh-card cursor-pointer rounded border-2 border-primary bg-surface p-md flex items-center justify-between gap-sm"
+          : "m-veh-card cursor-pointer rounded border border-border bg-surface p-md flex items-center justify-between gap-sm";
+      });
+      recalc();
+    }
+
+    function selectStay(mode) {
+      mState.stayMode = mode;
+      if (mode === "partner") mState.stayNightly = 24000;
+      if (mode === "byo") mState.stayNightly = 0;
+      if (mode === "curated") mState.stayNightly = 18000;
+      document.querySelectorAll(".m-stay-card").forEach((card) => {
+        const input = card.querySelector("input[name='m-stay']");
+        if (input.value === mode) {
+          input.checked = true;
+          card.className = card.className.replace("border border-border", "border-2 border-primary");
+        } else {
+          card.className = card.className.replace("border-2 border-primary", "border border-border");
+        }
+      });
+      recalc();
+    }
+
+    function selectTier(rate, btn) {
+      selectStay("curated");
+      mState.stayNightly = rate;
+      document.querySelectorAll(".m-tier").forEach((p) => {
+        p.className = "m-tier rounded-full border border-border bg-surface-card px-sm py-xs font-label text-label-sm";
+      });
+      btn.className = "m-tier rounded-full border border-primary bg-primary text-on-primary px-sm py-xs font-label text-label-sm";
+      recalc();
+    }
+
+    function setCurrency(curr) {
+      mState.currency = curr;
+      recalc();
+    }
+
+    function recalc() {
+      const s = new Date(document.getElementById("m-start-date").value);
+      const e = new Date(document.getElementById("m-end-date").value);
+      const diff = Math.round((e - s) / (1000 * 60 * 60 * 24));
+      mState.nights = diff > 0 ? diff : 3;
+
+      const vSub = mState.vehicleDaily * mState.nights;
+      const sSub = mState.stayMode === "byo" ? 0 : mState.stayNightly * mState.nights;
+      let aSub = 0;
+      document.querySelectorAll(".m-addon:checked").forEach((el) => {
+        aSub += Number(el.getAttribute("data-addon"));
+      });
+      const total = vSub + sSub + aSub;
+
+      document.getElementById("m-sub-vehicle").textContent = fmt(vSub);
+      document.getElementById("m-sub-stay").textContent = sSub === 0 ? "Deducted (BYO)" : fmt(sSub);
+      document.getElementById("m-sub-addons").textContent = fmt(aSub);
+      document.getElementById("m-total").textContent = fmt(total);
+    }
+  </script>
+
+
+</body></html>

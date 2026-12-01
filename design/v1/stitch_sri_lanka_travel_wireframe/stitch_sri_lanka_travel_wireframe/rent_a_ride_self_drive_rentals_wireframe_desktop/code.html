@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent a Ride — Self-Drive Rentals Wireframe — Sri Lanka Travel Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22b4e9',
+        'on-primary': '#0F172A',
+        'secondary': '#f0783b',
+        'on-secondary': '#0F172A',
+        'whatsapp': '#16A34A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-card': '#F8FAFC',
+        'on-surface-card': '#0F172A',
+        'border': '#E2E8F0',
+        'muted': '#64748B',
+        'status-available-bg': '#DCFCE7',
+        'status-available-text': '#166534',
+        'status-booked-bg': '#FEE2E2',
+        'status-booked-text': '#991B1B',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Top Navigation Bar (72px height) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border h-[72px] flex items-center">
+    <div class="w-full max-w-[1280px] mx-auto px-lg flex items-center justify-between gap-lg">
+      <a href="#" class="flex items-center gap-sm shrink-0">
+        <div class="w-9 h-9 rounded border border-dashed border-border bg-surface-card flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface text-[20px]">explore</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface leading-none" data-design-text-token="label-md">CEYLON TRAILS</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Wireframe Logo</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-xl">
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Packages</a>
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Build a Trip</a>
+        <a href="#" aria-current="page" class="font-label text-label-md text-on-surface underline decoration-secondary underline-offset-8" data-design-text-token="label-md">Rent a Ride</a>
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Our Fleet</a>
+      </nav>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="inline-flex items-center rounded-full border border-border bg-surface-card p-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">EN</button>
+          <button type="button" id="lang-si" onclick="setLang(&#39;si&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">සිං</button>
+        </div>
+
+        <label for="header-currency" class="sr-only">Currency</label>
+        <select id="header-currency" class="rounded border border-border bg-surface-card text-on-surface font-label text-label-sm px-sm py-sm focus:border-primary focus:ring-0">
+          <option value="LKR" selected>LKR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <a href="#" class="inline-flex items-center justify-center rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90" data-design-text-token="label-md">
+          Plan My Trip
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (with right padding on xl when slide-over drawer is open) -->
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-lg py-xl pr-lg xl:pr-[404px]">
+
+    <!-- Page Header -->
+    <div class="mb-lg flex flex-col gap-xs">
+      <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Screen 3 • Self-Drive Rentals Wireframe</span>
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+        Rent a Ride — Scooters &amp; Tuk-Tuks
+      </h1>
+      <p class="font-body text-body-md text-muted max-w-prose" data-design-text-token="body-md">
+        Check live date availability across Sri Lanka and reserve your scooter or tuk-tuk via WhatsApp.
+      </p>
+    </div>
+
+    <!-- 2. Horizontal Availability Filter Bar Card -->
+    <section aria-label="Availability filter" class="rounded-md border border-border bg-surface-card p-md mb-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-end">
+        <div class="md:col-span-2 flex flex-col gap-xs">
+          <label for="pickup-date" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Pickup Date</label>
+          <input id="pickup-date" type="date" value="2026-12-15" onchange="updateDays()" class="w-full rounded border border-border bg-surface px-sm py-sm font-label text-label-sm text-on-surface focus:border-secondary focus:ring-0">
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-xs">
+          <label for="return-date" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Return Date</label>
+          <input id="return-date" type="date" value="2026-12-19" onchange="updateDays()" class="w-full rounded border border-border bg-surface px-sm py-sm font-label text-label-sm text-on-surface focus:border-secondary focus:ring-0">
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-xs">
+          <label for="pickup-loc" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Pickup Location</label>
+          <select id="pickup-loc" onchange="updateLocation(this.value)" class="w-full rounded border border-border bg-surface px-sm py-sm font-label text-label-sm text-on-surface focus:border-secondary focus:ring-0">
+            <option value="Colombo" selected>Colombo</option>
+            <option value="Galle">Galle</option>
+            <option value="Mirissa">Mirissa</option>
+            <option value="Ella">Ella</option>
+            <option value="Kandy">Kandy</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Vehicle Type</span>
+          <div class="grid grid-cols-3 rounded border border-border bg-surface p-xs" role="group" aria-label="Vehicle type filter">
+            <button type="button" onclick="filterType(&#39;all&#39;)" id="f-all" class="rounded py-xs font-label text-label-sm bg-secondary text-on-secondary" data-design-text-token="label-sm">All</button>
+            <button type="button" onclick="filterType(&#39;scooter&#39;)" id="f-scooter" class="rounded py-xs font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Scooters</button>
+            <button type="button" onclick="filterType(&#39;tuk&#39;)" id="f-tuk" class="rounded py-xs font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Tuk-Tuks</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <button type="button" onclick="updateDays()" class="w-full rounded bg-secondary text-on-secondary font-label text-label-md py-sm px-md hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+            Check Availability
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3-Column Vehicle Grid -->
+    <section aria-label="Available vehicles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+      <!-- Card 1: Honda Dio 110cc (Available — Selected) -->
+      <article data-type="scooter" class="rental-card rounded-md border-2 border-secondary bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-secondary">two_wheeler</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Scooter Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-available-bg text-status-available-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Honda Dio 110cc</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 3,500</span>
+            </div>
+            <button type="button" onclick="openDrawer(&#39;Honda Dio 110cc&#39;, 3500, this)" class="rounded bg-secondary text-on-secondary font-label text-label-md px-md py-sm" data-design-text-token="label-md">Reserve Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Bajaj RE Tuk-Tuk (Available) -->
+      <article data-type="tuk" class="rental-card rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-secondary">electric_rickshaw</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Tuk-Tuk Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-available-bg text-status-available-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bajaj RE Tuk-Tuk</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 5,500</span>
+            </div>
+            <button type="button" onclick="openDrawer(&#39;Bajaj RE Tuk-Tuk&#39;, 5500, this)" class="rounded bg-secondary text-on-secondary font-label text-label-md px-md py-sm" data-design-text-token="label-md">Reserve Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Yamaha NMAX 155cc (Booked) -->
+      <article data-type="scooter" class="rental-card rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-muted">two_wheeler</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Scooter Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-booked-bg text-status-booked-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Booked for these dates</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Yamaha NMAX 155cc</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 5,200</span>
+            </div>
+            <button type="button" disabled class="rounded border border-border bg-surface text-muted font-label text-label-md px-md py-sm cursor-not-allowed" data-design-text-token="label-md">Unavailable</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: TVS NTorq 125cc (Available) -->
+      <article data-type="scooter" class="rental-card rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-secondary">two_wheeler</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Scooter Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-available-bg text-status-available-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">TVS NTorq 125cc</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 4,000</span>
+            </div>
+            <button type="button" onclick="openDrawer(&#39;TVS NTorq 125cc&#39;, 4000, this)" class="rounded bg-secondary text-on-secondary font-label text-label-md px-md py-sm" data-design-text-token="label-md">Reserve Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Piaggio Ape Tuk-Tuk (Available) -->
+      <article data-type="tuk" class="rental-card rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-secondary">electric_rickshaw</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Tuk-Tuk Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-available-bg text-status-available-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Piaggio Ape Tuk-Tuk</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 6,200</span>
+            </div>
+            <button type="button" onclick="openDrawer(&#39;Piaggio Ape Tuk-Tuk&#39;, 6200, this)" class="rounded bg-secondary text-on-secondary font-label text-label-md px-md py-sm" data-design-text-token="label-md">Reserve Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Honda PCX 160cc (Booked) -->
+      <article data-type="scooter" class="rental-card rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+        <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[32px] text-muted">two_wheeler</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Scooter Wireframe</span>
+          <span class="absolute top-sm left-sm rounded-full bg-status-booked-bg text-status-booked-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Booked for these dates</span>
+        </div>
+        <div class="p-md flex-1 flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Honda PCX 160cc</h2>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">2 Helmets</span>
+              <span class="rounded border border-border bg-surface px-sm py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">Insurance</span>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Daily Rate</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">LKR 6,000</span>
+            </div>
+            <button type="button" disabled class="rounded border border-border bg-surface text-muted font-label text-label-md px-md py-sm cursor-not-allowed" data-design-text-token="label-md">Unavailable</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- 4. Open Right-Side Quick Reserve Slide-Over Drawer -->
+  <aside id="reserve-drawer" aria-label="Quick Reserve Drawer" class="fixed top-[72px] right-0 bottom-0 w-[380px] z-40 bg-surface border-l border-border shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col justify-between p-lg overflow-y-auto">
+    <div class="flex flex-col gap-lg">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between gap-sm pb-md border-b border-border">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Slide-Over Drawer State</span>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Quick Reserve</h2>
+        </div>
+        <button type="button" onclick="closeDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded border border-border bg-surface-card flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Selected Vehicle Summary -->
+      <div class="rounded-md border border-border bg-surface-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="drawer-vehicle" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Honda Dio 110cc</span>
+          <span class="rounded-full bg-status-available-bg text-status-available-text px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+        </div>
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Self-Drive • 2 Helmets • Insurance Included</span>
+      </div>
+
+      <!-- Pickup Details -->
+      <div class="flex flex-col gap-sm">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Pickup &amp; Return Details</span>
+        <div class="rounded border border-border bg-surface-card p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Location</span>
+            <span id="drawer-loc" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Colombo</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Dates</span>
+            <span id="drawer-dates" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2026-12-15 → 2026-12-19</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Duration</span>
+            <span id="drawer-days" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">4 Days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Days x Daily Rate Calculation -->
+      <div class="rounded border border-border bg-surface-card p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span id="drawer-formula" class="font-body text-body-md text-muted tabular-nums" data-design-text-token="body-md">4 Days × LKR 3,500</span>
+          <span id="drawer-subtotal" class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">LKR 14,000</span>
+        </div>
+        <div class="border-t border-border pt-sm flex items-baseline justify-between">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Estimated Total</span>
+          <span id="drawer-total" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">LKR 14,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action: 1-Click Reserve via WhatsApp -->
+    <div class="pt-md border-t border-border flex flex-col gap-sm">
+      <a href="#whatsapp-reserve" class="w-full inline-flex items-center justify-center gap-sm rounded bg-whatsapp text-on-surface font-label text-label-md py-md px-md hover:opacity-90" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        Reserve via WhatsApp
+      </a>
+      <span class="font-label text-label-sm text-muted text-center" data-design-text-token="label-sm">No prepayment or credit card required</span>
+    </div>
+  </aside>
+
+  <script>
+    let currentRate = 3500;
+    let currentDays = 4;
+
+    function setLang(lang) {
+      document.getElementById("lang-en").className = lang === "en"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface";
+      document.getElementById("lang-si").className = lang === "si"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface";
+    }
+
+    function filterType(type) {
+      ["all", "scooter", "tuk"].forEach((id) => {
+        const btn = document.getElementById("f-" + id);
+        btn.className = id === type
+          ? "rounded py-xs font-label text-label-sm bg-secondary text-on-secondary"
+          : "rounded py-xs font-label text-label-sm text-muted hover:text-on-surface";
+      });
+      document.querySelectorAll(".rental-card").forEach((card) => {
+        card.style.display = (type === "all" || card.getAttribute("data-type") === type) ? "flex" : "none";
+      });
+    }
+
+    function updateLocation(loc) {
+      document.getElementById("drawer-loc").textContent = loc;
+    }
+
+    function updateDays() {
+      const p = document.getElementById("pickup-date").value;
+      const r = document.getElementById("return-date").value;
+      const diff = Math.round((new Date(r) - new Date(p)) / (1000 * 60 * 60 * 24));
+      currentDays = diff > 0 ? diff : 1;
+      document.getElementById("drawer-dates").textContent = `${p} → ${r}`;
+      document.getElementById("drawer-days").textContent = `${currentDays} Days`;
+      recalcDrawer();
+    }
+
+    function openDrawer(name, rate, btn) {
+      currentRate = rate;
+      document.getElementById("drawer-vehicle").textContent = name;
+      document.querySelectorAll(".rental-card").forEach((c) => {
+        c.className = c.className.replace("border-2 border-secondary", "border border-border");
+      });
+      const card = btn.closest(".rental-card");
+      card.className = card.className.replace("border border-border", "border-2 border-secondary");
+      document.getElementById("reserve-drawer").classList.remove("hidden");
+      recalcDrawer();
+    }
+
+    function closeDrawer() {
+      document.getElementById("reserve-drawer").classList.add("hidden");
+    }
+
+    function recalcDrawer() {
+      const total = currentDays * currentRate;
+      const fmtTotal = "LKR " + total.toLocaleString("en-US");
+      document.getElementById("drawer-formula").textContent = `${currentDays} Days × LKR ${currentRate.toLocaleString("en-US")}`;
+      document.getElementById("drawer-subtotal").textContent = fmtTotal;
+      document.getElementById("drawer-total").textContent = fmtTotal;
+    }
+  </script>
+
+
+</body></html>

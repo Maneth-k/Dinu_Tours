@@ -1,0 +1,785 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page Wireframe — Sri Lanka Travel Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22b4e9',
+        'on-primary': '#0F172A',
+        'secondary': '#f0783b',
+        'on-secondary': '#0F172A',
+        'whatsapp': '#16A34A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-card': '#F8FAFC',
+        'on-surface-card': '#0F172A',
+        'border': '#E2E8F0',
+        'muted': '#64748B',
+        'status-available-bg': '#DCFCE7',
+        'status-available-text': '#166534',
+        'status-booked-bg': '#FEE2E2',
+        'status-booked-text': '#991B1B',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Top Navigation Bar (72px height) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border h-[72px] flex items-center">
+    <div class="w-full max-w-[1280px] mx-auto px-lg flex items-center justify-between gap-lg">
+      <!-- Left: Brand Logo Placeholder -->
+      <a href="#" class="flex items-center gap-sm shrink-0">
+        <div class="w-9 h-9 rounded border border-dashed border-border bg-surface-card flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface text-[20px]">explore</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface leading-none" data-design-text-token="label-md">CEYLON TRAILS</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Wireframe Logo</span>
+        </div>
+      </a>
+
+      <!-- Center: 4 Clean Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-xl">
+        <a href="#packages" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Packages</a>
+        <a href="#build-trip" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Build a Trip</a>
+        <a href="#rent-ride" class="font-label text-label-md text-on-surface hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Rent a Ride</a>
+        <a href="#fleet" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Our Fleet</a>
+      </nav>
+
+      <!-- Right: Language Toggle, Currency Dropdown, Primary CTA -->
+      <div class="flex items-center gap-sm shrink-0">
+        <!-- Language Toggle Pill: EN | සිං -->
+        <div class="inline-flex items-center rounded-full border border-border bg-surface-card p-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change" data-design-text-token="label-sm">EN</button>
+          <button type="button" id="lang-si" onclick="setLang(&#39;si&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">සිං</button>
+        </div>
+
+        <!-- Currency Switcher Dropdown -->
+        <label for="currency-select" class="sr-only">Currency</label>
+        <select id="currency-select" onchange="updateCurrency(this.value)" class="rounded border border-border bg-surface-card text-on-surface font-label text-label-sm px-sm py-sm focus:border-primary focus:ring-0">
+          <option value="LKR" selected>LKR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <!-- Primary CTA Button -->
+        <a href="#build-trip" class="inline-flex items-center justify-center rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+          Plan My Trip
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- 2. Hero Section (2-Column 50/50 Split) -->
+    <section id="build-trip" class="w-full max-w-[1280px] mx-auto px-lg py-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+        <!-- Left Column (50%) -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+          <span class="inline-flex items-center gap-xs rounded-full border border-border bg-surface-card px-md py-xs font-label text-label-sm text-muted" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px] text-primary">route</span>
+            Wireframe • Custom Trips &amp; Self-Drive Rentals
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Explore Sri Lanka, Your Way
+          </h1>
+
+          <p class="font-body text-body-md text-muted max-w-prose text-pretty" data-design-text-token="body-md">
+            Customize your own island itinerary with transparent LKR/USD pricing and verified drivers, or rent a self-drive scooter or tuk-tuk with live date availability.
+          </p>
+
+          <!-- Dual CTA Group -->
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="#packages" class="inline-flex items-center gap-sm rounded bg-primary text-on-primary font-label text-label-md px-lg py-md hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[20px]">tune</span>
+              Build Custom Trip
+            </a>
+            <a href="#rent-ride" class="inline-flex items-center gap-sm rounded border-2 border-secondary bg-surface text-on-surface font-label text-label-md px-lg py-md hover:bg-surface-card transition-colors duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[20px] text-secondary">two_wheeler</span>
+              Rent a Scooter / Tuk-Tuk
+            </a>
+          </div>
+
+          <!-- Wireframe Quick Meta Strip -->
+          <div class="flex flex-wrap items-center gap-lg pt-sm border-t border-border w-full">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Instant LKR Estimate</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-secondary">hotel</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">BYO Hotel Supported</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-whatsapp">chat</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Direct WhatsApp Confirmation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (50%): Interactive 3D Map Wireframe Container -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-md border border-dashed border-border bg-surface-card p-lg min-h-[440px] flex flex-col justify-between overflow-hidden">
+            <!-- Top Wireframe Bar -->
+            <div class="flex items-center justify-between z-10">
+              <div class="inline-flex items-center gap-xs rounded-full border border-border bg-surface px-md py-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary">3d_rotation</span>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Interactive 3D Map of Sri Lanka</span>
+              </div>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Click a pin to preview</span>
+            </div>
+
+            <!-- Minimalist Wireframe Sri Lanka Map SVG + Clickable Pins -->
+            <div class="relative flex-1 flex items-center justify-center my-md">
+              <svg viewBox="0 0 260 360" class="w-56 h-72 text-border" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M124 22C136 22 148 34 150 50C152 66 164 88 176 112C190 140 202 172 198 208C194 244 176 286 150 314C132 334 106 338 90 326C72 312 66 280 62 248C58 214 54 182 64 150C74 118 82 88 92 60C100 38 112 22 124 22Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4"></path>
+                <path d="M132 122 L126 196 L152 232 L116 308" stroke="#22b4e9" stroke-width="2" stroke-dasharray="4 4"></path>
+              </svg>
+
+              <!-- Pin: Sigiriya -->
+              <button type="button" onclick="selectPin(&#39;sigiriya&#39;)" data-pin="sigiriya" class="map-pin absolute top-[26%] left-[48%] inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-sm py-xs font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span data-design-text-token="label-sm">Sigiriya</span>
+              </button>
+
+              <!-- Pin: Kandy -->
+              <button type="button" onclick="selectPin(&#39;kandy&#39;)" data-pin="kandy" class="map-pin absolute top-[48%] left-[42%] inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-sm py-xs font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span data-design-text-token="label-sm">Kandy</span>
+              </button>
+
+              <!-- Pin: Ella (Active Default) -->
+              <button type="button" onclick="selectPin(&#39;ella&#39;)" data-pin="ella" class="map-pin absolute top-[62%] left-[56%] inline-flex items-center gap-xs rounded-full border border-primary bg-primary text-on-primary px-sm py-xs font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[14px]">location_on</span>
+                <span data-design-text-token="label-sm">Ella</span>
+              </button>
+
+              <!-- Pin: Mirissa -->
+              <button type="button" onclick="selectPin(&#39;mirissa&#39;)" data-pin="mirissa" class="map-pin absolute top-[84%] left-[40%] inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-sm py-xs font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span data-design-text-token="label-sm">Mirissa</span>
+              </button>
+            </div>
+
+            <!-- Floating Mini Route Preview Card -->
+            <div class="z-10 rounded-md border border-border bg-surface p-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <div class="w-12 h-12 rounded border border-dashed border-border bg-surface-card flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-primary text-[22px]">alt_route</span>
+                </div>
+                <div class="flex flex-col">
+                  <span id="preview-title" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Colombo → Kandy → Ella</span>
+                  <span id="preview-meta" class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Sample Route • 225 km • 3 Days / 2 Nights</span>
+                </div>
+              </div>
+              <a href="#packages" class="shrink-0 rounded border border-border bg-surface-card px-md py-sm font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change" data-design-text-token="label-sm">
+                Preview Route →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Vibe Selector Strip: "Start with a Vibe" (4-Column Horizontal Cards) -->
+    <section class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="flex items-end justify-between gap-md mb-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Start with a Vibe</h2>
+          <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Pick a travel mood to pre-fill routes, stays, and vehicle options.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <!-- Vibe 1: Beach Chill -->
+        <a href="#packages" class="group rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md hover:border-primary transition-colors duration-state-change h-full">
+          <div class="w-full h-24 rounded border border-dashed border-border bg-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px] text-primary">beach_access</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Beach Chill</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Mirissa • Arugam Bay</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-muted group-hover:text-primary">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Vibe 2: Hill Country -->
+        <a href="#packages" class="group rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md hover:border-primary transition-colors duration-state-change h-full">
+          <div class="w-full h-24 rounded border border-dashed border-border bg-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px] text-primary">landscape</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Hill Country</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Ella • Nuwara Eliya</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-muted group-hover:text-primary">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Vibe 3: Wildlife & Safari -->
+        <a href="#packages" class="group rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md hover:border-secondary transition-colors duration-state-change h-full">
+          <div class="w-full h-24 rounded border border-dashed border-border bg-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px] text-secondary">pets</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Wildlife &amp; Safari</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Yala • Udawalawe</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-muted group-hover:text-secondary">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Vibe 4: Family & Group -->
+        <a href="#packages" class="group rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md hover:border-primary transition-colors duration-state-change h-full">
+          <div class="w-full h-24 rounded border border-dashed border-border bg-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px] text-primary">groups</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Family &amp; Group</span>
+              <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">KDH Vans • Coaches</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-muted group-hover:text-primary">arrow_forward</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Placeholder for Famous Tourist Destinations -->
+      <div class="mt-lg rounded-md border border-dashed border-border bg-surface-card p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Famous Tourist Destinations (Placeholder)</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Wireframe placeholder for popular Sri Lanka destinations</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Sigiriya Rock</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Ella Nine Arch</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mirissa Beach</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Yala National Park</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Kandy Temple</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Galle Fort</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nuwara Eliya</span>
+          <span class="rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Arugam Bay</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Curated Packages (3-Column Grid) -->
+    <section id="packages" class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="flex flex-col gap-xs mb-lg">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Featured Curated Packages</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Pre-built routes you can tweak—swap hotels, vehicles, or add-ons anytime.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- Package Card 1 -->
+        <article class="rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+          <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-muted">image</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">16:9 Image Placeholder</span>
+            <span class="absolute top-md left-md rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              3 Days / 2 Nights
+            </span>
+          </div>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                Sigiriya &amp; Cultural Triangle
+              </h3>
+              <div class="flex flex-wrap items-center gap-md text-muted">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">directions_car</span>
+                  Sedan / KDH
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">hotel</span>
+                  Curated Stay
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">person_pin_circle</span>
+                  Guide Optional
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-border flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Starting from</span>
+                <span class="pkg-price font-title text-title-lg text-on-surface tabular-nums" data-lkr="68500" data-design-text-token="title-lg">LKR 68,500</span>
+              </div>
+              <a href="#build-trip" class="rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+                Customize This
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package Card 2 -->
+        <article class="rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+          <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-muted">image</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">16:9 Image Placeholder</span>
+            <span class="absolute top-md left-md rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              4 Days / 3 Nights
+            </span>
+          </div>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                Misty Ella &amp; Highlands
+              </h3>
+              <div class="flex flex-wrap items-center gap-md text-muted">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">directions_car</span>
+                  KDH Van
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">hotel</span>
+                  BYO / Curated
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">person_pin_circle</span>
+                  Driver Guide
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-border flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Starting from</span>
+                <span class="pkg-price font-title text-title-lg text-on-surface tabular-nums" data-lkr="94000" data-design-text-token="title-lg">LKR 94,000</span>
+              </div>
+              <a href="#build-trip" class="rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+                Customize This
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package Card 3 -->
+        <article class="rounded-md border border-border bg-surface-card overflow-hidden flex flex-col h-full">
+          <div class="relative aspect-video bg-surface border-b border-dashed border-border flex flex-col items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-muted">image</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">16:9 Image Placeholder</span>
+            <span class="absolute top-md left-md rounded-full border border-border bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              5 Days / 4 Nights
+            </span>
+          </div>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                South Coast &amp; Yala Safari
+              </h3>
+              <div class="flex flex-wrap items-center gap-md text-muted">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">directions_car</span>
+                  Car / Van
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary">hotel</span>
+                  Beach Resorts
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px] text-secondary">pets</span>
+                  Safari Jeep
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-border flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Starting from</span>
+                <span class="pkg-price font-title text-title-lg text-on-surface tabular-nums" data-lkr="118500" data-design-text-token="title-lg">LKR 118,500</span>
+              </div>
+              <a href="#build-trip" class="rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+                Customize This
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Centered Build from Scratch Button -->
+      <div class="mt-xl flex justify-center">
+        <a href="#build-trip" class="inline-flex items-center gap-sm rounded border-2 border-primary bg-surface text-on-surface font-label text-label-md px-lg py-md hover:bg-surface-card transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+          Build from Scratch
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Full-Width "Rent a Ride" Banner (Self-Drive Scooters & Tuk-Tuks) -->
+    <section id="rent-ride" class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="rounded-md border border-border bg-surface-card p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-md">
+          <span class="inline-flex items-center gap-xs rounded-full border border-secondary bg-surface px-md py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Self-Drive Vehicle Rentals
+          </span>
+
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Rent a Ride — Self-Drive Scooters &amp; Tuk-Tuks
+          </h2>
+
+          <p class="font-body text-body-md text-muted max-w-prose text-pretty" data-design-text-token="body-md">
+            Skip the guesswork. Check live date availability for Honda Dio scooters and Bajaj RE tuk-tuks with 2 helmets, local insurance, and island-wide pickup.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="#rent-ride" class="inline-flex items-center gap-sm rounded bg-secondary text-on-secondary font-label text-label-md px-lg py-md hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+              Check Live Availability
+            </a>
+            <span class="inline-flex items-center gap-xs rounded-full bg-status-available-bg text-status-available-text px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">
+              12 Scooters &amp; 8 Tuk-Tuks Available Today
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Wireframe Visual Placeholder -->
+        <div class="lg:col-span-5">
+          <div class="h-48 rounded border border-dashed border-border bg-surface flex flex-col items-center justify-center gap-sm p-lg text-center">
+            <div class="flex items-center gap-md text-secondary">
+              <span class="material-symbols-outlined text-[36px]">two_wheeler</span>
+              <span class="material-symbols-outlined text-[36px]">electric_rickshaw</span>
+            </div>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Scooter &amp; Tuk-Tuk Wireframe Visual</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Honda Dio 110cc • Bajaj RE Tuk-Tuk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Trust & How It Works Bar (3-Column Icon Row) -->
+    <section id="fleet" class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="mb-lg">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How It Works</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- Step 1 -->
+        <div class="rounded-md border border-border bg-surface-card p-lg flex flex-col gap-md h-full">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1. Customize &amp; See Instant Price</h3>
+            <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Pick your stops, vehicle, and stay tier with live LKR, USD, or EUR totals.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-md border border-border bg-surface-card p-lg flex flex-col gap-md h-full">
+          <div class="w-10 h-10 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Send via WhatsApp</h3>
+            <p class="font-body text-body-md text-muted" data-design-text-token="body-md">No credit card forms—send your quote or rental dates directly to our local team.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-md border border-border bg-surface-card p-lg flex flex-col gap-md h-full">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">verified</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3. We Confirm &amp; You Ride</h3>
+            <p class="font-body text-body-md text-muted" data-design-text-token="body-md">We lock in hotel and vehicle availability and meet you at pickup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Google Reviews Section (Minimal Wireframe with Dummy Data) -->
+    <section id="reviews" class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="flex flex-wrap items-end justify-between gap-md mb-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Traveler Reviews</h2>
+          <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Synced from Google Reviews (placeholder data).</p>
+        </div>
+        <div class="inline-flex items-center gap-xs rounded-full border border-border bg-surface-card px-md py-xs">
+          <span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">4.9</span>
+          <span class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">(128 Google Reviews)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- Review 1 -->
+        <article class="rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-xs text-secondary" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              &#34;Booked a 4-day KDH van loop through Kandy and Ella. Transparent LKR pricing and our driver knew every scenic stop.&#34;
+            </p>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kasun Perera</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Google • 2w ago</span>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-xs text-secondary" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              &#34;Rented two Honda Dio scooters in Mirissa for 5 days. Quick WhatsApp confirmation, clean helmets, zero hassle.&#34;
+            </p>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Rostova</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Google • 1m ago</span>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="rounded-md border border-border bg-surface-card p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-xs text-secondary" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              &#34;Loved the option to arrange our own hotel while keeping the curated car and driver. Super clear quote breakdown.&#34;
+            </p>
+          </div>
+          <div class="pt-sm border-t border-border flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dilshan Fernando</span>
+            <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Google • 1m ago</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Minimal Contact Us Section -->
+    <section id="contact" class="w-full max-w-[1280px] mx-auto px-lg py-xl border-t border-border">
+      <div class="rounded-md border border-border bg-surface-card p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 flex flex-col gap-md">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Contact Us</h2>
+          <p class="font-body text-body-md text-muted text-pretty" data-design-text-token="body-md">
+            Questions about custom routes, group vans, or scooter pickups? Reach our Colombo desk directly.
+          </p>
+          <div class="flex flex-col gap-sm pt-xs">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">42 Galle Road, Colombo 03, Sri Lanka</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary">call</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">+94 77 123 4567</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">hello@ceylontrails.lk</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Minimal Contact Form -->
+        <form onsubmit="event.preventDefault()" class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="contact-name" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Your Name</label>
+            <input id="contact-name" type="text" placeholder="Nimal Silva" class="rounded border border-border bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="contact-reply" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">WhatsApp or Email</label>
+            <input id="contact-reply" type="text" placeholder="+94 77 ... or email" class="rounded border border-border bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <div class="md:col-span-2 flex flex-col gap-xs">
+            <label for="contact-msg" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Message</label>
+            <textarea id="contact-msg" rows="2" placeholder="Tell us your dates or questions..." class="rounded border border-border bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+          </div>
+          <div class="md:col-span-2 flex justify-end">
+            <button type="submit" class="rounded bg-primary text-on-primary font-label text-label-md px-lg py-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Wireframe Footer -->
+  <footer class="w-full border-t border-border bg-surface-card py-lg mt-xl">
+    <div class="max-w-[1280px] mx-auto px-lg flex flex-wrap items-center justify-between gap-md">
+      <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Ceylon Trails — Home Page Wireframe (Desktop 1280px)</span>
+      <div class="flex items-center gap-lg">
+        <a href="#packages" class="font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Packages</a>
+        <a href="#build-trip" class="font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Build a Trip</a>
+        <a href="#rent-ride" class="font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Rent a Ride</a>
+        <a href="#fleet" class="font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">Our Fleet</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Button -->
+  <a href="#whatsapp-chat" aria-label="Chat on WhatsApp" class="fixed bottom-lg right-lg z-50 w-14 h-14 rounded-full bg-whatsapp text-surface flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:opacity-90 transition-opacity duration-state-change">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM17.9 16.22C17.65 16.92 16.44 17.56 15.88 17.64C15.37 17.71 14.72 17.74 14.01 17.51C13.58 17.37 13.02 17.19 12.31 16.88C9.32 15.59 7.37 12.57 7.22 12.37C7.07 12.17 6 10.75 6 9.28C6 7.81 6.77 7.09 7.05 6.79C7.33 6.49 7.66 6.41 7.86 6.41C8.06 6.41 8.27 6.41 8.45 6.42C8.64 6.43 8.9 6.35 9.15 6.95C9.41 7.57 10.03 9.09 10.1 9.24C10.18 9.39 10.23 9.57 10.13 9.77C10.03 9.97 9.98 10.09 9.83 10.26C9.68 10.43 9.51 10.65 9.38 10.78C9.23 10.93 9.07 11.09 9.25 11.39C9.43 11.69 10.05 12.71 10.97 13.53C12.15 14.58 13.15 14.91 13.45 15.06C13.75 15.21 13.93 15.18 14.11 14.98C14.29 14.78 14.88 14.08 15.08 13.78C15.28 13.48 15.49 13.53 15.77 13.63C16.05 13.73 17.55 14.47 17.85 14.62C18.15 14.77 18.35 14.85 18.43 14.97C18.51 15.09 18.51 15.69 18.26 16.39L17.9 16.22Z"></path>
+    </svg>
+  </a>
+
+  <script>
+    const PIN_DATA = {
+      ella: {
+        title: "Colombo → Kandy → Ella",
+        meta: "Sample Route • 225 km • 3 Days / 2 Nights"
+      },
+      sigiriya: {
+        title: "Colombo → Dambulla → Sigiriya",
+        meta: "Cultural Route • 178 km • 2 Days / 1 Night"
+      },
+      kandy: {
+        title: "Colombo → Pinnawala → Kandy",
+        meta: "Heritage Route • 122 km • 2 Days / 1 Night"
+      },
+      mirissa: {
+        title: "Colombo → Galle → Mirissa",
+        meta: "Coastal Route • 154 km • 3 Days / 2 Nights"
+      }
+    };
+
+    function selectPin(id) {
+      const data = PIN_DATA[id];
+      if (!data) return;
+      document.getElementById("preview-title").textContent = data.title;
+      document.getElementById("preview-meta").textContent = data.meta;
+
+      document.querySelectorAll(".map-pin").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-pin") === id;
+        if (isSelected) {
+          btn.className = "map-pin absolute inline-flex items-center gap-xs rounded-full border border-primary bg-primary text-on-primary px-sm py-xs font-label text-label-sm transition-colors duration-state-change";
+        } else {
+          btn.className = "map-pin absolute inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-sm py-xs font-label text-label-sm hover:border-primary transition-colors duration-state-change";
+        }
+        const pin = btn.getAttribute("data-pin");
+        if (pin === "sigiriya") btn.classList.add("top-[26%]", "left-[48%]");
+        if (pin === "kandy") btn.classList.add("top-[48%]", "left-[42%]");
+        if (pin === "ella") btn.classList.add("top-[62%]", "left-[56%]");
+        if (pin === "mirissa") btn.classList.add("top-[84%]", "left-[40%]");
+      });
+    }
+
+    function setLang(lang) {
+      const enBtn = document.getElementById("lang-en");
+      const siBtn = document.getElementById("lang-si");
+      if (lang === "en") {
+        enBtn.className = "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change";
+        siBtn.className = "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change";
+      } else {
+        siBtn.className = "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change";
+        enBtn.className = "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change";
+      }
+    }
+
+    function updateCurrency(curr) {
+      const rates = { LKR: 1, USD: 0.0033, EUR: 0.0031 };
+      document.querySelectorAll(".pkg-price").forEach((el) => {
+        const lkr = Number(el.getAttribute("data-lkr"));
+        if (curr === "LKR") {
+          el.textContent = "LKR " + lkr.toLocaleString("en-US");
+        } else {
+          const val = Math.round(lkr * rates[curr]);
+          el.textContent = curr + " " + val.toLocaleString("en-US");
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

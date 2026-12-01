@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Fleet Showcase Wireframe — Sri Lanka Travel Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22b4e9',
+        'on-primary': '#0F172A',
+        'secondary': '#f0783b',
+        'on-secondary': '#0F172A',
+        'whatsapp': '#16A34A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-card': '#F8FAFC',
+        'on-surface-card': '#0F172A',
+        'border': '#E2E8F0',
+        'muted': '#64748B',
+        'status-available-bg': '#DCFCE7',
+        'status-available-text': '#166534',
+        'status-booked-bg': '#FEE2E2',
+        'status-booked-text': '#991B1B',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Persistent Top Navigation Bar (72px height) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border h-[72px] flex items-center">
+    <div class="w-full max-w-[1280px] mx-auto px-lg flex items-center justify-between gap-lg">
+      <a href="#" class="flex items-center gap-sm shrink-0">
+        <div class="w-9 h-9 rounded border border-dashed border-border bg-surface-card flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface text-[20px]">explore</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface leading-none" data-design-text-token="label-md">CEYLON TRAILS</span>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Wireframe Logo</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-xl">
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Packages</a>
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Build a Trip</a>
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-secondary transition-colors duration-state-change" data-design-text-token="label-md">Rent a Ride</a>
+        <a href="#" aria-current="page" class="font-label text-label-md text-on-surface underline decoration-primary underline-offset-8" data-design-text-token="label-md">Our Fleet</a>
+      </nav>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="inline-flex items-center rounded-full border border-border bg-surface-card p-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">EN</button>
+          <button type="button" id="lang-si" onclick="setLang(&#39;si&#39;)" class="px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface" data-design-text-token="label-sm">සිං</button>
+        </div>
+
+        <label for="header-currency" class="sr-only">Currency</label>
+        <select id="header-currency" class="rounded border border-border bg-surface-card text-on-surface font-label text-label-sm px-sm py-sm focus:border-primary focus:ring-0">
+          <option value="LKR" selected>LKR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <a href="#" class="inline-flex items-center justify-center rounded bg-primary text-on-primary font-label text-label-md px-md py-sm hover:opacity-90" data-design-text-token="label-md">
+          Plan My Trip
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-lg py-xl flex flex-col gap-xl">
+
+    <!-- Page Title + Centered Pill Category Tabs -->
+    <div class="flex flex-col items-center text-center gap-md">
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Screen 4 • Interactive 3D Fleet Showcase Wireframe</span>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Explore Our Fleet in 360°</h1>
+      </div>
+
+      <!-- 2. Centered Pill Category Tabs -->
+      <div class="inline-flex flex-wrap items-center justify-center rounded-full border border-border bg-surface-card p-xs gap-xs" role="tablist" aria-label="Vehicle categories">
+        <button type="button" role="tab" aria-selected="false" onclick="selectCategory(&#39;scooter&#39;)" id="tab-scooter" class="fleet-tab rounded-full px-lg py-sm font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Scooter</button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectCategory(&#39;tuk&#39;)" id="tab-tuk" class="fleet-tab rounded-full px-lg py-sm font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Tuk-Tuk</button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectCategory(&#39;car&#39;)" id="tab-car" class="fleet-tab rounded-full px-lg py-sm font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Car</button>
+        <button type="button" role="tab" aria-selected="true" onclick="selectCategory(&#39;kdh&#39;)" id="tab-kdh" class="fleet-tab rounded-full px-lg py-sm font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change" data-design-text-token="label-md">KDH Van</button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectCategory(&#39;bus&#39;)" id="tab-bus" class="fleet-tab rounded-full px-lg py-sm font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Bus</button>
+      </div>
+    </div>
+
+    <!-- 3. Large Full-Width Rounded 3D Stage Canvas -->
+    <section aria-label="Interactive 3D vehicle stage" class="rounded-md border border-dashed border-border bg-surface-card min-h-[440px] relative p-lg flex flex-col justify-between overflow-hidden">
+      <!-- Top Stage Bar -->
+      <div class="flex items-center justify-between gap-md z-10">
+        <div class="inline-flex items-center gap-xs rounded-full border border-border bg-surface px-md py-xs">
+          <span class="material-symbols-outlined text-[18px] text-primary">3d_rotation</span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">360° Drag to Rotate</span>
+        </div>
+        <span id="stage-model-name" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Toyota KDH High-Roof Van</span>
+      </div>
+
+      <!-- Center 3D Vehicle Wireframe Placeholder + Hotspot Pins -->
+      <div class="relative flex-1 flex items-center justify-center my-lg">
+        <!-- Wireframe Van Silhouette -->
+        <div class="flex flex-col items-center gap-sm">
+          <svg viewBox="0 0 560 220" class="w-full max-w-[540px] h-52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Ground ellipse -->
+            <ellipse cx="280" cy="192" rx="230" ry="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 4"></ellipse>
+            <!-- Van wireframe body -->
+            <path d="M70 154 L70 96 C70 76 84 60 108 60 L374 60 C406 60 440 82 466 106 L486 122 C494 128 498 138 498 154 L498 164 L70 164 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"></path>
+            <!-- Windows -->
+            <path d="M100 76 L210 76 L210 112 L92 112 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"></path>
+            <path d="M224 76 L340 76 L340 112 L224 112 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"></path>
+            <path d="M354 76 L396 76 L444 112 L354 112 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"></path>
+            <!-- Wheels -->
+            <circle cx="152" cy="166" r="26" fill="#F8FAFC" stroke="#64748B" stroke-width="3"></circle>
+            <circle cx="152" cy="166" r="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"></circle>
+            <circle cx="422" cy="166" r="26" fill="#F8FAFC" stroke="#64748B" stroke-width="3"></circle>
+            <circle cx="422" cy="166" r="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"></circle>
+          </svg>
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">3D Vehicle Model Wireframe Stage</span>
+        </div>
+
+        <!-- Hotspot Pin 1: Seating Capacity (Active with Tooltip Open) -->
+        <div class="absolute top-[22%] left-[38%]">
+          <button type="button" onclick="selectHotspot(&#39;seating&#39;)" id="pin-seating" class="hotspot-pin inline-flex items-center gap-xs rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm shadow-[0_4px_20px_rgba(0,0,0,0.06)]" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]">airline_seat_recline_normal</span>
+            Seating Capacity
+          </button>
+          <!-- Open Tooltip -->
+          <div id="tip-seating" class="hotspot-tip mt-xs w-64 rounded-md border border-border bg-surface p-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] z-20">
+            <span class="font-label text-label-md text-on-surface block mb-xs" data-design-text-token="label-md">Seating Capacity</span>
+            <p id="tip-seating-body" class="font-label text-label-sm text-muted text-pretty" data-design-text-token="label-sm">9 reclining captain seats with individual armrests and 3-point seatbelts.</p>
+          </div>
+        </div>
+
+        <!-- Hotspot Pin 2: Luggage Space -->
+        <div class="absolute top-[52%] left-[18%]">
+          <button type="button" onclick="selectHotspot(&#39;luggage&#39;)" id="pin-luggage" class="hotspot-pin inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm hover:border-primary" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Luggage Space
+          </button>
+          <div id="tip-luggage" class="hotspot-tip hidden mt-xs w-64 rounded-md border border-border bg-surface p-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] z-20">
+            <span class="font-label text-label-md text-on-surface block mb-xs" data-design-text-token="label-md">Luggage Space</span>
+            <p id="tip-luggage-body" class="font-label text-label-sm text-muted text-pretty" data-design-text-token="label-sm">Dedicated rear cargo bay fits 6 large suitcases plus carry-on backpacks.</p>
+          </div>
+        </div>
+
+        <!-- Hotspot Pin 3: AC & Comfort -->
+        <div class="absolute top-[34%] right-[20%]">
+          <button type="button" onclick="selectHotspot(&#39;ac&#39;)" id="pin-ac" class="hotspot-pin inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm hover:border-primary" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            AC &amp; Comfort
+          </button>
+          <div id="tip-ac" class="hotspot-tip hidden mt-xs w-64 rounded-md border border-border bg-surface p-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] z-20">
+            <span class="font-label text-label-md text-on-surface block mb-xs" data-design-text-token="label-md">AC &amp; Comfort</span>
+            <p id="tip-ac-body" class="font-label text-label-sm text-muted text-pretty" data-design-text-token="label-sm">Dual-zone overhead AC vents, USB charging ports, and tinted panoramic windows.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Stage Indicator -->
+      <div class="flex items-center justify-between gap-md z-10">
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Click any hotspot pin to inspect interior &amp; cargo details</span>
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">2D Fallback Ready</span>
+      </div>
+    </section>
+
+    <!-- 4. Specs & Action Bar (Below Canvas) -->
+    <section aria-label="Vehicle specifications and action" class="rounded-md border border-border bg-surface-card p-lg grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+      <!-- 4-Column Spec Strip -->
+      <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-md">
+        <div class="rounded border border-border bg-surface p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Seats</span>
+          <span id="spec-seats" class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">9 Pax</span>
+        </div>
+        <div class="rounded border border-border bg-surface p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Bags</span>
+          <span id="spec-bags" class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">6 Large</span>
+        </div>
+        <div class="rounded border border-border bg-surface p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Mode</span>
+          <span id="spec-mode" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">With Driver</span>
+        </div>
+        <div class="rounded border border-border bg-surface p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Best For</span>
+          <span id="spec-best" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Group Trips</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA Button -->
+      <div class="lg:col-span-4 flex justify-end">
+        <a href="#" id="fleet-cta" class="w-full inline-flex items-center justify-center gap-sm rounded bg-primary text-on-primary font-label text-label-md px-lg py-md hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[20px]">add_circle</span>
+          Use This Vehicle in a Custom Trip
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom-Right WhatsApp Button -->
+  <a href="#whatsapp-chat" aria-label="Chat on WhatsApp" class="fixed bottom-lg right-lg z-50 w-14 h-14 rounded-full bg-whatsapp text-surface flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:opacity-90">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM17.9 16.22C17.65 16.92 16.44 17.56 15.88 17.64C15.37 17.71 14.72 17.74 14.01 17.51C13.58 17.37 13.02 17.19 12.31 16.88C9.32 15.59 7.37 12.57 7.22 12.37C7.07 12.17 6 10.75 6 9.28C6 7.81 6.77 7.09 7.05 6.79C7.33 6.49 7.66 6.41 7.86 6.41C8.06 6.41 8.27 6.41 8.45 6.42C8.64 6.43 8.9 6.35 9.15 6.95C9.41 7.57 10.03 9.09 10.1 9.24C10.18 9.39 10.23 9.57 10.13 9.77C10.03 9.97 9.98 10.09 9.83 10.26C9.68 10.43 9.51 10.65 9.38 10.78C9.23 10.93 9.07 11.09 9.25 11.39C9.43 11.69 10.05 12.71 10.97 13.53C12.15 14.58 13.15 14.91 13.45 15.06C13.75 15.21 13.93 15.18 14.11 14.98C14.29 14.78 14.88 14.08 15.08 13.78C15.28 13.48 15.49 13.53 15.77 13.63C16.05 13.73 17.55 14.47 17.85 14.62C18.15 14.77 18.35 14.85 18.43 14.97C18.51 15.09 18.51 15.69 18.26 16.39L17.9 16.22Z"></path>
+    </svg>
+  </a>
+
+  <script>
+    const FLEET = {
+      scooter: { name: "Honda Dio 110cc", seats: "2 Pax", bags: "1 Helmet", mode: "Self-Drive", best: "Solo & Couples" },
+      tuk: { name: "Bajaj RE Tuk-Tuk", seats: "3 Pax", bags: "2 Packs", mode: "Self-Drive", best: "Coastal Loops" },
+      car: { name: "Toyota Axio Sedan", seats: "3 Pax", bags: "2 Large", mode: "With Driver", best: "City & Hill" },
+      kdh: { name: "Toyota KDH High-Roof Van", seats: "9 Pax", bags: "6 Large", mode: "With Driver", best: "Group Trips" },
+      bus: { name: "Mitsubishi Rosa Bus", seats: "25 Pax", bags: "18 Large", mode: "With Driver", best: "Large Tours" }
+    };
+
+    function setLang(lang) {
+      document.getElementById("lang-en").className = lang === "en"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface";
+      document.getElementById("lang-si").className = lang === "si"
+        ? "px-sm py-xs rounded-full font-label text-label-sm bg-primary text-on-primary"
+        : "px-sm py-xs rounded-full font-label text-label-sm text-muted hover:text-on-surface";
+    }
+
+    function selectCategory(cat) {
+      const data = FLEET[cat];
+      if (!data) return;
+      document.querySelectorAll(".fleet-tab").forEach((t) => {
+        const active = t.id === "tab-" + cat;
+        t.setAttribute("aria-selected", String(active));
+        t.className = active
+          ? "fleet-tab rounded-full px-lg py-sm font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change"
+          : "fleet-tab rounded-full px-lg py-sm font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change";
+      });
+      document.getElementById("stage-model-name").textContent = data.name;
+      document.getElementById("spec-seats").textContent = data.seats;
+      document.getElementById("spec-bags").textContent = data.bags;
+      document.getElementById("spec-mode").textContent = data.mode;
+      document.getElementById("spec-best").textContent = data.best;
+    }
+
+    function selectHotspot(id) {
+      ["seating", "luggage", "ac"].forEach((key) => {
+        const pin = document.getElementById("pin-" + key);
+        const tip = document.getElementById("tip-" + key);
+        const active = key === id;
+        pin.className = active
+          ? "hotspot-pin inline-flex items-center gap-xs rounded-full border border-primary bg-primary text-on-primary px-md py-xs font-label text-label-sm shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
+          : "hotspot-pin inline-flex items-center gap-xs rounded-full border border-border bg-surface text-on-surface px-md py-xs font-label text-label-sm hover:border-primary";
+        tip.classList.toggle("hidden", !active);
+      });
+    }
+  </script>
+
+
+</body></html>
