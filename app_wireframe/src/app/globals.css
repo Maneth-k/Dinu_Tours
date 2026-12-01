@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wf-bg: #ffffff;
+  --wf-surface: #f8fafc;
+  --wf-placeholder: #f1f5f9;
+  --wf-border: #cbd5e1;
+  --wf-border-subtle: #e2e8f0;
+  --wf-ink: #0f172a;
+  --wf-muted: #64748b;
+  --wf-accent: #0f172a;
+  --wf-on-accent: #ffffff;
+  --wf-whatsapp: #0f172a;
+  --wf-on-whatsapp: #ffffff;
+  --wf-status-ok-bg: #f1f5f9;
+  --wf-status-ok-text: #0f172a;
+  --wf-status-ok-border: #64748b;
+  --wf-status-warn-bg: #f8fafc;
+  --wf-status-warn-text: #475569;
+  --wf-status-warn-border: #94a3b8;
+}
+
+[data-theme="color-hint"] {
+  --wf-accent: #0f766e;
+  --wf-on-accent: #ffffff;
+  --wf-whatsapp: #16a34a;
+  --wf-on-whatsapp: #ffffff;
+  --wf-status-ok-bg: #dcfce7;
+  --wf-status-ok-text: #166534;
+  --wf-status-ok-border: #86efac;
+  --wf-status-warn-bg: #fee2e2;
+  --wf-status-warn-text: #991b1b;
+  --wf-status-warn-border: #fca5a5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-wf-bg: var(--wf-bg);
+  --color-wf-surface: var(--wf-surface);
+  --color-wf-placeholder: var(--wf-placeholder);
+  --color-wf-border: var(--wf-border);
+  --color-wf-border-subtle: var(--wf-border-subtle);
+  --color-wf-ink: var(--wf-ink);
+  --color-wf-muted: var(--wf-muted);
+  --color-wf-accent: var(--wf-accent);
+  --color-wf-on-accent: var(--wf-on-accent);
+  --color-wf-whatsapp: var(--wf-whatsapp);
+  --color-wf-on-whatsapp: var(--wf-on-whatsapp);
+  --color-wf-ok-bg: var(--wf-status-ok-bg);
+  --color-wf-ok-text: var(--wf-status-ok-text);
+  --color-wf-ok-border: var(--wf-status-ok-border);
+  --color-wf-warn-bg: var(--wf-status-warn-bg);
+  --color-wf-warn-text: var(--wf-status-warn-text);
+  --color-wf-warn-border: var(--wf-status-warn-border);
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--wf-bg);
+  color: var(--wf-ink);
+  font-family: var(--font-sans);
+}
+
+.wireframe-box {
+  background-color: var(--wf-placeholder);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(148, 163, 184, 0.12) 10px,
+    rgba(148, 163, 184, 0.12) 11px
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
