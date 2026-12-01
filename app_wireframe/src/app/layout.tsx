@@ -19,14 +19,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ceylon Trails — Sri Lanka Travel & Rentals Wireframe",
+  title: "Dinu Tours — Sri Lanka Travel & Rentals Wireframe",
   description:
     "Interactive wireframe prototype for custom Sri Lanka trip packages, self-drive scooter/tuk-tuk rentals, and 3D fleet showcase.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col bg-wf-bg text-wf-ink">
         <AppStateProvider>
           <Navbar />

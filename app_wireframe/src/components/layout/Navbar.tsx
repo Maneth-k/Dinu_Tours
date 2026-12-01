@@ -52,7 +52,7 @@ export function Navbar() {
           </div>
           <div className="flex flex-col">
             <span className="font-display text-sm font-semibold tracking-tight text-wf-ink leading-none">
-              CEYLON TRAILS
+              Dinu Tours
             </span>
             <span className="text-[11px] text-wf-muted mt-0.5">Logo Placeholder</span>
           </div>
