@@ -140,17 +140,19 @@ export function HeroSection() {
                 priority={idx === 0}
                 sizes="100vw"
                 className={`object-cover object-center transition-transform duration-[1600ms] ease-out ${
-                  isActive ? (splashDone ? "scale-100" : "scale-110") : "scale-105"
+                  isActive ? "scale-100" : "scale-105"
                 }`}
               />
             </div>
           );
         })}
 
-        {/* Directional Navy Scrims for Crisp Editorial Legibility */}
+        {/* Directional Navy Scrims — fade in only after the splash title portal reveals the Hero image */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+            splashDone ? "opacity-100" : "opacity-0"
+          }`}
           style={{
             background:
               "linear-gradient(90deg, rgba(9, 26, 43, 0.86) 0%, rgba(9, 26, 43, 0.56) 44%, rgba(9, 26, 43, 0.14) 100%)",
@@ -158,7 +160,9 @@ export function HeroSection() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+            splashDone ? "opacity-100" : "opacity-0"
+          }`}
           style={{
             background:
               "linear-gradient(180deg, rgba(9, 26, 43, 0.58) 0%, rgba(9, 26, 43, 0.05) 32%, rgba(9, 26, 43, 0.18) 65%, rgba(9, 26, 43, 0.92) 100%)",
@@ -166,10 +170,10 @@ export function HeroSection() {
         />
       </div>
 
-      {/* HERO EDITORIAL STAGE */}
+      {/* HERO EDITORIAL STAGE — glides forward ONLY after the splash portal finishes opening */}
       <div
-        className={`relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-8 flex flex-col justify-between transition-all duration-[900ms] ease-out ${
-          splashDone ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        className={`relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-8 flex flex-col justify-between transition-[transform,opacity] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          splashDone ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-[0.97] pointer-events-none"
         }`}
       >
         {/* Top-Right Slide Counter */}

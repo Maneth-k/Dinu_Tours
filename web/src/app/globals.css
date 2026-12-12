@@ -53,7 +53,7 @@
   --color-wf-warn-border: var(--wf-status-warn-border);
   --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-splash: var(--font-montserrat), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-splash: var(--font-archivo-black), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {

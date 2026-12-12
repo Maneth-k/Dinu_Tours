@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getImageProps } from "next/image";
-import { usePathname } from "next/navigation";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { archivoBlack } from "@/app/fonts";
 import { useAppState } from "@/context/AppStateContext";
 
 interface DestinationSlide {
   code: string;
   name: string;
   img: string;
-  pos: string;
 }
 
 export const HERO_FIRST_IMAGE = "/imgs/sarmat-batagov-cuZbrYoimv8-unsplash.jpg";
@@ -19,42 +17,43 @@ const DESTINATIONS: DestinationSlide[] = [
     code: "01/05",
     name: "Anuradhapura · Ruwanwelisaya Stupa",
     img: "/imgs/ishan-kahapola-arachchi-fQe-2x2YflU-unsplash.jpg",
-    pos: "center 42%",
   },
   {
     code: "02/05",
     name: "Pinnawala · River Elephants",
     img: "/imgs/hlk-photography-elephants-6498609_1920.jpg",
-    pos: "center 48%",
   },
   {
     code: "03/05",
     name: "Ella · Nine Arch Bridge",
     img: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
-    pos: "center 50%",
   },
   {
     code: "04/05",
     name: "Coconut Tree Hill · Palm Cape",
     img: "/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg",
-    pos: "center 46%",
   },
   {
     code: "05/05",
     name: "Mirissa Coast · Golden Bay Aerial",
     img: HERO_FIRST_IMAGE,
-    pos: "center 50%",
   },
 ];
 
 const SPLASH_DURATION_MS = 6500;
-const OUTRO_DURATION_MS = 2200;
+const HERO_REVEAL_DELAY_MS = 1850;
+const OUTRO_DURATION_MS = 2350;
+
+const TITLE_TEXT_STYLE: React.CSSProperties = {
+  fontFamily: archivoBlack.style.fontFamily,
+  fontWeight: 400,
+  fontSize: "clamp(3.75rem, min(16.5vw, 25vh), 16.5rem)",
+  letterSpacing: "-0.02em",
+};
 
 export function SplashScreen() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const { splashDone, markSplashDone } = useAppState();
-  const [visible, setVisible] = useState(isHome);
+  const { markSplashDone } = useAppState();
+  const [visible, setVisible] = useState(true);
   const [entered, setEntered] = useState(false);
   const [zoomingOut, setZoomingOut] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -63,23 +62,6 @@ export function SplashScreen() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const dismissedRef = useRef(false);
   const userMutedRef = useRef(false);
-
-  const optimizedDestinations = useMemo(
-    () =>
-      DESTINATIONS.map((dest) => {
-        const {
-          props: { src },
-        } = getImageProps({
-          src: dest.img,
-          alt: dest.name,
-          width: 1200,
-          height: 675,
-          quality: 75,
-        });
-        return { ...dest, optimizedImg: src || dest.img };
-      }),
-    [],
-  );
 
   const unmuteVideo = useCallback(() => {
     const video = videoRef.current;
@@ -117,30 +99,22 @@ export function SplashScreen() {
     setZoomingOut(true);
     window.setTimeout(() => {
       markSplashDone();
-    }, 1150);
+    }, HERO_REVEAL_DELAY_MS);
     window.setTimeout(() => {
       setVisible(false);
     }, OUTRO_DURATION_MS);
   }, [markSplashDone]);
 
   useEffect(() => {
-    if (!isHome) {
-      if (!splashDone) {
-        markSplashDone();
-      }
-      return;
-    }
     if (!visible) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Trigger entrance animation on next frame
     const enterRaf = window.requestAnimationFrame(() => {
       setEntered(true);
     });
 
-    // Attempt unmuted playback; fall back to muted if browser autoplay policy blocks it
     const video = videoRef.current;
     if (video) {
       video.muted = false;
@@ -156,18 +130,15 @@ export function SplashScreen() {
         });
     }
 
-    // Preload optimized splash images for flicker-free transitions
-    optimizedDestinations.forEach((dest) => {
+    DESTINATIONS.forEach((dest) => {
       const preload = new window.Image();
-      preload.src = dest.optimizedImg;
+      preload.src = dest.img;
     });
 
-    // Cycle destination photo textures and settle on the final image (matching the Hero section)
     const slideInterval = window.setInterval(() => {
       setActiveIndex((prev) => (prev < DESTINATIONS.length - 1 ? prev + 1 : prev));
     }, 1250);
 
-    // Smooth progress bar & automatic outro trigger
     const startTime = performance.now();
     let progressRaf = 0;
 
@@ -191,11 +162,11 @@ export function SplashScreen() {
       window.cancelAnimationFrame(progressRaf);
       window.clearInterval(slideInterval);
     };
-  }, [isHome, splashDone, visible, triggerOutro, markSplashDone, optimizedDestinations]);
+  }, [visible, triggerOutro]);
 
   // Auto-unmute on the very first user gesture anywhere on the splash screen
   useEffect(() => {
-    if (!isHome || !visible || !isMuted || zoomingOut) return;
+    if (!visible || !isMuted || zoomingOut) return;
 
     const handleFirstActivity = (event: Event) => {
       if (userMutedRef.current || dismissedRef.current) return;
@@ -213,17 +184,28 @@ export function SplashScreen() {
       window.removeEventListener("pointerdown", handleFirstActivity);
       window.removeEventListener("keydown", handleFirstActivity);
     };
-  }, [isHome, visible, isMuted, zoomingOut, unmuteVideo]);
+  }, [visible, isMuted, zoomingOut, unmuteVideo]);
 
-  if (!isHome || !visible) return null;
+  if (!visible) return null;
 
-  const currentDest = optimizedDestinations[activeIndex];
+  const currentDest = DESTINATIONS[activeIndex];
+  const isFinalSlide = activeIndex === DESTINATIONS.length - 1;
+
+  // Shared transform for the hollow SVG portal mask and its subtle cream outline
+  const portalTransformStyle: React.CSSProperties = {
+    transformBox: "view-box",
+    transformOrigin: "50% 42%",
+    transform: zoomingOut ? "scale(10.5)" : entered ? "scale(1)" : "scale(0.92)",
+    transition: zoomingOut
+      ? "transform 2200ms cubic-bezier(0.45, 0.04, 0.28, 1)"
+      : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+  };
 
   return (
     <div
       aria-label="TrueWay Lanka welcome splash screen"
-      className={`fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[#091A2B] text-[#FAF6EE] select-none transition-opacity duration-[900ms] ease-out ${
-        zoomingOut ? "opacity-0 delay-[1200ms] pointer-events-none" : "opacity-100"
+      className={`fixed inset-0 z-[100] overflow-hidden text-[#FAF6EE] select-none ${
+        zoomingOut ? "pointer-events-none" : ""
       }`}
     >
       <style>{`
@@ -244,62 +226,217 @@ export function SplashScreen() {
         .trueway-eq-4 { animation: truewayEqPulse 0.95s ease-in-out 0.1s infinite; }
       `}</style>
 
-      {/* Background Video */}
-      <video
-        ref={videoRef}
-        src="/1210.mp4"
-        autoPlay
-        loop
-        muted={isMuted}
-        playsInline
-        preload="auto"
-        className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-transform duration-[2100ms] ease-out ${
-          zoomingOut ? "scale-[1.15]" : "scale-100"
-        }`}
-      />
-
-      {/* Atmospheric Navy Radial Glow & Scrim over Video */}
+      {/* LAYER 1: Ambient Video + Mandala Backdrop
+          Fades out smoothly behind Layer 2 once Slide 05 arrives so the hollow letters look straight through to HeroSection */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle at 50% 45%, rgba(15, 41, 66, 0.52) 0%, rgba(9, 26, 43, 0.72) 48%, rgba(9, 26, 43, 0.92) 85%)",
+          opacity: zoomingOut || isFinalSlide ? 0 : 1,
+          transition: zoomingOut
+            ? "opacity 150ms ease-out"
+            : isFinalSlide
+              ? "opacity 220ms ease-out 340ms"
+              : "opacity 300ms ease-out",
         }}
-      />
-
-      {/* Centerpiece Mandala / Lotus Watermark SVG */}
-      <div
-        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-all duration-700 ${
-          zoomingOut ? "opacity-0 scale-125" : "opacity-[0.14] scale-100"
-        }`}
       >
-        <svg
-          className="trueway-mandala-spin w-[520px] h-[520px] sm:w-[660px] sm:h-[660px] text-[#E8E0D0]"
-          viewBox="0 0 400 400"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <circle cx="200" cy="200" r="186" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
-          <circle cx="200" cy="200" r="154" stroke="currentColor" strokeWidth="0.75" />
-          <circle cx="200" cy="200" r="118" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 4" />
-          <circle cx="200" cy="200" r="76" stroke="#F26449" strokeWidth="0.9" strokeOpacity="0.7" />
-          <g stroke="currentColor" strokeWidth="0.7">
-            <path d="M200 14 C218 76, 218 124, 200 186 C182 124, 182 76, 200 14 Z" />
-            <path d="M200 214 C218 276, 218 324, 200 386 C182 324, 182 276, 200 214 Z" />
-            <path d="M14 200 C76 182, 124 182, 186 200 C124 218, 76 218, 14 200 Z" />
-            <path d="M214 200 C276 182, 324 182, 386 200 C324 218, 276 218, 214 200 Z" />
-            <path d="M68 68 C122 100, 156 134, 188 188 C134 156, 100 122, 68 68 Z" />
-            <path d="M332 68 C300 122, 266 156, 212 188 C244 134, 278 100, 332 68 Z" />
-            <path d="M68 332 C100 278, 134 244, 188 212 C156 266, 122 300, 68 332 Z" />
-            <path d="M332 332 C278 300, 244 266, 212 212 C266 244, 300 278, 332 332 Z" />
-          </g>
-          <g stroke="#F26449" strokeWidth="0.8" strokeOpacity="0.55">
-            <polygon points="200,52 348,200 200,348 52,200" />
-            <polygon points="95,95 305,95 305,305 95,305" />
-          </g>
-        </svg>
+        <video
+          ref={videoRef}
+          src="/1210.mp4"
+          autoPlay
+          loop
+          muted={isMuted}
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 45%, rgba(15, 41, 66, 0.52) 0%, rgba(9, 26, 43, 0.72) 48%, rgba(9, 26, 43, 0.92) 85%)",
+          }}
+        />
+
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.14]">
+          <svg
+            className="trueway-mandala-spin w-[520px] h-[520px] sm:w-[660px] sm:h-[660px] text-[#E8E0D0]"
+            viewBox="0 0 400 400"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="200" cy="200" r="186" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
+            <circle cx="200" cy="200" r="154" stroke="currentColor" strokeWidth="0.75" />
+            <circle cx="200" cy="200" r="118" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 4" />
+            <circle cx="200" cy="200" r="76" stroke="#F26449" strokeWidth="0.9" strokeOpacity="0.7" />
+            <g stroke="currentColor" strokeWidth="0.7">
+              <path d="M200 14 C218 76, 218 124, 200 186 C182 124, 182 76, 200 14 Z" />
+              <path d="M200 214 C218 276, 218 324, 200 386 C182 324, 182 276, 200 214 Z" />
+              <path d="M14 200 C76 182, 124 182, 186 200 C124 218, 76 218, 14 200 Z" />
+              <path d="M214 200 C276 182, 324 182, 386 200 C324 218, 276 218, 214 200 Z" />
+              <path d="M68 68 C122 100, 156 134, 188 188 C134 156, 100 122, 68 68 Z" />
+              <path d="M332 68 C300 122, 266 156, 212 188 C244 134, 278 100, 332 68 Z" />
+              <path d="M68 332 C100 278, 134 244, 188 212 C156 266, 122 300, 68 332 Z" />
+              <path d="M332 332 C278 300, 244 266, 212 212 C266 244, 300 278, 332 332 Z" />
+            </g>
+            <g stroke="#F26449" strokeWidth="0.8" strokeOpacity="0.55">
+              <polygon points="200,52 348,200 200,348 52,200" />
+              <polygon points="95,95 305,95 305,305 95,305" />
+            </g>
+          </svg>
+        </div>
       </div>
+
+      {/* LAYER 2: Transparent Knockout Portal SVG
+          - During zoomingOut: opaque #091A2B surrounds the hollow TRUEWAY / LANKA letters,
+            letting the real HeroSection image shine directly through at exact 1:1 viewport alignment,
+            then scales forward toward the screen and dissolves cleanly. */}
+      <svg
+        aria-label="Trueway Lanka"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          {/* Hollow cutout mask: white = navy backdrop, black = 100% transparent portal to HeroSection */}
+          <mask id="trueway-portal-mask">
+            <rect x="0" y="0" width="100%" height="100%" fill="white" />
+            <g style={portalTransformStyle}>
+              <text
+                x="50%"
+                y="46%"
+                dy="-0.09em"
+                textAnchor="middle"
+                fill="black"
+                style={TITLE_TEXT_STYLE}
+              >
+                TRUEWAY
+              </text>
+              <text
+                x="50%"
+                y="46%"
+                dy="0.81em"
+                textAnchor="middle"
+                fill="black"
+                style={TITLE_TEXT_STYLE}
+              >
+                LANKA
+              </text>
+            </g>
+          </mask>
+
+          {/* Clip path matching the exact title geometry for slides 01-05 over the splash video */}
+          <clipPath id="trueway-title-clip">
+            <text
+              x="50%"
+              y="46%"
+              dy="-0.09em"
+              textAnchor="middle"
+              style={TITLE_TEXT_STYLE}
+            >
+              TRUEWAY
+            </text>
+            <text
+              x="50%"
+              y="46%"
+              dy="0.81em"
+              textAnchor="middle"
+              style={TITLE_TEXT_STYLE}
+            >
+              LANKA
+            </text>
+          </clipPath>
+        </defs>
+
+        {/* Hollow Navy Portal Layer:
+            - Slides 01-04: opacity 0 (splash video plays behind clipped letters)
+            - Slide 05: fades to opacity 1 over 340ms, cleanly blanketing outside the letters while leaving the letters 100% transparent to HeroSection
+            - zoomingOut: stays opacity 1 while the transparent letters scale toward the screen, then dissolves cleanly to 0 */}
+        <rect
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          fill="#091A2B"
+          mask="url(#trueway-portal-mask)"
+          style={{
+            opacity: zoomingOut ? undefined : isFinalSlide ? 1 : 0,
+            transition: zoomingOut ? undefined : "opacity 340ms ease-out",
+            animation: zoomingOut ? "truewayPortalZoomFade 2250ms ease-out forwards" : "none",
+          }}
+        />
+
+        {/* Clipped Destination Photo Inside Title (exact 100vw x 100vh cover alignment matching HeroSection)
+            Hides seamlessly on Slide 05 once the hollow portal is active so the real Hero image shines directly through the letters. */}
+        <g
+          clipPath="url(#trueway-title-clip)"
+          style={{
+            opacity: zoomingOut || isFinalSlide ? 0 : entered ? 1 : 0,
+            transition: zoomingOut
+              ? "opacity 150ms ease-out"
+              : isFinalSlide
+                ? "opacity 220ms ease-out 560ms"
+                : "opacity 700ms ease-out",
+          }}
+        >
+          <image
+            href={currentDest.img}
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="xMidYMid slice"
+            style={{
+              filter: isFinalSlide ? "none" : "brightness(1.12) contrast(1.06)",
+            }}
+          />
+        </g>
+
+        {/* Crisp Cream Letter Outline Stroke — scales smoothly toward the screen in lockstep with the hollow mask */}
+        <g
+          style={{
+            ...portalTransformStyle,
+            opacity: zoomingOut ? 0 : entered ? 1 : 0,
+            transition: zoomingOut
+              ? "transform 2200ms cubic-bezier(0.45, 0.04, 0.28, 1), opacity 750ms ease-in 1200ms"
+              : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out",
+          }}
+        >
+          <text
+            x="50%"
+            y="46%"
+            dy="-0.09em"
+            textAnchor="middle"
+            fill="none"
+            stroke="rgba(250, 246, 238, 0.52)"
+            strokeWidth="1.75"
+            style={TITLE_TEXT_STYLE}
+          >
+            TRUEWAY
+          </text>
+          <text
+            x="50%"
+            y="46%"
+            dy="0.81em"
+            textAnchor="middle"
+            fill="none"
+            stroke="rgba(250, 246, 238, 0.52)"
+            strokeWidth="1.75"
+            style={TITLE_TEXT_STYLE}
+          >
+            LANKA
+          </text>
+        </g>
+      </svg>
+
+      {/* Keyframe for smooth Portal Mask dissolve during zoom-out */}
+      <style>{`
+        @keyframes truewayPortalZoomFade {
+          0% { opacity: 1; }
+          60% { opacity: 1; }
+          100% { opacity: 0; }
+        }
+      `}</style>
 
       {/* 1. TOP BAR */}
       <header
@@ -307,7 +444,6 @@ export function SplashScreen() {
           zoomingOut ? "opacity-0 -translate-y-3" : entered ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         }`}
       >
-        {/* Brand Identity */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="w-10 h-10 rounded-xl bg-[#0F2942] border border-[#FAF6EE]/20 flex items-center justify-center shadow-lg">
             <svg
@@ -334,7 +470,6 @@ export function SplashScreen() {
           </div>
         </div>
 
-        {/* Live Coordinates Pill */}
         <div className="hidden md:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0F2942]/85 border border-[#FAF6EE]/15 backdrop-blur-md shadow-sm">
           <span className="w-2 h-2 rounded-full bg-[#F26449] animate-pulse" />
           <span className="text-xs font-medium tracking-wider text-[#E8E0D0] uppercase tabular-nums whitespace-nowrap">
@@ -342,7 +477,6 @@ export function SplashScreen() {
           </span>
         </div>
 
-        {/* Right Controls: Sound Toggle + Skip */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
@@ -401,125 +535,96 @@ export function SplashScreen() {
         </div>
       </header>
 
-      {/* 2. CENTERPIECE: EYEBROW + PHOTO-MASKED "TRUEWAY LANKA" + DESTINATION TICKER */}
-      <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-4 text-center [perspective:1200px]">
-        {/* Sinhala + English Eyebrow */}
-        <div
-          className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/15 mb-5 transition-all duration-500 ${
-            zoomingOut ? "opacity-0 -translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-          }`}
-        >
+      {/* 2A. EYEBROW PILL — Positioned cleanly above the SVG Title */}
+      <div
+        className={`absolute inset-x-0 z-20 flex justify-center px-4 transition-all duration-500 ${
+          zoomingOut ? "opacity-0 -translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+        }`}
+        style={{ bottom: "calc(54% + clamp(4.25rem, min(14.8vw, 22.5vh), 15rem))" }}
+      >
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/15">
           <span className="text-xs font-medium text-[#F26449] tracking-wide">ආයුබෝවන්</span>
           <span className="text-[#FAF6EE]/30 text-xs">·</span>
           <span className="text-xs font-medium tracking-widest text-[#E8E0D0] uppercase whitespace-nowrap">
             Welcome to
           </span>
         </div>
+      </div>
 
-        {/* Massive Bold 2-Row Photo-Filled Display Typography — glides smoothly toward the screen at the end */}
-        <h1
-          className="font-splash font-black uppercase tracking-[-0.03em] leading-[0.88] px-2 will-change-transform"
-          style={{
-            fontSize: "clamp(3.25rem, 12.5vw, 10.5rem)",
-            backgroundImage: `url('${currentDest.optimizedImg}')`,
-            backgroundSize: "cover",
-            backgroundPosition: currentDest.pos,
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-            WebkitTextStroke: "2px rgba(250, 246, 238, 0.52)",
-            filter: "brightness(1.32) contrast(1.12) drop-shadow(0 20px 40px rgba(9, 26, 43, 0.85))",
-            transform: zoomingOut
-              ? "scale(2.6) translateZ(220px)"
-              : entered
-                ? "scale(1) translateZ(0px)"
-                : "scale(0.92) translateZ(-40px)",
-            opacity: zoomingOut ? 0 : entered ? 1 : 0,
-            transition: zoomingOut
-              ? "transform 2100ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 950ms ease-in 1150ms"
-              : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out",
-          }}
-        >
-          Trueway
-          <br />
-          Lanka
-        </h1>
-
-        {/* Destination Progress & Ticker */}
-        <div
-          className={`mt-6 flex flex-col items-center gap-3 transition-all duration-500 ${
-            zoomingOut ? "opacity-0 translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-          }`}
-        >
-          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/10 text-xs font-medium tracking-widest text-[#B8C7D9] uppercase tabular-nums">
-            <span className="text-[#F26449]">{currentDest.code}</span>
-            <span className="text-[#FAF6EE]/25">·</span>
-            <span>{currentDest.name}</span>
-          </div>
-
-          <div className="flex items-center gap-2" role="tablist" aria-label="Destination preview selector">
-            {DESTINATIONS.map((dest, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={dest.code}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={dest.name}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    isActive ? "w-7 bg-[#F26449]" : "w-2 bg-[#FAF6EE]/25 hover:bg-[#FAF6EE]/50"
-                  }`}
-                />
-              );
-            })}
-          </div>
-
-          {/* Prominent Centered Sound Prompt (auto-hides once sound is active) */}
-          <div className="mt-2 min-h-[42px] flex items-center justify-center">
-            <button
-              type="button"
-              data-splash-control="audio"
-              onClick={unmuteVideo}
-              aria-hidden={!isMuted}
-              tabIndex={isMuted ? 0 : -1}
-              className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#F26449]/15 hover:bg-[#F26449] border border-[#F26449]/70 text-[#FAF6EE] hover:text-[#091A2B] backdrop-blur-md shadow-[0_8px_28px_rgba(242,100,73,0.22)] transition-all duration-300 cursor-pointer ${
-                isMuted
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-95 pointer-events-none"
-              }`}
-            >
-              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F26449] group-hover:bg-[#091A2B] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F26449] group-hover:bg-[#091A2B]" />
-              </span>
-              <svg
-                className="w-4 h-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-              </svg>
-              <span className="text-xs font-semibold tracking-wider uppercase whitespace-nowrap">
-                Enable Sound
-              </span>
-              <span className="hidden sm:inline text-[11px] opacity-75 tracking-wide whitespace-nowrap">
-                · Tap anywhere
-              </span>
-            </button>
-          </div>
+      {/* 2B. DESTINATION TICKER + SOUND PROMPT — Positioned cleanly below the SVG Title */}
+      <div
+        className={`absolute inset-x-0 z-20 flex flex-col items-center gap-3 px-4 transition-all duration-500 ${
+          zoomingOut ? "opacity-0 translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+        }`}
+        style={{ top: "calc(46% + clamp(4.25rem, min(14.8vw, 22.5vh), 15rem))" }}
+      >
+        <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/10 text-xs font-medium tracking-widest text-[#B8C7D9] uppercase tabular-nums">
+          <span className="text-[#F26449]">{currentDest.code}</span>
+          <span className="text-[#FAF6EE]/25">·</span>
+          <span>{currentDest.name}</span>
         </div>
-      </section>
 
-      {/* 3. MINIMAL BOTTOM FLIGHT PROGRESS STRIP (No Bottom Illustrations) */}
+        <div className="flex items-center gap-2" role="tablist" aria-label="Destination preview selector">
+          {DESTINATIONS.map((dest, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={dest.code}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={dest.name}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  isActive ? "w-7 bg-[#F26449]" : "w-2 bg-[#FAF6EE]/25 hover:bg-[#FAF6EE]/50"
+                }`}
+              />
+            );
+          })}
+        </div>
+
+        <div className="mt-1 min-h-[42px] flex items-center justify-center">
+          <button
+            type="button"
+            data-splash-control="audio"
+            onClick={unmuteVideo}
+            aria-hidden={!isMuted}
+            tabIndex={isMuted ? 0 : -1}
+            className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#F26449]/15 hover:bg-[#F26449] border border-[#F26449]/70 text-[#FAF6EE] hover:text-[#091A2B] backdrop-blur-md shadow-[0_8px_28px_rgba(242,100,73,0.22)] transition-all duration-300 cursor-pointer ${
+              isMuted
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-95 pointer-events-none"
+            }`}
+          >
+            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F26449] group-hover:bg-[#091A2B] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F26449] group-hover:bg-[#091A2B]" />
+            </span>
+            <svg
+              className="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span className="text-xs font-semibold tracking-wider uppercase whitespace-nowrap">
+              Enable Sound
+            </span>
+            <span className="hidden sm:inline text-[11px] opacity-75 tracking-wide whitespace-nowrap">
+              · Tap anywhere
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* 3. BOTTOM FLIGHT PROGRESS STRIP */}
       <footer
-        className={`relative z-20 w-full max-w-[540px] mx-auto px-6 pb-8 transition-all duration-500 ${
+        className={`absolute bottom-0 inset-x-0 z-20 w-full max-w-[540px] mx-auto px-6 pb-8 transition-all duration-500 ${
           zoomingOut ? "opacity-0 translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
