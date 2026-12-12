@@ -173,7 +173,7 @@ function BuilderInner() {
         },
       ],
       totalLabel: formatPrice(totalEstimate),
-      messagePreview: `Hi Ceylon Trails! Please confirm availability for my custom Sri Lanka trip:\n• Route: ${stopNames.join(" → ")}\n• Dates: ${startDate} to ${endDate} (${nights} nights)\n• Group: ${adults} Adults${children ? `, ${children} Children` : ""}\n• Vehicle: ${selectedVehicle.name}\n• Stay: ${staySummary}\n• Add-ons: ${activeAddonNames.join(", ") || "None"}\n• Estimated Total: ${formatPrice(totalEstimate)}`,
+      messagePreview: `Hi TrueWay Lanka! Please confirm availability for my custom Sri Lanka trip:\n• Route: ${stopNames.join(" → ")}\n• Dates: ${startDate} to ${endDate} (${nights} nights)\n• Group: ${adults} Adults${children ? `, ${children} Children` : ""}\n• Vehicle: ${selectedVehicle.name}\n• Stay: ${staySummary}\n• Add-ons: ${activeAddonNames.join(", ") || "None"}\n• Estimated Total: ${formatPrice(totalEstimate)}`,
     });
   };
 

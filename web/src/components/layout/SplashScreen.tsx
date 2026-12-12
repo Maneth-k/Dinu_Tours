@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getImageProps } from "next/image";
+import { usePathname } from "next/navigation";
 import { useAppState } from "@/context/AppStateContext";
 
 interface DestinationSlide {
@@ -49,8 +51,10 @@ const SPLASH_DURATION_MS = 6500;
 const OUTRO_DURATION_MS = 2200;
 
 export function SplashScreen() {
-  const { markSplashDone } = useAppState();
-  const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const { splashDone, markSplashDone } = useAppState();
+  const [visible, setVisible] = useState(isHome);
   const [entered, setEntered] = useState(false);
   const [zoomingOut, setZoomingOut] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -59,6 +63,23 @@ export function SplashScreen() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const dismissedRef = useRef(false);
   const userMutedRef = useRef(false);
+
+  const optimizedDestinations = useMemo(
+    () =>
+      DESTINATIONS.map((dest) => {
+        const {
+          props: { src },
+        } = getImageProps({
+          src: dest.img,
+          alt: dest.name,
+          width: 1200,
+          height: 675,
+          quality: 75,
+        });
+        return { ...dest, optimizedImg: src || dest.img };
+      }),
+    [],
+  );
 
   const unmuteVideo = useCallback(() => {
     const video = videoRef.current;
@@ -103,6 +124,12 @@ export function SplashScreen() {
   }, [markSplashDone]);
 
   useEffect(() => {
+    if (!isHome) {
+      if (!splashDone) {
+        markSplashDone();
+      }
+      return;
+    }
     if (!visible) return;
 
     const previousOverflow = document.body.style.overflow;
@@ -129,10 +156,10 @@ export function SplashScreen() {
         });
     }
 
-    // Preload all splash images for flicker-free transitions
-    DESTINATIONS.forEach((dest) => {
+    // Preload optimized splash images for flicker-free transitions
+    optimizedDestinations.forEach((dest) => {
       const preload = new window.Image();
-      preload.src = dest.img;
+      preload.src = dest.optimizedImg;
     });
 
     // Cycle destination photo textures and settle on the final image (matching the Hero section)
@@ -164,11 +191,11 @@ export function SplashScreen() {
       window.cancelAnimationFrame(progressRaf);
       window.clearInterval(slideInterval);
     };
-  }, [visible, triggerOutro]);
+  }, [isHome, splashDone, visible, triggerOutro, markSplashDone, optimizedDestinations]);
 
   // Auto-unmute on the very first user gesture anywhere on the splash screen
   useEffect(() => {
-    if (!visible || !isMuted || zoomingOut) return;
+    if (!isHome || !visible || !isMuted || zoomingOut) return;
 
     const handleFirstActivity = (event: Event) => {
       if (userMutedRef.current || dismissedRef.current) return;
@@ -186,11 +213,11 @@ export function SplashScreen() {
       window.removeEventListener("pointerdown", handleFirstActivity);
       window.removeEventListener("keydown", handleFirstActivity);
     };
-  }, [visible, isMuted, zoomingOut, unmuteVideo]);
+  }, [isHome, visible, isMuted, zoomingOut, unmuteVideo]);
 
-  if (!visible) return null;
+  if (!isHome || !visible) return null;
 
-  const currentDest = DESTINATIONS[activeIndex];
+  const currentDest = optimizedDestinations[activeIndex];
 
   return (
     <div
@@ -394,7 +421,7 @@ export function SplashScreen() {
           className="font-splash font-black uppercase tracking-[-0.03em] leading-[0.88] px-2 will-change-transform"
           style={{
             fontSize: "clamp(3.25rem, 12.5vw, 10.5rem)",
-            backgroundImage: `url('${currentDest.img}')`,
+            backgroundImage: `url('${currentDest.optimizedImg}')`,
             backgroundSize: "cover",
             backgroundPosition: currentDest.pos,
             WebkitBackgroundClip: "text",

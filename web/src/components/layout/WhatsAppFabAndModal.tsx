@@ -33,7 +33,7 @@ export function WhatsAppFabAndModal() {
               { label: "Inquiry Type", value: "General Trip / Vehicle Availability" },
             ],
             messagePreview:
-              "Hi Ceylon Trails! I'm exploring your Sri Lanka travel packages and self-drive rentals and would like to speak with an advisor.",
+              "Hi TrueWay Lanka! I'm exploring your Sri Lanka travel packages and self-drive rentals and would like to speak with an advisor.",
           })
         }
         aria-label="Chat on WhatsApp"

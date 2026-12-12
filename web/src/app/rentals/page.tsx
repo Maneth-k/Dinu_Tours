@@ -55,7 +55,7 @@ function RentalsInner() {
         { label: "Daily Rate", value: formatPrice(vehicle.dailyRateLkr) },
       ],
       totalLabel: formatPrice(total),
-      messagePreview: `Hi Ceylon Trails! I'd like to reserve a ${vehicle.name} (${location}) from ${pickupDate} to ${returnDate} (${rentalDays} days). Estimated total: ${formatPrice(total)}.`,
+      messagePreview: `Hi TrueWay Lanka! I'd like to reserve a ${vehicle.name} (${location}) from ${pickupDate} to ${returnDate} (${rentalDays} days). Estimated total: ${formatPrice(total)}.`,
     });
   };
 
