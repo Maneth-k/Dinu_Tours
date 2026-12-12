@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  /* Main Brand Colour Schema */
+  --evergreen: #093C2F;
+  --white: #FDFEFD;
+  --golden-earth: #A0762A;
+  --white-2: #FFFDFC;
+  --golden-bronze: #C79940;
+
+  /* Semantic Theme Tokens */
+  --wf-bg: var(--white);
+  --wf-surface: color-mix(in srgb, var(--white-2) 94%, var(--golden-bronze) 6%);
+  --wf-placeholder: color-mix(in srgb, var(--white-2) 88%, var(--golden-bronze) 12%);
+  --wf-border: color-mix(in srgb, var(--golden-earth) 40%, var(--white-2) 60%);
+  --wf-border-subtle: color-mix(in srgb, var(--evergreen) 14%, var(--white) 86%);
+  --wf-ink: var(--evergreen);
+  --wf-muted: color-mix(in srgb, var(--evergreen) 68%, var(--white) 32%);
+  --wf-accent: var(--evergreen);
+  --wf-on-accent: var(--white);
+  --wf-whatsapp: #16a34a;
+  --wf-on-whatsapp: var(--white);
+  --wf-status-ok-bg: color-mix(in srgb, var(--evergreen) 10%, var(--white) 90%);
+  --wf-status-ok-text: var(--evergreen);
+  --wf-status-ok-border: color-mix(in srgb, var(--evergreen) 32%, var(--white) 68%);
+  --wf-status-warn-bg: #fee2e2;
+  --wf-status-warn-text: #991b1b;
+  --wf-status-warn-border: #fca5a5;
+}
+
+@theme inline {
+  --color-evergreen: var(--evergreen);
+  --color-brand-white: var(--white);
+  --color-golden-earth: var(--golden-earth);
+  --color-brand-white-2: var(--white-2);
+  --color-golden-bronze: var(--golden-bronze);
+  --color-wf-bg: var(--wf-bg);
+  --color-wf-surface: var(--wf-surface);
+  --color-wf-placeholder: var(--wf-placeholder);
+  --color-wf-border: var(--wf-border);
+  --color-wf-border-subtle: var(--wf-border-subtle);
+  --color-wf-ink: var(--wf-ink);
+  --color-wf-muted: var(--wf-muted);
+  --color-wf-accent: var(--wf-accent);
+  --color-wf-on-accent: var(--wf-on-accent);
+  --color-wf-whatsapp: var(--wf-whatsapp);
+  --color-wf-on-whatsapp: var(--wf-on-whatsapp);
+  --color-wf-ok-bg: var(--wf-status-ok-bg);
+  --color-wf-ok-text: var(--wf-status-ok-text);
+  --color-wf-ok-border: var(--wf-status-ok-border);
+  --color-wf-warn-bg: var(--wf-status-warn-bg);
+  --color-wf-warn-text: var(--wf-status-warn-text);
+  --color-wf-warn-border: var(--wf-status-warn-border);
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-splash: var(--font-montserrat), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--wf-bg);
+  color: var(--wf-ink);
+  font-family: var(--font-sans);
+}
+
+.wireframe-box {
+  background-color: var(--wf-placeholder);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
