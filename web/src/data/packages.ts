@@ -50,9 +50,9 @@ export const VIBES: VibeItem[] = [
   },
   {
     id: "family",
-    title: "Family & Group",
-    subtitle: "KDH Vans • Coaches",
-    sampleSpots: "Flexible pacing with dedicated driver",
+    title: "Culture & Heritage",
+    subtitle: "Sigiriya • Anuradhapura • Kandy",
+    sampleSpots: "Ancient kingdoms, sacred temples & family journeys",
     iconName: "users",
   },
 ];

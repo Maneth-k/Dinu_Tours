@@ -8,7 +8,7 @@ import { WhatsAppFabAndModal } from "@/components/layout/WhatsAppFabAndModal";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 
 export const metadata: Metadata = {
-  title: "Dinu Tours — Sri Lanka Travel & Rentals Wireframe",
+  title: "Trueway Lanka",
   description:
     "Interactive wireframe prototype for custom Sri Lanka trip packages, self-drive scooter/tuk-tuk rentals, and 3D fleet showcase.",
 };
@@ -17,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${inter.variable} ${archivoBlack.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-wf-bg text-wf-ink">

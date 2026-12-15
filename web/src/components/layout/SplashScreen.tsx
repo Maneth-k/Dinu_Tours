@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { archivoBlack } from "@/app/fonts";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useAppState } from "@/context/AppStateContext";
 
 interface DestinationSlide {
@@ -204,28 +205,10 @@ export function SplashScreen() {
   return (
     <div
       aria-label="TrueWay Lanka welcome splash screen"
-      className={`fixed inset-0 z-[100] overflow-hidden text-[#FAF6EE] select-none ${
+      className={`fixed inset-0 z-[100] overflow-hidden text-[#F2E8D5] select-none ${
         zoomingOut ? "pointer-events-none" : ""
       }`}
     >
-      <style>{`
-        @keyframes truewayMandalaSpin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes truewayEqPulse {
-          0%, 100% { transform: scaleY(0.4); }
-          50% { transform: scaleY(1); }
-        }
-        .trueway-mandala-spin {
-          animation: truewayMandalaSpin 90s linear infinite;
-        }
-        .trueway-eq-1 { animation: truewayEqPulse 1.1s ease-in-out infinite; }
-        .trueway-eq-2 { animation: truewayEqPulse 0.85s ease-in-out 0.2s infinite; }
-        .trueway-eq-3 { animation: truewayEqPulse 1.25s ease-in-out 0.4s infinite; }
-        .trueway-eq-4 { animation: truewayEqPulse 0.95s ease-in-out 0.1s infinite; }
-      `}</style>
-
       {/* LAYER 1: Ambient Video + Mandala Backdrop
           Fades out smoothly behind Layer 2 once Slide 05 arrives so the hollow letters look straight through to HeroSection */}
       <div
@@ -254,13 +237,13 @@ export function SplashScreen() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 45%, rgba(15, 41, 66, 0.52) 0%, rgba(9, 26, 43, 0.72) 48%, rgba(9, 26, 43, 0.92) 85%)",
+              "radial-gradient(circle at 50% 45%, rgba(20, 53, 41, 0.56) 0%, rgba(13, 38, 29, 0.76) 48%, rgba(8, 27, 20, 0.94) 85%)",
           }}
         />
 
         <div className="absolute inset-0 flex items-center justify-center opacity-[0.14]">
           <svg
-            className="trueway-mandala-spin w-[520px] h-[520px] sm:w-[660px] sm:h-[660px] text-[#E8E0D0]"
+            className="trueway-mandala-spin w-[520px] h-[520px] sm:w-[660px] sm:h-[660px] text-[#D9CCB4]"
             viewBox="0 0 400 400"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -269,7 +252,7 @@ export function SplashScreen() {
             <circle cx="200" cy="200" r="186" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
             <circle cx="200" cy="200" r="154" stroke="currentColor" strokeWidth="0.75" />
             <circle cx="200" cy="200" r="118" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 4" />
-            <circle cx="200" cy="200" r="76" stroke="#F26449" strokeWidth="0.9" strokeOpacity="0.7" />
+            <circle cx="200" cy="200" r="76" stroke="#C9933B" strokeWidth="0.9" strokeOpacity="0.7" />
             <g stroke="currentColor" strokeWidth="0.7">
               <path d="M200 14 C218 76, 218 124, 200 186 C182 124, 182 76, 200 14 Z" />
               <path d="M200 214 C218 276, 218 324, 200 386 C182 324, 182 276, 200 214 Z" />
@@ -280,7 +263,7 @@ export function SplashScreen() {
               <path d="M68 332 C100 278, 134 244, 188 212 C156 266, 122 300, 68 332 Z" />
               <path d="M332 332 C278 300, 244 266, 212 212 C266 244, 300 278, 332 332 Z" />
             </g>
-            <g stroke="#F26449" strokeWidth="0.8" strokeOpacity="0.55">
+            <g stroke="#C9933B" strokeWidth="0.8" strokeOpacity="0.55">
               <polygon points="200,52 348,200 200,348 52,200" />
               <polygon points="95,95 305,95 305,305 95,305" />
             </g>
@@ -357,7 +340,7 @@ export function SplashScreen() {
           y="0"
           width="100%"
           height="100%"
-          fill="#091A2B"
+          fill="#081B14"
           mask="url(#trueway-portal-mask)"
           style={{
             opacity: zoomingOut ? undefined : isFinalSlide ? 1 : 0,
@@ -408,7 +391,7 @@ export function SplashScreen() {
             dy="-0.09em"
             textAnchor="middle"
             fill="none"
-            stroke="rgba(250, 246, 238, 0.52)"
+            stroke="rgba(242, 232, 213, 0.54)"
             strokeWidth="1.75"
             style={TITLE_TEXT_STYLE}
           >
@@ -420,7 +403,7 @@ export function SplashScreen() {
             dy="0.81em"
             textAnchor="middle"
             fill="none"
-            stroke="rgba(250, 246, 238, 0.52)"
+            stroke="rgba(242, 232, 213, 0.54)"
             strokeWidth="1.75"
             style={TITLE_TEXT_STYLE}
           >
@@ -445,34 +428,24 @@ export function SplashScreen() {
         }`}
       >
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-[#0F2942] border border-[#FAF6EE]/20 flex items-center justify-center shadow-lg">
-            <svg
-              className="w-5 h-5 text-[#F26449]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9.5" />
-              <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" fillOpacity="0.2" />
-            </svg>
-          </div>
+          <BrandLogo
+            className="w-10 h-10 border border-[#C9933B]/60 shadow-lg"
+            sizes="40px"
+            priority
+          />
           <div className="leading-tight">
-            <div className="font-display font-semibold text-[#FAF6EE] tracking-wide text-sm uppercase whitespace-nowrap">
+            <div className="font-display font-semibold text-[#F2E8D5] tracking-wide text-sm uppercase whitespace-nowrap">
               TrueWay Lanka
             </div>
-            <div className="text-[11px] font-medium tracking-widest text-[#B8C7D9] uppercase whitespace-nowrap">
+            <div className="text-[11px] font-medium tracking-widest text-[#D9CCB4] uppercase whitespace-nowrap">
               Private Island Journeys
             </div>
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0F2942]/85 border border-[#FAF6EE]/15 backdrop-blur-md shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#F26449] animate-pulse" />
-          <span className="text-xs font-medium tracking-wider text-[#E8E0D0] uppercase tabular-nums whitespace-nowrap">
+        <div className="hidden md:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0D261D]/85 border border-[#F2E8D5]/15 backdrop-blur-md shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#C9933B] animate-pulse" />
+          <span className="text-xs font-medium tracking-wider text-[#D9CCB4] uppercase tabular-nums whitespace-nowrap">
             Colombo · 7.87° N, 80.77° E
           </span>
         </div>
@@ -484,26 +457,26 @@ export function SplashScreen() {
             onClick={toggleMute}
             aria-label={isMuted ? "Unmute background video" : "Mute background video"}
             title={isMuted ? "Unmute sound" : "Mute sound"}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0F2942]/85 border border-[#FAF6EE]/20 hover:border-[#F26449] text-[#FAF6EE] text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0D261D]/85 border border-[#F2E8D5]/20 hover:border-[#C9933B] text-[#F2E8D5] text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
           >
             <span className="flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
               <span
-                className={`w-[2.5px] h-3 bg-[#FAF6EE] rounded-full origin-bottom ${
+                className={`w-[2.5px] h-3 bg-[#F2E8D5] rounded-full origin-bottom ${
                   isMuted ? "scale-y-[0.35]" : "trueway-eq-1"
                 }`}
               />
               <span
-                className={`w-[2.5px] h-3.5 bg-[#F26449] rounded-full origin-bottom ${
+                className={`w-[2.5px] h-3.5 bg-[#C9933B] rounded-full origin-bottom ${
                   isMuted ? "scale-y-[0.35]" : "trueway-eq-2"
                 }`}
               />
               <span
-                className={`w-[2.5px] h-2.5 bg-[#FAF6EE] rounded-full origin-bottom ${
+                className={`w-[2.5px] h-2.5 bg-[#F2E8D5] rounded-full origin-bottom ${
                   isMuted ? "scale-y-[0.35]" : "trueway-eq-3"
                 }`}
               />
               <span
-                className={`w-[2.5px] h-3 bg-[#FAF6EE] rounded-full origin-bottom ${
+                className={`w-[2.5px] h-3 bg-[#F2E8D5] rounded-full origin-bottom ${
                   isMuted ? "scale-y-[0.35]" : "trueway-eq-4"
                 }`}
               />
@@ -515,11 +488,11 @@ export function SplashScreen() {
             type="button"
             data-splash-control="skip"
             onClick={triggerOutro}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0F2942]/85 border border-[#FAF6EE]/20 hover:border-[#F26449] text-[#FAF6EE] text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0D261D]/85 border border-[#F2E8D5]/20 hover:border-[#C9933B] text-[#F2E8D5] text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Skip</span>
             <svg
-              className="w-4 h-4 text-[#F26449]"
+              className="w-4 h-4 text-[#C9933B]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -542,10 +515,10 @@ export function SplashScreen() {
         }`}
         style={{ bottom: "calc(54% + clamp(4.25rem, min(14.8vw, 22.5vh), 15rem))" }}
       >
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/15">
-          <span className="text-xs font-medium text-[#F26449] tracking-wide">ආයුබෝවන්</span>
-          <span className="text-[#FAF6EE]/30 text-xs">·</span>
-          <span className="text-xs font-medium tracking-widest text-[#E8E0D0] uppercase whitespace-nowrap">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#081B14]/85 border border-[#F2E8D5]/15">
+          <span className="text-xs font-medium text-[#C9933B] tracking-wide">ආයුබෝවන්</span>
+          <span className="text-[#F2E8D5]/30 text-xs">·</span>
+          <span className="text-xs font-medium tracking-widest text-[#D9CCB4] uppercase whitespace-nowrap">
             Welcome to
           </span>
         </div>
@@ -558,9 +531,9 @@ export function SplashScreen() {
         }`}
         style={{ top: "calc(46% + clamp(4.25rem, min(14.8vw, 22.5vh), 15rem))" }}
       >
-        <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#091A2B]/85 border border-[#FAF6EE]/10 text-xs font-medium tracking-widest text-[#B8C7D9] uppercase tabular-nums">
-          <span className="text-[#F26449]">{currentDest.code}</span>
-          <span className="text-[#FAF6EE]/25">·</span>
+        <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#081B14]/85 border border-[#F2E8D5]/15 text-xs font-medium tracking-widest text-[#D9CCB4] uppercase tabular-nums">
+          <span className="text-[#C9933B]">{currentDest.code}</span>
+          <span className="text-[#F2E8D5]/25">·</span>
           <span>{currentDest.name}</span>
         </div>
 
@@ -574,7 +547,7 @@ export function SplashScreen() {
                 onClick={() => setActiveIndex(idx)}
                 aria-label={dest.name}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  isActive ? "w-7 bg-[#F26449]" : "w-2 bg-[#FAF6EE]/25 hover:bg-[#FAF6EE]/50"
+                  isActive ? "w-7 bg-[#C9933B]" : "w-2 bg-[#F2E8D5]/25 hover:bg-[#F2E8D5]/50"
                 }`}
               />
             );
@@ -588,15 +561,15 @@ export function SplashScreen() {
             onClick={unmuteVideo}
             aria-hidden={!isMuted}
             tabIndex={isMuted ? 0 : -1}
-            className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#F26449]/15 hover:bg-[#F26449] border border-[#F26449]/70 text-[#FAF6EE] hover:text-[#091A2B] backdrop-blur-md shadow-[0_8px_28px_rgba(242,100,73,0.22)] transition-all duration-300 cursor-pointer ${
+            className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#C9933B]/15 hover:bg-[#C9933B] border border-[#C9933B]/70 text-[#F2E8D5] hover:text-[#081B14] backdrop-blur-md shadow-[0_8px_28px_rgba(201,147,59,0.22)] transition-all duration-300 cursor-pointer ${
               isMuted
                 ? "opacity-100 scale-100"
                 : "opacity-0 scale-95 pointer-events-none"
             }`}
           >
             <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F26449] group-hover:bg-[#091A2B] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F26449] group-hover:bg-[#091A2B]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C9933B] group-hover:bg-[#081B14] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C9933B] group-hover:bg-[#081B14]" />
             </span>
             <svg
               className="w-4 h-4 shrink-0"
@@ -628,13 +601,13 @@ export function SplashScreen() {
           zoomingOut ? "opacity-0 translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        <div className="flex items-center justify-between text-[11px] font-medium tracking-widest text-[#B8C7D9] uppercase mb-2.5 tabular-nums">
+        <div className="flex items-center justify-between text-[11px] font-medium tracking-widest text-[#D9CCB4] uppercase mb-2.5 tabular-nums">
           <span>YOU → CMB · Sri Lanka</span>
-          <span className="text-[#F26449]">{Math.round(progress)}%</span>
+          <span className="text-[#C9933B]">{Math.round(progress)}%</span>
         </div>
-        <div className="h-1 w-full rounded-full bg-[#0F2942] border border-[#FAF6EE]/10 overflow-hidden">
+        <div className="h-1 w-full rounded-full bg-[#143529] border border-[#F2E8D5]/15 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#F26449] to-[#FAF6EE] transition-[width] duration-75 ease-linear"
+            className="h-full rounded-full bg-gradient-to-r from-[#C9933B] to-[#F2E8D5] transition-[width] duration-75 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>

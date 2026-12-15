@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useAppState } from "@/context/AppStateContext";
-import { DESTINATIONS } from "@/data/destinations";
-import { PACKAGES, VIBES } from "@/data/packages";
+import { PACKAGES } from "@/data/packages";
 import {
   ArrowRightIcon,
   CarIcon,
@@ -54,72 +53,6 @@ export function HomeSections() {
 
   return (
     <>
-      {/* 2. Vibe Selector Strip: "Start with a Vibe" */}
-      <section
-        id="home-next-section"
-        className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink">
-              Start with a Vibe
-            </h2>
-            <p className="text-sm md:text-base text-wf-muted mt-1">
-              Pick a travel mood to browse curated routes, stays, and vehicle options.
-            </p>
-          </div>
-          <Link
-            href="/packages"
-            className="text-xs md:text-sm font-medium text-wf-ink underline underline-offset-4 hover:text-wf-muted"
-          >
-            View all packages →
-          </Link>
-        </div>
-
-        {/* Desktop 4-col grid / Mobile horizontal snap scroll */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 md:pb-0">
-          {VIBES.map((vibe) => (
-            <Link
-              key={vibe.id}
-              href={`/packages?vibe=${vibe.id}`}
-              className="min-w-[210px] md:min-w-0 shrink-0 snap-start group rounded-xl border border-wf-border-subtle bg-wf-surface p-4 md:p-5 flex flex-col justify-between gap-4 hover:border-wf-ink transition-colors"
-            >
-              <div className="w-full h-20 rounded-lg border border-dashed border-wf-border wireframe-box flex items-center justify-center text-wf-muted">
-                <ImagePlaceholderIcon className="w-6 h-6" />
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex flex-col">
-                  <span className="font-display text-base md:text-lg font-semibold text-wf-ink">
-                    {vibe.title}
-                  </span>
-                  <span className="text-xs text-wf-muted">{vibe.subtitle}</span>
-                </div>
-                <ArrowRightIcon className="w-4 h-4 text-wf-muted group-hover:text-wf-ink shrink-0" />
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Popular Destinations Quick Filter Strip */}
-        <div className="mt-6 rounded-xl border border-dashed border-wf-border bg-wf-surface p-4 md:p-5 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-medium text-wf-ink">Popular Sri Lanka Destinations</span>
-            <span className="text-xs text-wf-muted">Click a destination to filter packages</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {DESTINATIONS.filter((d) => d.id !== "colombo").map((dest) => (
-              <Link
-                key={dest.id}
-                href={`/packages?stop=${dest.id}`}
-                className="rounded-full border border-wf-border-subtle bg-wf-bg px-3 py-1 text-xs font-medium text-wf-ink hover:border-wf-ink transition-colors"
-              >
-                {dest.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 3. Featured Curated Packages */}
       <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
         <div className="flex flex-col gap-1 mb-6">
