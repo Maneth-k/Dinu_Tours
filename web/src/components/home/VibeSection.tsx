@@ -2,66 +2,44 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { PACKAGES } from "@/data/packages";
 import type { VibeId } from "@/data/destinations";
 import { ArrowRightIcon, SlidersIcon } from "@/components/ui/Icons";
 
-interface VibeScene {
+interface VibeSceneMedia {
   id: string;
-  label: string;
-  caption: string;
   img: string;
   alt: string;
-  /** Optional focal crop class while additional dedicated scene photos are being added */
   imgClass?: string;
 }
 
-interface VibeExperience {
+interface VibeMediaConfig {
   id: VibeId;
   num: string;
-  moodBadge: string;
-  pace: string;
-  title: string;
-  story: string;
-  scenes: VibeScene[];
+  scenes: VibeSceneMedia[];
 }
 
-/**
- * Multi-image showcase data for each travel vibe.
- * To add dedicated photography for individual scenes, drop images into
- * `web/public/imgs/` and update each scene's `img` path below.
- */
-const VIBE_EXPERIENCES: VibeExperience[] = [
+const VIBE_CONFIGS: VibeMediaConfig[] = [
   {
     id: "beach",
     num: "01",
-    moodBadge: "Salt Air & Sunsets",
-    pace: "Slow · Sun-Soaked",
-    title: "Beach Chill",
-    story:
-      "Barefoot mornings, warm turquoise swells, and unhurried golden-hour drives along palm-fringed coves.",
     scenes: [
       {
         id: "beach-headland",
-        label: "Palm Headlands",
-        caption: "Red-earth cliffs & swaying coconut groves above rolling Indian Ocean surf",
         img: "/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg",
         alt: "Coconut palms overlooking turquoise ocean surf on Sri Lanka's southern coast",
         imgClass: "object-center",
       },
       {
         id: "beach-bays",
-        label: "Golden Bays",
-        caption: "Sunlit turquoise coves from Mirissa to Galle's Dutch-colonial ramparts",
         img: "/imgs/sarmat-batagov-cuZbrYoimv8-unsplash.jpg",
         alt: "Aerial golden-hour view of Mirissa bay and southern Sri Lanka coastline",
         imgClass: "object-center",
       },
       {
         id: "beach-horizon",
-        label: "Ocean Horizons",
-        caption: "Dawn whale cruises, surf-town cafes, and barefoot sunset dinners",
         img: "/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg",
         alt: "Warm coastal horizon and palm silhouettes at dusk in southern Sri Lanka",
         imgClass: "object-top scale-110",
@@ -71,32 +49,21 @@ const VIBE_EXPERIENCES: VibeExperience[] = [
   {
     id: "hill",
     num: "02",
-    moodBadge: "Cloud Forests & Tea",
-    pace: "Cool · Restorative",
-    title: "Hill Country",
-    story:
-      "Crisp mountain mist, open-door highland train rides, and fresh Ceylon tea overlooking emerald valleys.",
     scenes: [
       {
         id: "hill-rail",
-        label: "Scenic Rail Rides",
-        caption: "Iconic blue highland trains gliding across stone arches in Ella",
         img: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
         alt: "Blue highland train gliding over the Nine Arch Bridge in lush Sri Lankan hills",
         imgClass: "object-center",
       },
       {
         id: "hill-ridges",
-        label: "Misty Ridges",
-        caption: "Sunrise hikes above cloud-draped peaks and cool mountain air",
         img: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
         alt: "Misty emerald ridges and forest canopies in Sri Lanka's central highlands",
         imgClass: "object-top scale-110",
       },
       {
         id: "hill-tea",
-        label: "Ceylon Tea Trails",
-        caption: "Winding estate roads, colonial tea bungalows, and cascading waterfalls",
         img: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
         alt: "Lush green highland valleys and tea country foliage in Ella",
         imgClass: "object-bottom scale-110",
@@ -106,32 +73,21 @@ const VIBE_EXPERIENCES: VibeExperience[] = [
   {
     id: "wildlife",
     num: "03",
-    moodBadge: "Untamed & Wild",
-    pace: "Raw · Adventurous",
-    title: "Wildlife & Safari",
-    story:
-      "First-light 4x4 tracks through dry-zone jungles, river-bathing elephant herds, and golden dusk safaris.",
     scenes: [
       {
         id: "wildlife-herds",
-        label: "River Elephants",
-        caption: "Wild Asian elephant herds gathering along sunlit riverbanks",
         img: "/imgs/hlk-photography-elephants-6498609_1920.jpg",
         alt: "Wild Asian elephants wading together in a sunlit Sri Lankan river",
         imgClass: "object-center",
       },
       {
         id: "wildlife-jeep",
-        label: "Private 4x4 Drives",
-        caption: "Early-morning tracker drives into Yala and Udawalawe wilderness",
         img: "/imgs/hlk-photography-elephants-6498609_1920.jpg",
         alt: "Elephants crossing rocky river waters in Sri Lanka wildlife sanctuary",
         imgClass: "object-left scale-110",
       },
       {
         id: "wildlife-dusk",
-        label: "Bush Sunsets",
-        caption: "Quiet golden-hour wildlife encounters away from crowded trails",
         img: "/imgs/hlk-photography-elephants-6498609_1920.jpg",
         alt: "Herd of elephants bathed in warm afternoon sunlight along river rocks",
         imgClass: "object-right scale-110",
@@ -141,32 +97,21 @@ const VIBE_EXPERIENCES: VibeExperience[] = [
   {
     id: "family",
     num: "04",
-    moodBadge: "Living History",
-    pace: "Soulful · Timeless",
-    title: "Culture & Heritage",
-    story:
-      "Sunrise climbs up ancient rock fortresses, lotus-lined temple courtyards, and 2,500-year-old kingdoms.",
     scenes: [
       {
         id: "culture-stupas",
-        label: "Sacred Stupas",
-        caption: "Towering whitewashed dagobas glowing in quiet morning light",
         img: "/imgs/ishan-kahapola-arachchi-fQe-2x2YflU-unsplash.jpg",
         alt: "Ancient whitewashed stupa rising above palms in warm sunrise light in Sri Lanka",
         imgClass: "object-center",
       },
       {
         id: "culture-kingdoms",
-        label: "Ancient Kingdoms",
-        caption: "Royal rock citadels, carved stone reservoirs, and UNESCO heritage trails",
         img: "/imgs/ishan-kahapola-arachchi-fQe-2x2YflU-unsplash.jpg",
         alt: "Historic monument skyline and palm silhouettes in Anuradhapura",
         imgClass: "object-top scale-110",
       },
       {
         id: "culture-stories",
-        label: "Local Storytelling",
-        caption: "Unrushed temple walks and authentic village kitchens with local hosts",
         img: "/imgs/ishan-kahapola-arachchi-fQe-2x2YflU-unsplash.jpg",
         alt: "Sacred courtyard greenery surrounding ancient Sri Lankan stupa",
         imgClass: "object-bottom scale-110",
@@ -176,6 +121,7 @@ const VIBE_EXPERIENCES: VibeExperience[] = [
 ];
 
 export function VibeSection() {
+  const t = useTranslations("vibes");
   const [activeVibeId, setActiveVibeId] = useState<VibeId>("beach");
   const [sceneIndexByVibe, setSceneIndexByVibe] = useState<Record<VibeId, number>>({
     beach: 0,
@@ -185,13 +131,13 @@ export function VibeSection() {
   });
 
   const activeVibe =
-    VIBE_EXPERIENCES.find((v) => v.id === activeVibeId) ?? VIBE_EXPERIENCES[0];
+    VIBE_CONFIGS.find((v) => v.id === activeVibeId) ?? VIBE_CONFIGS[0];
   const activeMobileSceneIdx = sceneIndexByVibe[activeVibe.id] ?? 0;
   const activeMobileScene = activeVibe.scenes[activeMobileSceneIdx] ?? activeVibe.scenes[0];
   const activeMobileRouteCount = PACKAGES.filter((pkg) => pkg.vibe === activeVibe.id).length;
 
   const setVibeScene = (vibeId: VibeId, idx: number) => {
-    const vibe = VIBE_EXPERIENCES.find((v) => v.id === vibeId);
+    const vibe = VIBE_CONFIGS.find((v) => v.id === vibeId);
     if (!vibe) return;
     const normalized = (idx + vibe.scenes.length) % vibe.scenes.length;
     setSceneIndexByVibe((prev) => ({ ...prev, [vibeId]: normalized }));
@@ -208,18 +154,17 @@ export function VibeSection() {
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-6 h-[2px] rounded-full bg-[#D4A017]" aria-hidden="true" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A0762A]">
-              Travel by Feeling
+              {t("eyebrow")}
             </span>
           </div>
           <h2
             id="vibe-section-heading"
             className="font-display text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-[#0D261C] leading-[1.08]"
           >
-            Start with a Vibe
+            {t("heading")}
           </h2>
           <p className="text-sm sm:text-base text-[#465C50] mt-2.5 leading-relaxed text-pretty">
-            Choose the rhythm you&apos;re craving and preview the moments inside each journey—we&apos;ll
-            shape the routes, chauffeur, and stays around how you want to feel.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -227,20 +172,24 @@ export function VibeSection() {
           href="/packages"
           className="group self-start md:self-end inline-flex items-center gap-2.5 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] hover:bg-[#0D261C] hover:text-[#F7F1E5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0D261C] transition-all duration-300 whitespace-nowrap shadow-xs"
         >
-          <span>Explore All Routes</span>
+          <span>{t("exploreAll")}</span>
           <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      {/* ================================================================= */}
-      {/* DESKTOP (lg+): EXPANDING 4-PANEL ACCORDION + 3-PHOTO FILMSTRIP    */}
-      {/* ================================================================= */}
+      {/* DESKTOP (lg+): EXPANDING 4-PANEL ACCORDION + 3-PHOTO FILMSTRIP */}
       <div className="hidden lg:flex items-stretch gap-3.5 h-[560px] w-full">
-        {VIBE_EXPERIENCES.map((vibe) => {
+        {VIBE_CONFIGS.map((vibe) => {
           const isExpanded = vibe.id === activeVibeId;
           const sceneIdx = sceneIndexByVibe[vibe.id] ?? 0;
           const currentScene = vibe.scenes[sceneIdx] ?? vibe.scenes[0];
           const routeCount = PACKAGES.filter((pkg) => pkg.vibe === vibe.id).length;
+
+          const vibeTitle = t(`items.${vibe.id}.title`);
+          const vibeMood = t(`items.${vibe.id}.moodBadge`);
+          const vibePace = t(`items.${vibe.id}.pace`);
+          const vibeStory = t(`items.${vibe.id}.story`);
+          const currentCaption = t(`items.${vibe.id}.scenes.${currentScene.id}.caption`);
 
           return (
             <div
@@ -280,7 +229,6 @@ export function VibeSection() {
                   );
                 })}
 
-                {/* Deep Forest Green Atmospheric Scrim */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 transition-opacity duration-500"
@@ -293,20 +241,18 @@ export function VibeSection() {
               </div>
 
               {isExpanded ? (
-                /* EXPANDED PANEL CONTENT */
                 <div className="relative z-10 h-full p-6 xl:p-7 flex flex-col justify-between">
-                  {/* Top Bar: Mood Badge + Live Scene Caption + Photo Counter */}
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D261C]/75 backdrop-blur-md border border-[#EFE6D5]/20 text-[11px] font-medium tracking-wide text-[#F7F1E5] shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E09F3E]" aria-hidden="true" />
-                        <span>{vibe.moodBadge}</span>
+                        <span>{vibeMood}</span>
                       </span>
                       <span
                         key={currentScene.id}
                         className="hero-text-rise hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-[#F7F1E5]/12 backdrop-blur-md border border-[#EFE6D5]/15 text-[11px] font-medium text-[#EFE6D5] truncate"
                       >
-                        {currentScene.caption}
+                        {currentCaption}
                       </span>
                     </div>
 
@@ -316,28 +262,27 @@ export function VibeSection() {
                     </div>
                   </div>
 
-                  {/* Bottom Editorial Story + Interactive 3-Photo Filmstrip + CTA */}
                   <div className="flex flex-col gap-4">
                     <div key={`story-${vibe.id}`} className="hero-text-rise max-w-lg">
                       <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E09F3E] mb-1.5">
-                        {vibe.num} · {vibe.pace}
+                        {vibe.num} · {vibePace}
                       </span>
                       <h3 className="font-display text-3xl xl:text-4xl font-extrabold tracking-tight text-[#F7F1E5] leading-[1.05]">
-                        {vibe.title}
+                        {vibeTitle}
                       </h3>
                       <p className="mt-2 text-sm text-[#EFE6D5]/90 leading-relaxed text-pretty">
-                        {vibe.story}
+                        {vibeStory}
                       </p>
                     </div>
 
-                    {/* Interactive 3-Thumbnail Photo Filmstrip */}
                     <div
                       role="group"
-                      aria-label={`${vibe.title} photo gallery`}
+                      aria-label={vibeTitle}
                       className="grid grid-cols-3 gap-2.5 pt-1"
                     >
                       {vibe.scenes.map((scene, idx) => {
                         const isSelected = idx === sceneIdx;
+                        const sceneLabel = t(`items.${vibe.id}.scenes.${scene.id}.label`);
                         return (
                           <button
                             key={scene.id}
@@ -353,7 +298,7 @@ export function VibeSection() {
                           >
                             <Image
                               src={scene.img}
-                              alt={scene.label}
+                              alt={sceneLabel}
                               fill
                               sizes="180px"
                               className={`object-cover ${scene.imgClass ?? "object-center"} transition-transform duration-500 group-hover/thumb:scale-105`}
@@ -364,7 +309,7 @@ export function VibeSection() {
                             />
                             <span className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between gap-1">
                               <span className="text-[11px] font-semibold text-[#F7F1E5] truncate">
-                                {scene.label}
+                                {sceneLabel}
                               </span>
                               <span
                                 className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
@@ -377,17 +322,15 @@ export function VibeSection() {
                       })}
                     </div>
 
-                    {/* Expanded Card Footer: Route Count + Gold Primary CTA */}
                     <div className="pt-3.5 border-t border-[#EFE6D5]/15 flex items-center justify-between gap-4">
                       <span className="text-xs font-medium text-[#C8D3CD]">
-                        {routeCount} curated {routeCount === 1 ? "journey" : "journeys"} ready to
-                        customize
+                        {t("journeysReady", { count: routeCount })}
                       </span>
                       <Link
                         href={`/packages?vibe=${vibe.id}`}
                         className="group/cta inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-xs xl:text-sm font-bold shadow-lg transition-colors whitespace-nowrap"
                       >
-                        <span>Explore {vibe.title}</span>
+                        <span>{t("exploreVibe", { title: vibeTitle })}</span>
                         <span className="w-7 h-7 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
                           <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" />
                         </span>
@@ -396,12 +339,11 @@ export function VibeSection() {
                   </div>
                 </div>
               ) : (
-                /* COLLAPSED COMPANION PANEL BUTTON */
                 <button
                   type="button"
                   onClick={() => setActiveVibeId(vibe.id)}
                   aria-expanded={false}
-                  aria-label={`Expand ${vibe.title} experience`}
+                  aria-label={vibeTitle}
                   className="relative z-10 w-full h-full p-5 flex flex-col justify-between text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
                 >
                   <div className="flex items-center justify-between gap-2 w-full">
@@ -415,13 +357,13 @@ export function VibeSection() {
 
                   <div className="flex flex-col gap-1.5">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E09F3E]">
-                      {vibe.moodBadge}
+                      {vibeMood}
                     </span>
                     <h3 className="font-display text-xl font-extrabold tracking-tight text-[#F7F1E5] leading-snug">
-                      {vibe.title}
+                      {vibeTitle}
                     </h3>
                     <span className="text-[11px] font-medium text-[#C8D3CD]/90 mt-0.5">
-                      {vibe.scenes.length} moments · Click to preview
+                      {t("momentsClickHint", { count: vibe.scenes.length })}
                     </span>
                   </div>
                 </button>
@@ -431,17 +373,10 @@ export function VibeSection() {
         })}
       </div>
 
-      {/* ================================================================= */}
-      {/* MOBILE & TABLET (< lg): 4-VIBE SELECTOR + EXPANDED PHOTO GALLERY  */}
-      {/* ================================================================= */}
+      {/* MOBILE & TABLET (< lg): 4-VIBE SELECTOR + EXPANDED PHOTO GALLERY */}
       <div className="lg:hidden flex flex-col gap-3.5">
-        {/* Compact 4-Vibe Selector (2x2 on phones, 4-across on tablets — zero overflow) */}
-        <div
-          role="tablist"
-          aria-label="Choose a Sri Lanka travel vibe"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2"
-        >
-          {VIBE_EXPERIENCES.map((vibe) => {
+        <div role="tablist" aria-label={t("heading")} className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {VIBE_CONFIGS.map((vibe) => {
             const isSelected = vibe.id === activeVibe.id;
             return (
               <button
@@ -464,16 +399,14 @@ export function VibeSection() {
                   {vibe.num}
                 </span>
                 <span className="block font-display text-xs sm:text-sm font-bold leading-snug truncate mt-0.5">
-                  {vibe.title}
+                  {t(`items.${vibe.id}.title`)}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Mobile Showcase Card */}
         <div className="rounded-[26px] overflow-hidden bg-[#0D261C] text-[#F7F1E5] border border-[#D4A017]/40 shadow-[0_20px_48px_rgba(13,38,28,0.22)]">
-          {/* Lead Full-Bleed Image Stage */}
           <div className="relative h-[300px] sm:h-[380px] w-full overflow-hidden">
             {activeVibe.scenes.map((scene, idx) => {
               const isCurrent = idx === activeMobileSceneIdx;
@@ -496,7 +429,6 @@ export function VibeSection() {
               );
             })}
 
-            {/* Atmospheric Scrim */}
             <div
               aria-hidden="true"
               className="absolute inset-0"
@@ -506,11 +438,10 @@ export function VibeSection() {
               }}
             />
 
-            {/* Top Bar: Mood Pill + Counter */}
             <div className="relative z-10 p-4 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D261C]/75 backdrop-blur-md border border-[#EFE6D5]/20 text-[11px] font-medium text-[#F7F1E5]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E09F3E]" aria-hidden="true" />
-                <span>{activeVibe.moodBadge}</span>
+                <span>{t(`items.${activeVibe.id}.moodBadge`)}</span>
               </span>
 
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0D261C]/70 backdrop-blur-md border border-[#EFE6D5]/15 text-[11px] font-semibold tabular-nums">
@@ -519,14 +450,13 @@ export function VibeSection() {
               </span>
             </div>
 
-            {/* Bottom Overlay inside Stage: Scene Caption + Prev/Next Scene Arrows */}
             <div className="absolute inset-x-0 bottom-0 z-10 p-4 flex items-end justify-between gap-3">
               <div key={activeMobileScene.id} className="hero-text-rise min-w-0">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E09F3E]">
-                  {activeMobileScene.label}
+                  {t(`items.${activeVibe.id}.scenes.${activeMobileScene.id}.label`)}
                 </span>
                 <p className="text-xs sm:text-sm text-[#F7F1E5]/95 leading-snug mt-0.5 text-pretty">
-                  {activeMobileScene.caption}
+                  {t(`items.${activeVibe.id}.scenes.${activeMobileScene.id}.caption`)}
                 </p>
               </div>
 
@@ -534,7 +464,7 @@ export function VibeSection() {
                 <button
                   type="button"
                   onClick={() => setVibeScene(activeVibe.id, activeMobileSceneIdx - 1)}
-                  aria-label="Previous experience photo"
+                  aria-label={t("prevPhoto")}
                   className="w-8 h-8 rounded-full bg-[#0D261C]/80 border border-[#EFE6D5]/25 text-[#F7F1E5] flex items-center justify-center cursor-pointer"
                 >
                   <svg
@@ -553,7 +483,7 @@ export function VibeSection() {
                 <button
                   type="button"
                   onClick={() => setVibeScene(activeVibe.id, activeMobileSceneIdx + 1)}
-                  aria-label="Next experience photo"
+                  aria-label={t("nextPhoto")}
                   className="w-8 h-8 rounded-full bg-[#D4A017] text-[#0D261C] flex items-center justify-center cursor-pointer"
                 >
                   <svg
@@ -573,15 +503,11 @@ export function VibeSection() {
             </div>
           </div>
 
-          {/* Mobile 3-Photo Interactive Filmstrip + Story + CTA */}
           <div className="p-4 sm:p-5 flex flex-col gap-4">
-            <div
-              role="group"
-              aria-label={`${activeVibe.title} photo thumbnails`}
-              className="grid grid-cols-3 gap-2"
-            >
+            <div role="group" aria-label={t(`items.${activeVibe.id}.title`)} className="grid grid-cols-3 gap-2">
               {activeVibe.scenes.map((scene, idx) => {
                 const isSelected = idx === activeMobileSceneIdx;
+                const label = t(`items.${activeVibe.id}.scenes.${scene.id}.label`);
                 return (
                   <button
                     key={scene.id}
@@ -596,7 +522,7 @@ export function VibeSection() {
                   >
                     <Image
                       src={scene.img}
-                      alt={scene.label}
+                      alt={label}
                       fill
                       sizes="33vw"
                       className={`object-cover ${scene.imgClass ?? "object-center"}`}
@@ -606,7 +532,7 @@ export function VibeSection() {
                       className="absolute inset-0 bg-gradient-to-t from-[#0D261C]/90 via-transparent to-transparent"
                     />
                     <span className="absolute bottom-1 left-1.5 right-1.5 text-[10px] font-semibold text-[#F7F1E5] truncate">
-                      {scene.label}
+                      {label}
                     </span>
                   </button>
                 );
@@ -615,26 +541,25 @@ export function VibeSection() {
 
             <div className="flex flex-col gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E09F3E]">
-                {activeVibe.pace}
+                {t(`items.${activeVibe.id}.pace`)}
               </span>
               <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#F7F1E5]">
-                {activeVibe.title}
+                {t(`items.${activeVibe.id}.title`)}
               </h3>
               <p className="text-xs sm:text-sm text-[#EFE6D5]/88 leading-relaxed text-pretty">
-                {activeVibe.story}
+                {t(`items.${activeVibe.id}.story`)}
               </p>
             </div>
 
             <div className="pt-3 border-t border-[#EFE6D5]/15 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-medium text-[#C8D3CD]">
-                {activeMobileRouteCount} curated{" "}
-                {activeMobileRouteCount === 1 ? "journey" : "journeys"}
+                {t("journeysCount", { count: activeMobileRouteCount })}
               </span>
               <Link
                 href={`/packages?vibe=${activeVibe.id}`}
                 className="inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-xs sm:text-sm font-bold shadow-md transition-colors whitespace-nowrap"
               >
-                <span>Explore {activeVibe.title}</span>
+                <span>{t("exploreVibe", { title: t(`items.${activeVibe.id}.title`) })}</span>
                 <span className="w-7 h-7 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
                   <ArrowRightIcon className="w-3.5 h-3.5" />
                 </span>
@@ -647,15 +572,14 @@ export function VibeSection() {
       {/* Subtle Blend-Your-Own Invitation */}
       <div className="mt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl bg-[#FFFDFC] border border-[#D4C4A8]/70 px-5 py-4">
         <p className="text-xs sm:text-sm text-[#465C50]">
-          <span className="font-semibold text-[#0D261C]">Can&apos;t pick just one?</span> Blend
-          beaches, misty tea hills, wildlife &amp; ancient cities into a single private route.
+          <span className="font-semibold text-[#0D261C]">{t("mixLead")}</span> {t("mixText")}
         </p>
         <Link
           href="/build-your-trip"
           className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D261C] hover:text-[#A0762A] transition-colors whitespace-nowrap shrink-0"
         >
           <SlidersIcon className="w-4 h-4 text-[#D4A017]" />
-          <span>Mix Your Own Vibe</span>
+          <span>{t("mixCta")}</span>
           <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
       </div>

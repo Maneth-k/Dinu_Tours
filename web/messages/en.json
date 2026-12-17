@@ -1,0 +1,430 @@
+{
+  "metadata": {
+    "title": "TrueWay Lanka — Private Sri Lanka Tours, Chauffeurs & Rentals",
+    "description": "Handcrafted private Sri Lanka tours with licensed chauffeur-guides, transparent USD/EUR/LKR quotes, and self-drive scooter & tuk-tuk rentals.",
+    "contactTitle": "Contact Us | TrueWay Lanka",
+    "contactDescription": "Reach our Colombo travel desk 24/7 via WhatsApp or email for bespoke Sri Lanka itineraries, chauffeur-driven tours, and vehicle rentals."
+  },
+  "nav": {
+    "brandSubtitle": "Private Journeys",
+    "home": "Home",
+    "packages": "Packages",
+    "buildTrip": "Build a Trip",
+    "rentals": "Rent a Ride",
+    "fleet": "Our Fleet",
+    "languageLabel": "Select language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "suggestionBanner": {
+    "deMessage": "Diese Seite ist auf Deutsch verfügbar.",
+    "deAction": "Auf Deutsch wechseln",
+    "ruMessage": "Эта страница доступна на русском языке.",
+    "ruAction": "Перейти на русский",
+    "enMessage": "This page is also available in English.",
+    "enAction": "Switch to English",
+    "dismiss": "Dismiss language suggestion"
+  },
+  "hero": {
+    "sectionAria": "Featured Sri Lanka Destinations",
+    "exploreDestination": "Explore Destination",
+    "discoverTours": "Discover Tours",
+    "saveDestination": "Save destination to itinerary",
+    "removeDestination": "Remove destination from saved list",
+    "playShowcase": "Play destination showcase",
+    "pauseShowcase": "Pause destination showcase",
+    "prevDestination": "Previous destination",
+    "nextDestination": "Next destination",
+    "scroll": "Scroll",
+    "slides": {
+      "down-south": {
+        "tabLabel": "Down South",
+        "badge": "Golden Coastline · Southern Province",
+        "region": "Mirissa & Galle Fort",
+        "title": "DOWN SOUTH",
+        "desc": "Sail turquoise bays at dawn, spot blue whales off Mirissa, and wander sunlit Dutch-colonial ramparts along the Indian Ocean."
+      },
+      "ella": {
+        "tabLabel": "Ella",
+        "badge": "Emerald Tea Country · Hill Country",
+        "region": "Ella Highlands",
+        "title": "ELLA",
+        "desc": "Ride the iconic blue highland train across the Nine Arch Bridge and wake above misty tea estates and cloud-kissed ridge trails."
+      },
+      "anuradhapura": {
+        "tabLabel": "Anuradhapura",
+        "badge": "Sacred Ancient City · 4th Century BC",
+        "region": "Cultural Triangle",
+        "title": "ANURADHAPURA",
+        "desc": "Cycle between towering whitewashed stupas, ancient stone reservoirs, and the sacred Bodhi tree bathed in quiet sunrise light."
+      },
+      "mirissa-cape": {
+        "tabLabel": "Palm Cape",
+        "badge": "Ocean Lookout · Coconut Tree Hill",
+        "region": "Mirissa Headland",
+        "title": "PALM CAPE",
+        "desc": "Stand beneath swaying coconut palms on red-earth cliffs overlooking rolling turquoise surf and uninterrupted Indian Ocean horizons."
+      },
+      "pinnawala": {
+        "tabLabel": "Pinnawala",
+        "badge": "Wild Heritage · River Sanctuary",
+        "region": "Central Highlands",
+        "title": "PINNAWALA",
+        "desc": "Watch herds of Asian elephants gather and bathe along sunlit river rocks on your scenic drive from Colombo into Sri Lanka's hill country."
+      }
+    }
+  },
+  "trustStrip": {
+    "ariaLabel": "Why travel with TrueWay Lanka",
+    "packagesLabel": "Tour Packages",
+    "supportLabel": "Local Support",
+    "travelersLabel": "Trusted Travelers",
+    "tailoredTitle": "Journeys shaped for you",
+    "tailoredDesc": "Built around your dates, pace & preferred stays",
+    "coordTitle": "Local coordination",
+    "coordDesc": "One dedicated contact from airport pickup to drop-off",
+    "contactUs": "Contact Us"
+  },
+  "vibes": {
+    "eyebrow": "Travel by Feeling",
+    "heading": "Start with a Vibe",
+    "subtitle": "Choose the rhythm you're craving and preview the moments inside each journey—we'll shape the routes, chauffeur, and stays around how you want to feel.",
+    "exploreAll": "Explore All Routes",
+    "momentsClickHint": "{count} moments · Click to preview",
+    "journeysReady": "{count, plural, one {# curated journey ready to customize} other {# curated journeys ready to customize}}",
+    "journeysCount": "{count, plural, one {# curated journey} other {# curated journeys}}",
+    "exploreVibe": "Explore {title}",
+    "mixLead": "Can't pick just one?",
+    "mixText": "Blend beaches, misty tea hills, wildlife & ancient cities into a single private route.",
+    "mixCta": "Mix Your Own Vibe",
+    "prevPhoto": "Previous experience photo",
+    "nextPhoto": "Next experience photo",
+    "items": {
+      "beach": {
+        "moodBadge": "Salt Air & Sunsets",
+        "pace": "Slow · Sun-Soaked",
+        "title": "Beach Chill",
+        "story": "Barefoot mornings, warm turquoise swells, and unhurried golden-hour drives along palm-fringed coves.",
+        "scenes": {
+          "beach-headland": {
+            "label": "Palm Headlands",
+            "caption": "Red-earth cliffs & swaying coconut groves above rolling Indian Ocean surf"
+          },
+          "beach-bays": {
+            "label": "Golden Bays",
+            "caption": "Sunlit turquoise coves from Mirissa to Galle's Dutch-colonial ramparts"
+          },
+          "beach-horizon": {
+            "label": "Ocean Horizons",
+            "caption": "Dawn whale cruises, surf-town cafes, and barefoot sunset dinners"
+          }
+        }
+      },
+      "hill": {
+        "moodBadge": "Cloud Forests & Tea",
+        "pace": "Cool · Restorative",
+        "title": "Hill Country",
+        "story": "Crisp mountain mist, open-door highland train rides, and fresh Ceylon tea overlooking emerald valleys.",
+        "scenes": {
+          "hill-rail": {
+            "label": "Scenic Rail Rides",
+            "caption": "Iconic blue highland trains gliding across stone arches in Ella"
+          },
+          "hill-ridges": {
+            "label": "Misty Ridges",
+            "caption": "Sunrise hikes above cloud-draped peaks and cool mountain air"
+          },
+          "hill-tea": {
+            "label": "Ceylon Tea Trails",
+            "caption": "Winding estate roads, colonial tea bungalows, and cascading waterfalls"
+          }
+        }
+      },
+      "wildlife": {
+        "moodBadge": "Untamed & Wild",
+        "pace": "Raw · Adventurous",
+        "title": "Wildlife & Safari",
+        "story": "First-light 4x4 tracks through dry-zone jungles, river-bathing elephant herds, and golden dusk safaris.",
+        "scenes": {
+          "wildlife-herds": {
+            "label": "River Elephants",
+            "caption": "Wild Asian elephant herds gathering along sunlit riverbanks"
+          },
+          "wildlife-jeep": {
+            "label": "Private 4x4 Drives",
+            "caption": "Early-morning tracker drives into Yala and Udawalawe wilderness"
+          },
+          "wildlife-dusk": {
+            "label": "Bush Sunsets",
+            "caption": "Quiet golden-hour wildlife encounters away from crowded trails"
+          }
+        }
+      },
+      "family": {
+        "moodBadge": "Living History",
+        "pace": "Soulful · Timeless",
+        "title": "Culture & Heritage",
+        "story": "Sunrise climbs up ancient rock fortresses, lotus-lined temple courtyards, and 2,500-year-old kingdoms.",
+        "scenes": {
+          "culture-stupas": {
+            "label": "Sacred Stupas",
+            "caption": "Towering whitewashed dagobas glowing in quiet morning light"
+          },
+          "culture-kingdoms": {
+            "label": "Ancient Kingdoms",
+            "caption": "Royal rock citadels, carved stone reservoirs, and UNESCO heritage trails"
+          },
+          "culture-stories": {
+            "label": "Local Storytelling",
+            "caption": "Unrushed temple walks and authentic village kitchens with local hosts"
+          }
+        }
+      }
+    }
+  },
+  "featuredPackages": {
+    "badge": "Signature Itineraries",
+    "headingLead": "Featured",
+    "headingAccent": "Tour Packages",
+    "subtitle": "Carefully paced private itineraries with chauffeur-guides, handpicked boutique hotels and seamless local transport.",
+    "viewAll": "View all packages",
+    "sampleEstimate": "Sample Estimate*",
+    "from": "From",
+    "perTrip": "/ trip",
+    "enquire": "Enquire",
+    "footnote": "*Sample estimates vary by season, vehicle class, and accommodation tier. Every itinerary can be tailored to your exact dates.",
+    "modalTitle": "Enquire: {title}",
+    "modalPackage": "Package",
+    "modalDuration": "Duration",
+    "modalRoute": "Route",
+    "modalEstimate": "Sample Estimate",
+    "modalMessage": "[EN] Ayubowan TrueWay Lanka! I'd like to enquire about the {title} ({duration}) starting from {price}.",
+    "cards": {
+      "hero": {
+        "ribbon": "MOST POPULAR",
+        "category": "CULTURE & HERITAGE",
+        "title": "Classic Sri Lanka Discovery",
+        "duration": "7 Days / 6 Nights",
+        "route": "Sigiriya · Dambulla · Kandy · Nuwara Eliya · Ella · Galle · Colombo",
+        "h1": "Climb the 5th-century UNESCO Sigiriya Lion Rock Fortress at golden hour",
+        "h2": "Visit the sacred Temple of the Tooth Relic in the lakeside kingdom of Kandy",
+        "h3": "Board the world-renowned scenic highland blue train winding through tea carpets"
+      },
+      "wide": {
+        "ribbon": "HERITAGE FOCUS",
+        "category": "CULTURE & HERITAGE",
+        "title": "Culture and Heritage Journey",
+        "duration": "3 Days / 2 Nights",
+        "route": "Anuradhapura · Polonnaruwa · Sigiriya · Dambulla · Kandy"
+      },
+      "hill": {
+        "ribbon": "SCENIC FAVOURITE",
+        "category": "HILL COUNTRY",
+        "title": "Hill Country & Scenic Train Escape",
+        "duration": "4 Days / 3 Nights",
+        "route": "Kandy · Nuwara Eliya · Ella"
+      },
+      "wildlife": {
+        "ribbon": "WILDLIFE FOCUS",
+        "category": "WILDLIFE & NATURE",
+        "title": "Wildlife and Nature Safari",
+        "duration": "5 Days / 4 Nights",
+        "route": "Udawalawe · Yala · Mirissa · Galle"
+      }
+    }
+  },
+  "rentals": {
+    "badge": "Self-Drive Rentals",
+    "readyBadge": "12 Scooters & 8 Tuk-Tuks Ready",
+    "headingLead": "Rent a Ride —",
+    "headingAccent": "Scooters & Tuk-Tuks",
+    "description": "Skip the street haggling. Check live date availability for well-maintained Honda Dio scooters and Bajaj RE tuk-tuks with two clean helmets, local insurance, and island-wide pickup across Colombo, Galle, Mirissa, Ella, and Kandy.",
+    "perks": {
+      "helmets": "2 Helmets Included",
+      "insurance": "Comprehensive Insurance",
+      "permit": "Permit Assistance",
+      "hubs": "5 Pickup Hubs"
+    },
+    "checkAvailability": "Check Live Availability",
+    "inspectFleet": "Inspect 3D Fleet",
+    "liveRates": "Live Daily Rates",
+    "instantHold": "Instant WhatsApp Hold",
+    "perDay": "per day"
+  },
+  "howItWorks": {
+    "eyebrow": "Seamless Booking Flow",
+    "headingLead": "How Your Journey",
+    "headingAccent": "Comes Together",
+    "subtitle": "Watch how a trip goes from idea to confirmed private chauffeur in three effortless steps—with transparent pricing and zero upfront forms.",
+    "tryBuilder": "Try the Trip Builder",
+    "stepCounter": "Step {num} / 03",
+    "startStep": "Start Step 01 Now",
+    "steps": {
+      "s1": {
+        "short": "Customize",
+        "stage": "Live Trip Builder",
+        "pill": "Transparent Pricing",
+        "title": "Customize & See Instant Price",
+        "desc": "Pick your stops, vehicle class, and stay tier with live LKR, USD, or EUR totals calculated upfront.",
+        "footerNote": "Change stops, stays, or currency anytime with instant updates."
+      },
+      "s2": {
+        "short": "WhatsApp",
+        "stage": "Direct Colombo Desk",
+        "pill": "Replies in ~15 mins",
+        "title": "Send via WhatsApp",
+        "desc": "No rigid credit card forms—send your tailored route or rental dates straight to a real local coordinator.",
+        "footerNote": "One tap sends your full summary—zero form fatigue."
+      },
+      "s3": {
+        "short": "Confirmed",
+        "stage": "Digital Pickup Pass",
+        "pill": "Island-Wide Support",
+        "title": "We Confirm & You Ride",
+        "desc": "We lock in your boutique stays and licensed chauffeur, send your confirmation pass, and greet you at arrivals.",
+        "footerNote": "Dedicated Colombo team with you from landing to drop-off."
+      }
+    },
+    "demo": {
+      "selectedRoute": "Selected Island Route",
+      "duration": "4 Days · 3 Nights",
+      "privateVehicle": "Private Vehicle",
+      "vehicleValue": "Toyota KDH Van · A/C",
+      "stayPref": "Stay Preference",
+      "stayValue": "Curated Boutique or BYO",
+      "estimateLabel": "Instant Transparent Estimate",
+      "noHiddenFees": "No hidden fees",
+      "deskName": "TrueWay Colombo Desk",
+      "deskOnline": "Online · Typically replies in 15 min",
+      "youTag": "You · Pre-filled from Trip Builder",
+      "youMsg": "Ayubowan! I'd like the 4-Day Misty Ella route with a KDH Van (est. {price}) for Dec 20–24.",
+      "agentTag": "TrueWay Specialist · Colombo",
+      "agentMsg": "Ayubowan! Our KDH Van & chauffeur Chaminda are open for Dec 20–24. We'll hold your dates now—no credit card needed upfront.",
+      "confirmedTag": "Booking Confirmed",
+      "passTitle": "Misty Ella & Highlands",
+      "pickupLabel": "Meet & Greet Pickup",
+      "pickupValue": "BIA Airport Arrivals Hall",
+      "chauffeurLabel": "Assigned Chauffeur",
+      "chauffeurValue": "Chaminda · SLTDA Licensed",
+      "vehicleLabel": "Private Vehicle",
+      "vehiclePassValue": "Toyota KDH Van · Wi-Fi & A/C",
+      "careLabel": "On-Trip Care",
+      "careValue": "24/7 Local WhatsApp Support",
+      "passNote": "Driver contact shared 24h before landing",
+      "readyBadge": "Ready to Ride"
+    }
+  },
+  "reviews": {
+    "eyebrow": "Verified Guest Stories",
+    "headingLead": "Trusted by",
+    "headingAccent": "Island Travelers",
+    "subtitle": "Real feedback from families, couples, and solo riders who explored Sri Lanka with TrueWay Lanka.",
+    "summary": "128 Google Reviews",
+    "verified": "Verified",
+    "items": {
+      "r1": {
+        "quote": "Booked a 4-day KDH van loop through Kandy and Ella. Transparent pricing and our driver knew every scenic stop.",
+        "author": "Kasun Perera",
+        "trip": "4-Day KDH Van Loop",
+        "meta": "Google · 2w ago"
+      },
+      "r2": {
+        "quote": "Rented two Honda Dio scooters in Mirissa for 5 days. Quick WhatsApp confirmation, clean helmets, zero hassle.",
+        "author": "Elena Rostova",
+        "trip": "5-Day Mirissa Scooters",
+        "meta": "Google · 1m ago"
+      },
+      "r3": {
+        "quote": "Loved the option to arrange our own hotel while keeping the curated car and driver. Super clear quote breakdown.",
+        "author": "Dilshan Fernando",
+        "trip": "Private Car & Chauffeur",
+        "meta": "Google · 1m ago"
+      }
+    }
+  },
+  "contactSection": {
+    "badge": "24/7 Colombo Travel Desk",
+    "headingLead": "Let's Plan Your",
+    "headingAccent": "Sri Lanka Journey",
+    "description": "Questions about custom routes, family KDH vans, or coastal scooter pickups? Speak directly with our local coordinators in Colombo.",
+    "officeLabel": "Colombo Office",
+    "officeValue": "42 Galle Road, Colombo 03, Sri Lanka",
+    "hotlineLabel": "WhatsApp & Hotline",
+    "emailLabel": "Email Desk",
+    "chatWhatsApp": "Chat Directly on WhatsApp",
+    "chatTelegram": "Chat Directly on Telegram",
+    "formTitle": "Send a Quick Note",
+    "formSubtitle": "Share your rough dates or travel style—we'll reply with tailored options.",
+    "topicLabel": "What can we help with?",
+    "topics": {
+      "tour": "Private Tour",
+      "rental": "Self-Drive Rental",
+      "transfer": "Airport Transfer",
+      "custom": "Custom Route"
+    },
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Alex Weber",
+    "replyLabel": "WhatsApp, Telegram or Email",
+    "replyPlaceholder": "+49 ... or email",
+    "messageLabel": "Tell us about your trip",
+    "messagePlaceholder": "Dates, group size, places you'd love to see...",
+    "replyTime": "Replies typically within 15 minutes",
+    "sentConfirm": "Message received! Our Colombo desk will reply shortly.",
+    "sendBtn": "Send Message",
+    "modalTitle": "Chat with Our Colombo Desk",
+    "modalMessage": "[EN] Ayubowan TrueWay Lanka! I have a question regarding {topic} in Sri Lanka."
+  },
+  "footer": {
+    "eyebrow": "Ayubowan — Welcome",
+    "headline1": "Let's plan",
+    "headline2": "something",
+    "headline3": "unforgettable.",
+    "whatsappLabel": "WhatsApp",
+    "whatsappAction": "Chat with a specialist",
+    "telegramLabel": "Telegram",
+    "telegramAction": "@TrueWayLanka",
+    "callLabel": "Call Us",
+    "emailLabel": "Email",
+    "brandSubtitle": "Tours & Experiences",
+    "brandDesc": "Handcrafted private journeys, local insight and seamless travel coordination across our tropical island.",
+    "localTimeLabel": "Local time in Sri Lanka",
+    "teamOnline": "Our team is online",
+    "support247": "24/7 Direct support",
+    "exploreHeading": "Explore",
+    "packagesHeading": "Tour Packages",
+    "visitHeading": "Visit",
+    "visitCity": "Colombo 03, Sri Lanka",
+    "visitHours": "Mon – Sun: 8:00 AM – 10:00 PM IST (GMT+5:30)",
+    "planTrip": "Plan your trip",
+    "rights": "© 2026 TrueWay Lanka. All rights reserved.",
+    "backToTop": "Back to top",
+    "whatsappModalTitle": "Chat with a TrueWay Specialist",
+    "whatsappModalMessage": "[EN] Ayubowan TrueWay Lanka! I'd love help planning an unforgettable trip in Sri Lanka."
+  },
+  "contactPage": {
+    "badge": "24/7 Colombo Travel Desk",
+    "title": "Contact TrueWay Lanka",
+    "desc": "Our dedicated Contact Us experience is currently being crafted. In the meantime, you can build a custom trip or message our local specialists directly.",
+    "buildTrip": "Build Your Trip",
+    "backHome": "Back to Home"
+  },
+  "modal": {
+    "eyebrow": "Direct Inquiry · No Prepayment Required",
+    "estimatedTotal": "Estimated Total",
+    "whatsappPayload": "Pre-filled WhatsApp Message:",
+    "telegramPayload": "Pre-filled Telegram Message:",
+    "emailPayload": "Email Quote Request:",
+    "copyBtn": "Copy Message",
+    "copiedBtn": "Copied!",
+    "openWhatsApp": "Open WhatsApp",
+    "openTelegram": "Open Telegram",
+    "openEmail": "Open Email",
+    "fabWhatsAppTitle": "Quick WhatsApp Inquiry",
+    "fabTelegramTitle": "Quick Telegram Inquiry",
+    "fabDeskLabel": "Destination Desk",
+    "fabDeskValue": "Colombo Operations (+94 77 123 4567)",
+    "fabTypeLabel": "Inquiry Type",
+    "fabTypeValue": "Private Tour / Self-Drive Rental",
+    "fabMessage": "[EN] Hi TrueWay Lanka! I'm exploring your Sri Lanka tours and rentals and would like to speak with a travel advisor."
+  }
+}

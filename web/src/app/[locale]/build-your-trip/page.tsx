@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useAppState } from "@/context/AppStateContext";
 import {

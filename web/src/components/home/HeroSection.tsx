@@ -2,33 +2,26 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/context/AppStateContext";
 import { HERO_FIRST_IMAGE } from "@/components/layout/SplashScreen";
-import { ArrowRightIcon, CompassIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, CompassIcon } from "@/components/ui/Icons";
 
-interface HeroSlide {
-  id: string;
+type HeroSlideId = "down-south" | "ella" | "anuradhapura" | "mirissa-cape" | "pinnawala";
+
+interface HeroSlideConfig {
+  id: HeroSlideId;
   num: string;
-  tabLabel: string;
-  badge: string;
-  region: string;
-  title: string;
-  desc: string;
   img: string;
   alt: string;
   presetId: string;
 }
 
-const HERO_SLIDES: HeroSlide[] = [
+const HERO_SLIDES: HeroSlideConfig[] = [
   {
     id: "down-south",
     num: "01",
-    tabLabel: "Down South",
-    badge: "Golden Coastline · Southern Province",
-    region: "Mirissa & Galle Fort",
-    title: "DOWN SOUTH",
-    desc: "Sail turquoise bays at dawn, spot blue whales off Mirissa, and wander sunlit Dutch-colonial ramparts along the Indian Ocean.",
     img: HERO_FIRST_IMAGE,
     alt: "Aerial golden-hour view of Mirissa bay and palm-lined southern coastline in Sri Lanka",
     presetId: "south-coast-yala",
@@ -36,11 +29,6 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "ella",
     num: "02",
-    tabLabel: "Ella",
-    badge: "Emerald Tea Country · Hill Country",
-    region: "Ella Highlands",
-    title: "ELLA",
-    desc: "Ride the iconic blue highland train across the Nine Arch Bridge and wake above misty tea estates and cloud-kissed ridge trails.",
     img: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
     alt: "Blue highland train crossing the Nine Arch Bridge surrounded by lush hills in Ella",
     presetId: "misty-ella",
@@ -48,11 +36,6 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "anuradhapura",
     num: "03",
-    tabLabel: "Anuradhapura",
-    badge: "Sacred Ancient City · 4th Century BC",
-    region: "Cultural Triangle",
-    title: "ANURADHAPURA",
-    desc: "Cycle between towering whitewashed stupas, ancient stone reservoirs, and the sacred Bodhi tree bathed in quiet sunrise light.",
     img: "/imgs/ishan-kahapola-arachchi-fQe-2x2YflU-unsplash.jpg",
     alt: "Whitewashed Ruwanwelisaya stupa rising above palms in Anuradhapura, Sri Lanka",
     presetId: "cultural-triangle",
@@ -60,11 +43,6 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "mirissa-cape",
     num: "04",
-    tabLabel: "Palm Cape",
-    badge: "Ocean Lookout · Coconut Tree Hill",
-    region: "Mirissa Headland",
-    title: "PALM CAPE",
-    desc: "Stand beneath swaying coconut palms on red-earth cliffs overlooking rolling turquoise surf and uninterrupted Indian Ocean horizons.",
     img: "/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg",
     alt: "Palm grove headland overlooking turquoise ocean waves at Coconut Tree Hill, Mirissa",
     presetId: "south-coast-yala",
@@ -72,11 +50,6 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "pinnawala",
     num: "05",
-    tabLabel: "Pinnawala",
-    badge: "Wild Heritage · River Sanctuary",
-    region: "Central Highlands",
-    title: "PINNAWALA",
-    desc: "Watch herds of Asian elephants gather and bathe along sunlit river rocks on your scenic drive from Colombo into Sri Lanka's hill country.",
     img: "/imgs/hlk-photography-elephants-6498609_1920.jpg",
     alt: "Herd of elephants wading and bathing in a sunlit river in Sri Lanka",
     presetId: "heritage-kandy",
@@ -86,13 +59,19 @@ const HERO_SLIDES: HeroSlide[] = [
 const AUTO_ADVANCE_MS = 6500;
 
 export function HeroSection() {
-  const { splashDone, openConversionModal, currency } = useAppState();
+  const t = useTranslations("hero");
+  const { splashDone } = useAppState();
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
 
   const activeSlide = HERO_SLIDES[current];
   const isBookmarked = bookmarkedIds.includes(activeSlide.id);
+
+  const activeTitle = t(`slides.${activeSlide.id}.title`);
+  const activeBadge = t(`slides.${activeSlide.id}.badge`);
+  const activeRegion = t(`slides.${activeSlide.id}.region`);
+  const activeDesc = t(`slides.${activeSlide.id}.desc`);
 
   const goToSlide = useCallback((idx: number) => {
     setCurrent((idx + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -106,18 +85,6 @@ export function HeroSection() {
     );
   }, [activeSlide.id]);
 
-  const openWhatsApp = useCallback(() => {
-    openConversionModal({
-      channel: "whatsapp",
-      title: "Chat with TrueWay Lanka",
-      lines: [
-        { label: "Destination", value: activeSlide.region },
-        { label: "Currency", value: currency },
-      ],
-      messagePreview: `Ayubowan TrueWay Lanka! I'd like to plan a journey to ${activeSlide.region}.`,
-    });
-  }, [openConversionModal, activeSlide.region, currency]);
-
   useEffect(() => {
     if (!splashDone || isPaused) return;
     const timer = window.setInterval(() => {
@@ -129,7 +96,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      aria-label="Featured Sri Lanka Destinations"
+      aria-label={t("sectionAria")}
       className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-[#0D261C] text-[#F7F1E5]"
     >
       {/* Background Photography Layer */}
@@ -184,7 +151,9 @@ export function HeroSection() {
       {/* HERO EDITORIAL STAGE */}
       <div
         className={`relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-24 pb-6 flex flex-col justify-between transition-[transform,opacity] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          splashDone ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-[0.97] pointer-events-none"
+          splashDone
+            ? "opacity-100 translate-y-0 scale-100"
+            : "opacity-0 translate-y-6 scale-[0.97] pointer-events-none"
         }`}
       >
         {/* Top-Right Slide Counter */}
@@ -218,7 +187,7 @@ export function HeroSection() {
                 style={splashDone ? { animationDelay: "40ms" } : undefined}
               >
                 <span className="w-2 h-2 rounded-full bg-[#D4A017]" />
-                <span>{activeSlide.badge}</span>
+                <span>{activeBadge}</span>
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#0D261C]/85 backdrop-blur-md border border-[#EFE6D5]/20 text-[#F7F1E5] text-xs font-medium tracking-wider uppercase whitespace-nowrap ${
@@ -239,17 +208,17 @@ export function HeroSection() {
                   <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
                   <circle cx="12" cy="10" r="2.2" />
                 </svg>
-                <span>{activeSlide.region}</span>
+                <span>{activeRegion}</span>
               </span>
             </div>
 
             {/* Massive Display Title with Kinetic Character Reveal */}
             <h1
-              key={`title-${activeSlide.id}-${splashDone ? "in" : "idle"}`}
-              aria-label={activeSlide.title}
-              className="font-display font-extrabold uppercase tracking-tight leading-none text-[#F7F1E5] text-[52px] sm:text-[72px] lg:text-[92px] drop-shadow-[0_12px_32px_rgba(13,38,28,0.65)]"
+              key={`title-${activeSlide.id}-${activeTitle}-${splashDone ? "in" : "idle"}`}
+              aria-label={activeTitle}
+              className="font-display font-extrabold uppercase tracking-tight leading-none text-[#F7F1E5] text-[46px] sm:text-[68px] lg:text-[88px] drop-shadow-[0_12px_32px_rgba(13,38,28,0.65)]"
             >
-              {activeSlide.title.split(" ").map((word, wordIdx, words) => {
+              {activeTitle.split(" ").map((word, wordIdx, words) => {
                 const startOffset = words
                   .slice(0, wordIdx)
                   .reduce((sum, prevWord) => sum + prevWord.length, 0);
@@ -259,7 +228,7 @@ export function HeroSection() {
                     aria-hidden="true"
                     className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
                   >
-                    {word.split("").map((char, cIdx) => {
+                    {Array.from(word).map((char, cIdx) => {
                       const globalIdx = startOffset + cIdx;
                       return (
                         <span
@@ -292,7 +261,7 @@ export function HeroSection() {
               }`}
               style={splashDone ? { animationDelay: "220ms" } : undefined}
             >
-              {activeSlide.desc}
+              {activeDesc}
             </p>
 
             {/* Primary + Secondary CTA Row */}
@@ -301,7 +270,7 @@ export function HeroSection() {
                 href={`/build-your-trip?preset=${activeSlide.presetId}`}
                 className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-sm font-semibold shadow-lg transition-colors whitespace-nowrap"
               >
-                <span>Explore Destination</span>
+                <span>{t("exploreDestination")}</span>
                 <span className="w-8 h-8 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
                   <ArrowRightIcon className="w-4 h-4" />
                 </span>
@@ -312,14 +281,14 @@ export function HeroSection() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0D261C]/85 hover:bg-[#15382A] backdrop-blur-md border border-[#EFE6D5]/25 text-[#F7F1E5] text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <CompassIcon className="w-4 h-4 text-[#E09F3E]" />
-                <span>Discover Tours</span>
+                <span>{t("discoverTours")}</span>
               </Link>
 
               <button
                 type="button"
                 onClick={toggleBookmark}
                 aria-pressed={isBookmarked}
-                aria-label={isBookmarked ? "Remove destination from saved list" : "Save destination to itinerary"}
+                aria-label={isBookmarked ? t("removeDestination") : t("saveDestination")}
                 className={`w-11 h-11 rounded-full backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${
                   isBookmarked
                     ? "bg-[#D4A017] border-[#D4A017] text-[#0D261C]"
@@ -347,7 +316,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? "Play destination showcase" : "Pause destination showcase"}
+              aria-label={isPaused ? t("playShowcase") : t("pauseShowcase")}
               className="w-11 h-11 rounded-full bg-[#0D261C]/85 hover:bg-[#15382A] backdrop-blur-md border border-[#EFE6D5]/20 text-[#F7F1E5] flex items-center justify-center transition-colors cursor-pointer"
             >
               {isPaused ? (
@@ -364,7 +333,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => goToSlide(current - 1)}
-              aria-label="Previous destination"
+              aria-label={t("prevDestination")}
               className="w-11 h-11 rounded-full bg-[#0D261C]/85 hover:bg-[#15382A] backdrop-blur-md border border-[#EFE6D5]/20 text-[#F7F1E5] flex items-center justify-center transition-colors cursor-pointer"
             >
               <svg
@@ -383,7 +352,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => goToSlide(current + 1)}
-              aria-label="Next destination"
+              aria-label={t("nextDestination")}
               className="w-11 h-11 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             >
               <svg
@@ -403,21 +372,22 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* BOTTOM DOCKED DESTINATION BAR — Matching Half-Rectangle with Curved Top Edges */}
+      {/* BOTTOM DOCKED DESTINATION BAR */}
       <div
         className={`relative z-30 w-full flex justify-center px-2 sm:px-4 transition-all duration-[900ms] delay-100 ease-out ${
           splashDone ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
         }`}
       >
         <div className="w-full max-w-[1120px] bg-white text-[#15382A] rounded-t-2xl sm:rounded-t-3xl shadow-[0_-16px_40px_rgba(13,38,28,0.34)] border-x border-t border-[#D4C4A8]/80 px-3 py-2.5 sm:px-6 sm:py-3 flex items-center justify-between gap-4 sm:gap-5">
-          {/* 5 Interactive Destination Thumbnails (Mobile: all 5 location names only) */}
+          {/* 5 Interactive Destination Thumbnails */}
           <div
-            className="flex-1 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 lg:grid lg:grid-cols-[0.95fr_1.1fr_0.85fr_0.75fr_1.35fr] lg:gap-3"
+            className="flex-1 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 lg:grid lg:grid-cols-[0.95fr_1.1fr_0.95fr_0.85fr_1.2fr] lg:gap-3"
             role="tablist"
-            aria-label="Featured Sri Lanka destinations"
+            aria-label={t("sectionAria")}
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === current;
+              const label = t(`slides.${slide.id}.tabLabel`);
               return (
                 <button
                   key={slide.id}
@@ -441,7 +411,7 @@ export function HeroSection() {
                   >
                     <Image
                       src={slide.img}
-                      alt={slide.tabLabel}
+                      alt={label}
                       fill
                       sizes="48px"
                       className="object-cover"
@@ -456,13 +426,13 @@ export function HeroSection() {
                       {slide.num}
                     </span>
                     <span
-                      className={`block text-[11px] sm:text-xs lg:text-sm font-semibold uppercase tracking-wide whitespace-nowrap transition-all duration-300 ${
+                      className={`block text-[11px] sm:text-xs lg:text-[13px] font-semibold uppercase tracking-wide whitespace-nowrap truncate transition-all duration-300 ${
                         isActive
                           ? "text-[#0D261C] lg:translate-x-0.5"
                           : "text-[#15382A]/75 group-hover:text-[#15382A]"
                       }`}
                     >
-                      {slide.tabLabel}
+                      {label}
                     </span>
                   </span>
                 </button>
@@ -470,13 +440,13 @@ export function HeroSection() {
             })}
           </div>
 
-          {/* Scroll Indicator + Floating WhatsApp Badge (hidden on mobile screens) */}
+          {/* Scroll Indicator (hidden on mobile screens) */}
           <div className="hidden sm:flex items-center gap-3 shrink-0 pl-4 border-l border-[#D4C4A8]">
             <a
               href="#home-next-section"
-              className="hidden sm:inline-flex items-center gap-2 text-xs font-medium tracking-widest text-[#15382A] hover:text-[#7A4E00] uppercase transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-xs font-medium tracking-widest text-[#15382A] hover:text-[#7A4E00] uppercase transition-colors whitespace-nowrap"
             >
-              <span>Scroll</span>
+              <span>{t("scroll")}</span>
               <span className="w-8 h-8 rounded-full border border-[#D4C4A8] flex items-center justify-center">
                 <svg
                   className="w-4 h-4"
@@ -492,15 +462,6 @@ export function HeroSection() {
                 </svg>
               </span>
             </a>
-
-            <button
-              type="button"
-              onClick={openWhatsApp}
-              aria-label="Chat on WhatsApp"
-              className="w-10 h-10 rounded-full bg-[#16A34A] hover:opacity-90 text-[#0D261C] flex items-center justify-center shadow-md transition-opacity cursor-pointer"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-            </button>
           </div>
         </div>
       </div>

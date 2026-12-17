@@ -1,358 +1,620 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
-import { PACKAGES } from "@/data/packages";
+import { RENTAL_INVENTORY } from "@/data/rentals";
+import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import {
   ArrowRightIcon,
-  CarIcon,
   CheckIcon,
-  ImagePlaceholderIcon,
   ScooterIcon,
-  SlidersIcon,
   StarIcon,
+  TelegramIcon,
   TukTukIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
 
-const REVIEWS = [
-  {
-    quote:
-      "Booked a 4-day KDH van loop through Kandy and Ella. Transparent LKR pricing and our driver knew every scenic stop.",
-    author: "Kasun Perera",
-    meta: "Google • 2w ago",
-  },
-  {
-    quote:
-      "Rented two Honda Dio scooters in Mirissa for 5 days. Quick WhatsApp confirmation, clean helmets, zero hassle.",
-    author: "Elena Rostova",
-    meta: "Google • 1m ago",
-  },
-  {
-    quote:
-      "Loved the option to arrange our own hotel while keeping the curated car and driver. Super clear quote breakdown.",
-    author: "Dilshan Fernando",
-    meta: "Google • 1m ago",
-  },
+const REVIEW_KEYS = [
+  { key: "r1" as const, initials: "KP", highlighted: false },
+  { key: "r2" as const, initials: "ER", highlighted: true },
+  { key: "r3" as const, initials: "DF", highlighted: false },
 ];
 
+const TOPIC_KEYS = ["tour", "rental", "transfer", "custom"] as const;
+type TopicKey = (typeof TOPIC_KEYS)[number];
+
+function PinIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
+  );
+}
+
+function MailIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <polyline points="3 7 12 13 21 7" />
+    </svg>
+  );
+}
+
 export function HomeSections() {
-  const { formatPrice } = useAppState();
+  const locale = useLocale() as AppLocale;
+  const tRentals = useTranslations("rentals");
+  const tReviews = useTranslations("reviews");
+  const tContact = useTranslations("contactSection");
+  const { formatPrice, openConversionModal, currency } = useAppState();
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactName, setContactName] = useState("");
   const [contactReply, setContactReply] = useState("");
+  const [contactTopic, setContactTopic] = useState<TopicKey>("tour");
   const [contactMessage, setContactMessage] = useState("");
 
-  const featuredPackages = PACKAGES.filter((p) => p.featured);
+  const isRussian = locale === "ru";
+
+  const spotlightRentals = [
+    RENTAL_INVENTORY.find((v) => v.id === "honda-dio") ?? RENTAL_INVENTORY[0],
+    RENTAL_INVENTORY.find((v) => v.id === "bajaj-re-tuk") ?? RENTAL_INVENTORY[1],
+  ];
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setContactSubmitted(true);
   };
 
+  const openDirectChat = (channel: "whatsapp" | "telegram") => {
+    const topicLabel = tContact(`topics.${contactTopic}`);
+    openConversionModal({
+      channel,
+      title: tContact("modalTitle"),
+      lines: [
+        { label: tContact("topicLabel"), value: topicLabel },
+        { label: "Currency", value: currency },
+      ],
+      messagePreview: tContact("modalMessage", { topic: topicLabel }),
+    });
+  };
+
   return (
     <>
-      {/* 3. Featured Curated Packages */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
-        <div className="flex flex-col gap-1 mb-6">
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink">
-            Featured Curated Packages
-          </h2>
-          <p className="text-sm md:text-base text-wf-muted">
-            Pre-built routes you can tweak—swap hotels, vehicles, or add-ons anytime.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {featuredPackages.map((pkg) => (
-            <article
-              key={pkg.id}
-              className="rounded-xl border border-wf-border-subtle bg-wf-surface overflow-hidden flex flex-col h-full"
-            >
-              <div className="relative aspect-video wireframe-box border-b border-dashed border-wf-border flex flex-col items-center justify-center gap-1 text-wf-muted">
-                <ImagePlaceholderIcon className="w-7 h-7" />
-                <span className="text-xs">16:9 Image Placeholder</span>
-                <span className="absolute top-3 left-3 rounded-full border border-wf-border-subtle bg-wf-bg px-3 py-1 text-xs font-medium text-wf-ink">
-                  {pkg.durationLabel}
+      {/* ================================================================= */}
+      {/* 4. RENT A RIDE — SELF-DRIVE SCOOTERS & TUK-TUKS                   */}
+      {/* ================================================================= */}
+      <section
+        aria-labelledby="rent-a-ride-heading"
+        className="w-full max-w-[1280px] mx-auto px-4 md:px-6 pt-4 pb-14 md:pb-20"
+      >
+        <div className="relative overflow-hidden rounded-[28px] bg-[#0D261C] text-[#F7F1E5] border border-[#EFE6D5]/12 shadow-[0_24px_60px_rgba(13,38,28,0.20)] grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Copy & CTAs */}
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-between gap-6">
+            <div className="flex flex-col items-start gap-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#D4A017] text-[#0D261C] text-[11px] font-bold uppercase tracking-[0.16em]">
+                  <ScooterIcon className="w-3.5 h-3.5" />
+                  <span>{tRentals("badge")}</span>
+                </span>
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#15382A] border border-[#EFE6D5]/15 text-[11px] font-medium text-[#C8D3CD]">
+                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                  <span>{tRentals("readyBadge")}</span>
                 </span>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-5">
-                <div className="flex flex-col gap-3">
-                  <h3 className="font-display text-lg md:text-xl font-semibold text-wf-ink">
-                    {pkg.title}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-wf-muted">
-                    <span className="inline-flex items-center gap-1">
-                      <CarIcon className="w-3.5 h-3.5 text-wf-ink" />
-                      {pkg.vehicleLabel}
-                    </span>
-                    <span>• {pkg.stayLabel}</span>
-                    <span>• {pkg.guideLabel}</span>
-                  </div>
-                </div>
+              <h2
+                id="rent-a-ride-heading"
+                className="font-display text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#F7F1E5] text-balance"
+              >
+                {tRentals("headingLead")}{" "}
+                <span className="text-[#E09F3E]">{tRentals("headingAccent")}</span>
+              </h2>
 
-                <div className="pt-4 border-t border-wf-border-subtle flex items-center justify-between gap-3">
-                  <div className="flex flex-col">
-                    <span className="text-xs text-wf-muted">Starting from</span>
-                    <span className="font-display text-lg font-semibold text-wf-ink tabular-nums">
-                      {formatPrice(pkg.startingLkr)}
-                    </span>
-                  </div>
-                  <Link
-                    href={`/build-your-trip?package=${pkg.id}`}
-                    className="rounded-lg bg-wf-accent text-wf-on-accent text-sm font-medium px-4 py-2 hover:opacity-90 transition-opacity"
+              <p className="text-sm sm:text-base text-[#C8D3CD] max-w-xl leading-relaxed text-pretty">
+                {tRentals("description")}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {(["helmets", "insurance", "permit", "hubs"] as const).map((perkKey) => (
+                  <span
+                    key={perkKey}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F7F1E5]/[0.07] border border-[#EFE6D5]/12 text-xs font-medium text-[#EFE6D5]"
                   >
-                    Customize This
-                  </Link>
-                </div>
+                    <CheckIcon className="w-3.5 h-3.5 text-[#E09F3E]" />
+                    <span>{tRentals(`perks.${perkKey}`)}</span>
+                  </span>
+                ))}
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
 
-        {/* Centered Secondary CTAs */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/packages"
-            className="inline-flex items-center gap-2 rounded-lg border border-wf-border bg-wf-bg text-wf-ink text-sm font-medium px-5 py-2.5 hover:border-wf-ink transition-colors"
-          >
-            Browse All Packages
-          </Link>
-          <Link
-            href="/build-your-trip"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-wf-ink bg-wf-bg text-wf-ink text-sm font-medium px-5 py-2.5 hover:bg-wf-surface transition-colors"
-          >
-            <SlidersIcon className="w-4 h-4" />
-            Build from Scratch
-          </Link>
-        </div>
-      </section>
-
-      {/* 4. Full-Width "Rent a Ride" Banner */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
-        <div className="rounded-xl border border-wf-border-subtle bg-wf-surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 flex flex-col items-start gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-golden-bronze/60 bg-brand-white-2 px-3 py-1 text-xs font-medium text-golden-earth">
-              <span className="w-2 h-2 rounded-full bg-golden-earth" />
-              Self-Drive Vehicle Rentals
-            </span>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink text-balance">
-              Rent a Ride — Self-Drive Scooters &amp; Tuk-Tuks
-            </h2>
-            <p className="text-sm md:text-base text-wf-muted max-w-prose text-pretty">
-              Skip the guesswork. Check live date availability for Honda Dio scooters and Bajaj RE tuk-tuks with 2 helmets, local insurance, and island-wide pickup.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/rentals"
-                className="inline-flex items-center gap-2 rounded-lg bg-wf-accent text-wf-on-accent text-sm font-medium px-5 py-2.5 hover:opacity-90 transition-opacity"
+                className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-xs sm:text-sm font-bold shadow-lg transition-colors whitespace-nowrap"
               >
-                Check Live Availability
-                <ArrowRightIcon className="w-4 h-4" />
+                <span>{tRentals("checkAvailability")}</span>
+                <span className="w-8 h-8 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
+                  <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </Link>
+
               <Link
                 href="/fleet?vehicle=scooter"
-                className="inline-flex items-center gap-2 rounded-lg border border-wf-border bg-wf-bg text-wf-ink text-sm font-medium px-4 py-2.5 hover:border-wf-ink transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#15382A] hover:bg-[#1D4837] border border-[#EFE6D5]/20 text-[#F7F1E5] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
               >
-                Inspect 3D Fleet
+                <span>{tRentals("inspectFleet")}</span>
               </Link>
-              <span className="inline-flex items-center rounded-full border border-wf-ok-border bg-wf-ok-bg text-wf-ok-text px-3 py-1 text-xs font-medium">
-                12 Scooters &amp; 8 Tuk-Tuks Available
-              </span>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="h-44 rounded-xl border border-dashed border-wf-border wireframe-box flex flex-col items-center justify-center gap-2 p-6 text-center">
-              <div className="flex items-center gap-4 text-wf-ink">
-                <ScooterIcon className="w-9 h-9" />
-                <TukTukIcon className="w-9 h-9" />
+          {/* Right Atmospheric Visual + Live Fleet Rate Cards */}
+          <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full overflow-hidden border-t lg:border-t-0 lg:border-l border-[#EFE6D5]/12">
+            <Image
+              src="/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg"
+              alt="Palm-lined coastal headland road in Mirissa ideal for scooter and tuk-tuk rides"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(13, 38, 28, 0.45) 0%, rgba(13, 38, 28, 0.72) 55%, rgba(13, 38, 28, 0.96) 100%)",
+              }}
+            />
+
+            <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D261C]/75 backdrop-blur-md border border-[#EFE6D5]/20 text-[11px] font-semibold uppercase tracking-wider text-[#E09F3E]">
+                  {tRentals("liveRates")}
+                </span>
+                <span className="text-[11px] font-medium text-[#EFE6D5]/85">
+                  {tRentals("instantHold")}
+                </span>
               </div>
-              <span className="text-sm font-medium text-wf-ink">
-                Scooter &amp; Tuk-Tuk Visual Placeholder
-              </span>
-              <span className="text-xs text-wf-muted">
-                Honda Dio 110cc • Bajaj RE Tuk-Tuk
-              </span>
+
+              <div className="flex flex-col gap-3">
+                {spotlightRentals.map((vehicle) => {
+                  const isScooter = vehicle.type === "scooter";
+                  return (
+                    <Link
+                      key={vehicle.id}
+                      href={`/rentals?type=${vehicle.type}`}
+                      className="group rounded-2xl bg-[#0D261C]/85 hover:bg-[#15382A]/95 backdrop-blur-md border border-[#EFE6D5]/18 hover:border-[#D4A017]/70 p-4 flex items-center justify-between gap-3 transition-all duration-300"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-11 h-11 rounded-xl bg-[#15382A] border border-[#EFE6D5]/15 text-[#E09F3E] flex items-center justify-center shrink-0">
+                          {isScooter ? (
+                            <ScooterIcon className="w-5 h-5" />
+                          ) : (
+                            <TukTukIcon className="w-5 h-5" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block font-display text-sm sm:text-base font-bold text-[#F7F1E5] truncate">
+                            {vehicle.name}
+                          </span>
+                          <span className="block text-[11px] text-[#C8D3CD] truncate mt-0.5">
+                            {vehicle.specs.join(" · ")}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="block font-display text-sm sm:text-base font-extrabold text-[#E09F3E] tabular-nums whitespace-nowrap">
+                          {formatPrice(vehicle.dailyRateLkr)}
+                        </span>
+                        <span className="block text-[10px] uppercase tracking-wider text-[#C8D3CD]">
+                          {tRentals("perDay")}
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Trust & How It Works Bar */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink mb-6">
-          How It Works
-        </h2>
+      {/* ================================================================= */}
+      {/* 5. HOW IT WORKS — INTERACTIVE ANIMATED LIVE FLOW PREVIEW          */}
+      {/* ================================================================= */}
+      <HowItWorksSection />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          <div className="rounded-xl border border-wf-border-subtle bg-wf-surface p-5 flex flex-col gap-3">
-            <div className="w-9 h-9 rounded-lg bg-evergreen text-golden-bronze flex items-center justify-center">
-              <SlidersIcon className="w-4 h-4" />
+      {/* ================================================================= */}
+      {/* 6. TRAVELER REVIEWS — VERIFIED GUEST STORIES                      */}
+      {/* ================================================================= */}
+      <section
+        aria-labelledby="traveler-reviews-heading"
+        className="w-full max-w-[1280px] mx-auto px-4 md:px-6 pt-4 pb-14 md:pb-20"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 md:mb-10">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="w-6 h-[2px] rounded-full bg-[#D4A017]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A0762A]">
+                {tReviews("eyebrow")}
+              </span>
             </div>
-            <h3 className="font-display text-lg font-semibold text-wf-ink">
-              1. Customize &amp; See Instant Price
-            </h3>
-            <p className="text-sm text-wf-muted">
-              Pick your stops, vehicle, and stay tier with live LKR, USD, or EUR totals.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-wf-border-subtle bg-wf-surface p-5 flex flex-col gap-3">
-            <div className="w-9 h-9 rounded-lg bg-wf-whatsapp text-wf-on-whatsapp flex items-center justify-center">
-              <WhatsAppIcon className="w-4 h-4" />
-            </div>
-            <h3 className="font-display text-lg font-semibold text-wf-ink">
-              2. Send via WhatsApp
-            </h3>
-            <p className="text-sm text-wf-muted">
-              No credit card forms—send your quote or rental dates directly to our local team.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-wf-border-subtle bg-wf-surface p-5 flex flex-col gap-3">
-            <div className="w-9 h-9 rounded-lg bg-golden-earth text-brand-white-2 flex items-center justify-center">
-              <CheckIcon className="w-4 h-4" />
-            </div>
-            <h3 className="font-display text-lg font-semibold text-wf-ink">
-              3. We Confirm &amp; You Ride
-            </h3>
-            <p className="text-sm text-wf-muted">
-              We lock in hotel and vehicle availability and meet you at pickup.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Traveler Reviews (Wireframe Placeholder) */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink">
-              Traveler Reviews
-            </h2>
-            <p className="text-sm text-wf-muted mt-1">
-              Verified traveler feedback from Google Reviews.
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-golden-bronze/50 bg-wf-surface px-3 py-1 text-xs">
-            <StarIcon className="w-4 h-4 text-golden-bronze" />
-            <span className="font-semibold text-wf-ink tabular-nums">4.9</span>
-            <span className="text-wf-muted tabular-nums">(128 Google Reviews)</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {REVIEWS.map((review) => (
-            <article
-              key={review.author}
-              className="rounded-xl border border-wf-border-subtle bg-wf-surface p-5 flex flex-col justify-between gap-4"
+            <h2
+              id="traveler-reviews-heading"
+              className="font-display text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-[#0D261C] leading-[1.08]"
             >
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center gap-0.5 text-golden-bronze" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <StarIcon key={idx} className="w-3.5 h-3.5" />
-                  ))}
+              {tReviews("headingLead")}{" "}
+              <span className="text-[#C79940]">{tReviews("headingAccent")}</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#465C50] mt-2.5 leading-relaxed text-pretty">
+              {tReviews("subtitle")}
+            </p>
+          </div>
+
+          <div className="self-start md:self-end inline-flex items-center gap-3 rounded-full bg-[#0D261C] text-[#F7F1E5] border border-[#EFE6D5]/15 px-5 py-2.5 shadow-md shrink-0">
+            <div className="flex items-center gap-0.5 text-[#E09F3E]" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <StarIcon key={idx} className="w-3.5 h-3.5" />
+              ))}
+            </div>
+            <span className="font-display font-extrabold text-sm text-[#F7F1E5] tabular-nums">
+              4.9
+            </span>
+            <span className="text-xs text-[#C8D3CD] tabular-nums">{tReviews("summary")}</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {REVIEW_KEYS.map((review) => (
+            <article
+              key={review.key}
+              className={`rounded-[26px] p-6 sm:p-7 flex flex-col justify-between gap-6 border transition-all duration-300 ${
+                review.highlighted
+                  ? "bg-[#0D261C] text-[#F7F1E5] border-[#D4A017]/50 shadow-[0_22px_52px_rgba(13,38,28,0.22)]"
+                  : "bg-[#FFFDFC] text-[#0D261C] border-[#D4C4A8]/75 shadow-[0_14px_36px_rgba(13,38,28,0.06)]"
+              }`}
+            >
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className="flex items-center gap-0.5 text-[#E09F3E]"
+                    aria-label="5 out of 5 stars"
+                  >
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <StarIcon key={idx} className="w-4 h-4" />
+                    ))}
+                  </div>
+                  <span
+                    className={`px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider ${
+                      review.highlighted
+                        ? "bg-[#15382A] text-[#E09F3E] border border-[#EFE6D5]/15"
+                        : "bg-[#F7F1E5] text-[#A0762A] border border-[#D4C4A8]/70"
+                    }`}
+                  >
+                    {tReviews(`items.${review.key}.trip`)}
+                  </span>
                 </div>
-                <p className="text-sm text-wf-ink leading-relaxed">&ldquo;{review.quote}&rdquo;</p>
+
+                <p
+                  className={`text-sm sm:text-[15px] leading-relaxed text-pretty ${
+                    review.highlighted ? "text-[#EFE6D5]" : "text-[#15382A]"
+                  }`}
+                >
+                  &ldquo;{tReviews(`items.${review.key}.quote`)}&rdquo;
+                </p>
               </div>
-              <div className="pt-3 border-t border-wf-border-subtle flex items-center justify-between text-xs">
-                <span className="font-medium text-wf-ink">{review.author}</span>
-                <span className="text-wf-muted">{review.meta}</span>
+
+              <div
+                className={`pt-4 border-t flex items-center justify-between gap-3 ${
+                  review.highlighted ? "border-[#EFE6D5]/15" : "border-[#D4C4A8]/55"
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className={`w-9 h-9 rounded-full font-display text-xs font-extrabold flex items-center justify-center shrink-0 ${
+                      review.highlighted
+                        ? "bg-[#D4A017] text-[#0D261C]"
+                        : "bg-[#0D261C] text-[#E09F3E]"
+                    }`}
+                  >
+                    {review.initials}
+                  </span>
+                  <div className="min-w-0">
+                    <span
+                      className={`block font-display text-sm font-bold truncate ${
+                        review.highlighted ? "text-[#F7F1E5]" : "text-[#0D261C]"
+                      }`}
+                    >
+                      {tReviews(`items.${review.key}.author`)}
+                    </span>
+                    <span
+                      className={`block text-[11px] ${
+                        review.highlighted ? "text-[#C8D3CD]" : "text-[#465C50]"
+                      }`}
+                    >
+                      {tReviews(`items.${review.key}.meta`)}
+                    </span>
+                  </div>
+                </div>
+
+                <span
+                  className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
+                    review.highlighted ? "text-[#E09F3E]" : "text-[#A0762A]"
+                  }`}
+                >
+                  <CheckIcon className="w-3.5 h-3.5" />
+                  <span>{tReviews("verified")}</span>
+                </span>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      {/* 7. Contact Us */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-10 border-t border-wf-border-subtle">
-        <div className="rounded-xl border border-wf-border-subtle bg-wf-surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-3">
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-wf-ink">
-              Contact Us
-            </h2>
-            <p className="text-sm md:text-base text-wf-muted">
-              Questions about custom routes, group vans, or scooter pickups? Reach our Colombo desk directly.
-            </p>
-            <div className="flex flex-col gap-1.5 pt-1 text-xs md:text-sm text-wf-ink">
-              <span>• 42 Galle Road, Colombo 03, Sri Lanka</span>
-              <span className="tabular-nums">• +94 77 123 4567</span>
-              <span>• hello@ceylontrails.lk</span>
+      {/* ================================================================= */}
+      {/* 7. CONTACT US — SPLIT EDITORIAL COLOMBO DESK & INQUIRY FORM       */}
+      {/* ================================================================= */}
+      <section
+        id="contact"
+        aria-labelledby="contact-section-heading"
+        className="w-full max-w-[1280px] mx-auto px-4 md:px-6 pt-4 pb-10 md:pb-16"
+      >
+        <div className="rounded-[28px] overflow-hidden border border-[#D4C4A8]/80 shadow-[0_24px_60px_rgba(13,38,28,0.14)] grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Dark Evergreen Desk Info Panel */}
+          <div className="lg:col-span-5 bg-[#0D261C] text-[#F7F1E5] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
+            <div className="flex flex-col items-start gap-4">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#D4A017] text-[#0D261C] text-[11px] font-bold uppercase tracking-[0.16em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D261C]" aria-hidden="true" />
+                <span>{tContact("badge")}</span>
+              </span>
+
+              <h2
+                id="contact-section-heading"
+                className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.08] text-[#F7F1E5]"
+              >
+                {tContact("headingLead")}{" "}
+                <span className="text-[#E09F3E]">{tContact("headingAccent")}</span>
+              </h2>
+
+              <p className="text-sm text-[#C8D3CD] leading-relaxed text-pretty">
+                {tContact("description")}
+              </p>
+
+              <div className="w-full flex flex-col gap-3 pt-2">
+                <div className="rounded-2xl bg-[#15382A] border border-[#EFE6D5]/10 px-4 py-3 flex items-center gap-3.5">
+                  <span className="w-9 h-9 rounded-xl bg-[#0D261C] text-[#E09F3E] flex items-center justify-center shrink-0">
+                    <PinIcon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#C8D3CD]">
+                      {tContact("officeLabel")}
+                    </span>
+                    <span className="block text-xs sm:text-sm font-medium text-[#F7F1E5] truncate">
+                      {tContact("officeValue")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#15382A] border border-[#EFE6D5]/10 px-4 py-3 flex items-center gap-3.5">
+                  <span className="w-9 h-9 rounded-xl bg-[#0D261C] text-[#E09F3E] flex items-center justify-center shrink-0">
+                    <PhoneIcon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#C8D3CD]">
+                      {tContact("hotlineLabel")}
+                    </span>
+                    <span className="block text-xs sm:text-sm font-medium text-[#F7F1E5] tabular-nums">
+                      +94 77 123 4567
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#15382A] border border-[#EFE6D5]/10 px-4 py-3 flex items-center gap-3.5">
+                  <span className="w-9 h-9 rounded-xl bg-[#0D261C] text-[#E09F3E] flex items-center justify-center shrink-0">
+                    <MailIcon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#C8D3CD]">
+                      {tContact("emailLabel")}
+                    </span>
+                    <span className="block text-xs sm:text-sm font-medium text-[#F7F1E5] truncate">
+                      hello@truewaylanka.lk
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Direct Messenger Buttons (Telegram featured first for Russian visitors) */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              {isRussian && (
+                <button
+                  type="button"
+                  onClick={() => openDirectChat("telegram")}
+                  className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#229ED9] hover:bg-[#1C8BC0] text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <TelegramIcon className="w-4 h-4" />
+                  <span>{tContact("chatTelegram")}</span>
+                  <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
+                    <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => openDirectChat("whatsapp")}
+                className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>{tContact("chatWhatsApp")}</span>
+                <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
+                  <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </button>
             </div>
           </div>
 
-          <form onSubmit={handleContactSubmit} className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="contact-name" className="text-xs font-medium text-wf-muted">
-                Your Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                value={contactName}
-                onChange={(e) => {
-                  setContactName(e.target.value);
-                  setContactSubmitted(false);
-                }}
-                placeholder="Nimal Silva"
-                className="rounded-lg border border-wf-border-subtle bg-wf-bg px-3 py-2 text-sm text-wf-ink focus:outline-none focus:border-wf-accent"
-              />
+          {/* Right Warm Ivory Inquiry Form Panel */}
+          <form
+            onSubmit={handleContactSubmit}
+            className="lg:col-span-7 bg-[#FFFDFC] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6"
+          >
+            <div className="flex flex-col gap-5">
+              <div>
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D261C]">
+                  {tContact("formTitle")}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#465C50] mt-1">
+                  {tContact("formSubtitle")}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#465C50]">
+                  {tContact("topicLabel")}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {TOPIC_KEYS.map((topicKey) => {
+                    const active = contactTopic === topicKey;
+                    return (
+                      <button
+                        key={topicKey}
+                        type="button"
+                        onClick={() => {
+                          setContactTopic(topicKey);
+                          setContactSubmitted(false);
+                        }}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                          active
+                            ? "bg-[#0D261C] text-[#F7F1E5] border-[#0D261C] shadow-xs"
+                            : "bg-white text-[#15382A] border-[#D4C4A8]/80 hover:border-[#0D261C]"
+                        }`}
+                      >
+                        {tContact(`topics.${topicKey}`)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-name" className="text-xs font-semibold text-[#0D261C]">
+                    {tContact("nameLabel")}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => {
+                      setContactName(e.target.value);
+                      setContactSubmitted(false);
+                    }}
+                    placeholder={tContact("namePlaceholder")}
+                    className="rounded-xl border border-[#D4C4A8] bg-white px-4 py-2.5 text-sm text-[#0D261C] placeholder:text-[#465C50]/55 focus:outline-none focus:border-[#0D261C] focus:ring-2 focus:ring-[#D4A017]/25 transition-all"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-reply" className="text-xs font-semibold text-[#0D261C]">
+                    {tContact("replyLabel")}
+                  </label>
+                  <input
+                    id="contact-reply"
+                    type="text"
+                    required
+                    value={contactReply}
+                    onChange={(e) => {
+                      setContactReply(e.target.value);
+                      setContactSubmitted(false);
+                    }}
+                    placeholder={tContact("replyPlaceholder")}
+                    className="rounded-xl border border-[#D4C4A8] bg-white px-4 py-2.5 text-sm text-[#0D261C] placeholder:text-[#465C50]/55 focus:outline-none focus:border-[#0D261C] focus:ring-2 focus:ring-[#D4A017]/25 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="contact-msg" className="text-xs font-semibold text-[#0D261C]">
+                  {tContact("messageLabel")}
+                </label>
+                <textarea
+                  id="contact-msg"
+                  rows={3}
+                  required
+                  value={contactMessage}
+                  onChange={(e) => {
+                    setContactMessage(e.target.value);
+                    setContactSubmitted(false);
+                  }}
+                  placeholder={tContact("messagePlaceholder")}
+                  className="rounded-xl border border-[#D4C4A8] bg-white px-4 py-3 text-sm text-[#0D261C] placeholder:text-[#465C50]/55 focus:outline-none focus:border-[#0D261C] focus:ring-2 focus:ring-[#D4A017]/25 transition-all resize-none"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="contact-reply" className="text-xs font-medium text-wf-muted">
-                WhatsApp or Email
-              </label>
-              <input
-                id="contact-reply"
-                type="text"
-                required
-                value={contactReply}
-                onChange={(e) => {
-                  setContactReply(e.target.value);
-                  setContactSubmitted(false);
-                }}
-                placeholder="+94 77 ... or email"
-                className="rounded-lg border border-wf-border-subtle bg-wf-bg px-3 py-2 text-sm text-wf-ink focus:outline-none focus:border-wf-accent"
-              />
-            </div>
-
-            <div className="md:col-span-2 flex flex-col gap-1">
-              <label htmlFor="contact-msg" className="text-xs font-medium text-wf-muted">
-                Message
-              </label>
-              <textarea
-                id="contact-msg"
-                rows={2}
-                required
-                value={contactMessage}
-                onChange={(e) => {
-                  setContactMessage(e.target.value);
-                  setContactSubmitted(false);
-                }}
-                placeholder="Tell us your dates or questions..."
-                className="rounded-lg border border-wf-border-subtle bg-wf-bg px-3 py-2 text-sm text-wf-ink focus:outline-none focus:border-wf-accent"
-              />
-            </div>
-
-            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#D4C4A8]/55 flex flex-wrap items-center justify-between gap-4">
               {contactSubmitted ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-wf-ok-text">
-                  <CheckIcon className="w-4 h-4" />
-                  Message sent! Our Colombo desk will reply shortly.
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#0D261C]/8 border border-[#0D261C]/20 px-3.5 py-1.5 text-xs font-semibold text-[#0D261C]">
+                  <CheckIcon className="w-4 h-4 text-[#16A34A]" />
+                  <span>{tContact("sentConfirm")}</span>
                 </span>
               ) : (
-                <span className="text-xs text-wf-muted">Replies typically within 15 minutes</span>
+                <span className="inline-flex items-center gap-2 text-xs text-[#465C50]">
+                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                  <span>{tContact("replyTime")}</span>
+                </span>
               )}
+
               <button
                 type="submit"
-                className="rounded-lg bg-wf-accent text-wf-on-accent text-sm font-medium px-5 py-2 hover:opacity-90 transition-opacity"
+                className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer whitespace-nowrap"
               >
-                Send Message
+                <span>{tContact("sendBtn")}</span>
+                <span className="w-8 h-8 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
+                  <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </button>
             </div>
           </form>

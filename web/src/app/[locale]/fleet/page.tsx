@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import type { FleetCategoryId } from "@/data/destinations";
 import { FLEET_VEHICLES } from "@/data/fleet";

@@ -3,9 +3,10 @@
 import React, { createContext, useCallback, useContext, useState } from "react";
 import type { CurrencyCode, LanguageCode } from "@/data/destinations";
 import { formatMoney } from "@/data/destinations";
+import { LOCALE_METADATA } from "@/i18n/routing";
 
 export interface ConversionPayload {
-  channel: "whatsapp" | "email";
+  channel: "whatsapp" | "telegram" | "email";
   title: string;
   lines: { label: string; value: string }[];
   totalLabel?: string;
@@ -27,11 +28,25 @@ interface AppStateContextValue {
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
 
-export function AppStateProvider({ children }: { children: React.ReactNode }) {
-  const [currency, setCurrency] = useState<CurrencyCode>("LKR");
-  const [lang, setLang] = useState<LanguageCode>("en");
+export function AppStateProvider({
+  children,
+  initialLocale = "en",
+}: {
+  children: React.ReactNode;
+  initialLocale?: LanguageCode;
+}) {
+  const [userCurrency, setUserCurrency] = useState<CurrencyCode | null>(null);
+  const [lang, setLang] = useState<LanguageCode>(initialLocale);
   const [conversionModal, setConversionModal] = useState<ConversionPayload | null>(null);
   const [splashDone, setSplashDone] = useState(false);
+
+  const activeLocale: LanguageCode = initialLocale;
+  const currency: CurrencyCode =
+    userCurrency ?? LOCALE_METADATA[activeLocale].defaultCurrency;
+
+  const setCurrency = useCallback((next: CurrencyCode) => {
+    setUserCurrency(next);
+  }, []);
 
   const openConversionModal = useCallback((payload: ConversionPayload) => {
     setConversionModal(payload);
@@ -48,8 +63,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const value: AppStateContextValue = {
     currency,
     setCurrency,
-    formatPrice: (amountLkr: number) => formatMoney(amountLkr, currency),
-    lang,
+    formatPrice: (amountLkr: number) => formatMoney(amountLkr, currency, activeLocale),
+    lang: activeLocale ?? lang,
     setLang,
     conversionModal,
     openConversionModal,

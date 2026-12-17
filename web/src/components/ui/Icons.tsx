@@ -132,3 +132,21 @@ export function StarIcon({ className = "w-4 h-4" }: IconProps) {
     </svg>
   );
 }
+
+export function TelegramIcon({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M21.9 4.5a1 1 0 0 0-1.08-.17L2.6 11.42a1 1 0 0 0 .06 1.88l4.46 1.48 1.72 5.26a1 1 0 0 0 1.67.38l2.58-2.64 4.52 3.32a1 1 0 0 0 1.56-.59l3.06-14.9a1 1 0 0 0-.33-1.11Zm-4.26 4.13-7.4 6.53-.44 2.75-.96-2.98 8.8-6.3Z" />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.6 9h16.8M3.6 15h16.8" />
+      <path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18" />
+    </svg>
+  );
+}

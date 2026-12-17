@@ -1,5 +1,5 @@
 export type CurrencyCode = "LKR" | "USD" | "EUR";
-export type LanguageCode = "en" | "si";
+export type LanguageCode = "en" | "de" | "ru";
 
 export interface DestinationStop {
   id: string;
@@ -34,12 +34,26 @@ export const CURRENCY_RATES: Record<CurrencyCode, number> = {
   EUR: 0.0031,
 };
 
-export function formatMoney(amountLkr: number, currency: CurrencyCode): string {
+export function formatMoney(
+  amountLkr: number,
+  currency: CurrencyCode,
+  locale: LanguageCode = "en",
+): string {
+  const intlLocale =
+    locale === "de" ? "de-DE" : locale === "ru" ? "ru-RU" : "en-US";
   if (currency === "LKR") {
-    return `LKR ${Math.round(amountLkr).toLocaleString("en-US")}`;
+    return `LKR ${Math.round(amountLkr).toLocaleString(intlLocale)}`;
   }
   const converted = Math.round(amountLkr * CURRENCY_RATES[currency]);
-  return `${currency} ${converted.toLocaleString("en-US")}`;
+  try {
+    return new Intl.NumberFormat(intlLocale, {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).format(converted);
+  } catch {
+    return `${currency} ${converted.toLocaleString("en-US")}`;
+  }
 }
 
 export const DESTINATIONS: DestinationStop[] = [

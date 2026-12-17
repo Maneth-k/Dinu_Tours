@@ -1,0 +1,430 @@
+{
+  "metadata": {
+    "title": "TrueWay Lanka — Sri Lanka Privatrundreisen mit Fahrer & Mietroller",
+    "description": "Maßgeschneiderte Sri Lanka Rundreisen mit lizenziertem Chauffeur-Guide, transparenten EUR-Preisen sowie Roller- & Tuk-Tuk-Verleih.",
+    "contactTitle": "Kontakt | TrueWay Lanka",
+    "contactDescription": "Erreichen Sie unser lokales Team in Colombo rund um die Uhr per WhatsApp oder E-Mail für individuelle Sri Lanka Rundreisen."
+  },
+  "nav": {
+    "brandSubtitle": "Privatrundreisen",
+    "home": "Startseite",
+    "packages": "Rundreisen",
+    "buildTrip": "Reise planen",
+    "rentals": "Roller & Tuk-Tuk",
+    "fleet": "Fahrzeuge",
+    "languageLabel": "Sprache wählen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "suggestionBanner": {
+    "deMessage": "Diese Seite ist auf Deutsch verfügbar.",
+    "deAction": "Auf Deutsch wechseln",
+    "ruMessage": "Эта страница доступна на русском языке.",
+    "ruAction": "Перейти на русский",
+    "enMessage": "This page is also available in English.",
+    "enAction": "Switch to English",
+    "dismiss": "Hinweis schließen"
+  },
+  "hero": {
+    "sectionAria": "Ausgewählte Reiseziele in Sri Lanka",
+    "exploreDestination": "Region entdecken",
+    "discoverTours": "Rundreisen ansehen",
+    "saveDestination": "Reiseziel merken",
+    "removeDestination": "Von Merkliste entfernen",
+    "playShowcase": "Slideshow starten",
+    "pauseShowcase": "Slideshow pausieren",
+    "prevDestination": "Vorheriges Reiseziel",
+    "nextDestination": "Nächstes Reiseziel",
+    "scroll": "Scrollen",
+    "slides": {
+      "down-south": {
+        "tabLabel": "Südküste",
+        "badge": "Goldene Küste · Südprovinz",
+        "region": "Mirissa & Galle Fort",
+        "title": "SÜDKÜSTE",
+        "desc": "Segeln Sie im Morgengrauen durch türkisblaue Buchten, beobachten Sie Blauwale vor Mirissa und schlendern Sie durch das koloniale Galle Fort."
+      },
+      "ella": {
+        "tabLabel": "Ella",
+        "badge": "Smaragdgrünes Teehochland · Bergland",
+        "region": "Hochland von Ella",
+        "title": "ELLA",
+        "desc": "Fahren Sie im berühmten blauen Hochlandzug über die Nine Arch Bridge und erwachen Sie über nebelverhangenen Teeplantagen."
+      },
+      "anuradhapura": {
+        "tabLabel": "Anuradhapura",
+        "badge": "Heilige Königsstadt · 4. Jh. v. Chr.",
+        "region": "Kulturdreieck",
+        "title": "ANURADHAPURA",
+        "desc": "Radeln Sie zwischen weißen Stupas, antiken Wasserreservoirs und dem heiligen Bodhi-Baum im sanften Licht des Sonnenaufgangs."
+      },
+      "mirissa-cape": {
+        "tabLabel": "Palmenkap",
+        "badge": "Küstenblick · Coconut Tree Hill",
+        "region": "Landzunge von Mirissa",
+        "title": "PALMENKAP",
+        "desc": "Stehen Sie unter wiegenden Kokospalmen auf roten Klippen mit weitem Blick über die Brandung des Indischen Ozeans."
+      },
+      "pinnawala": {
+        "tabLabel": "Pinnawala",
+        "badge": "Naturerbe · Flussschutzgebiet",
+        "region": "Zentrales Hochland",
+        "title": "PINNAWALA",
+        "desc": "Beobachten Sie asiatische Elefantenherden beim Baden im Fluss auf Ihrer landschaftlich reizvollen Fahrt von Colombo ins Bergland."
+      }
+    }
+  },
+  "trustStrip": {
+    "ariaLabel": "Warum mit TrueWay Lanka reisen",
+    "packagesLabel": "Reisepakete",
+    "supportLabel": "Vor-Ort-Service",
+    "travelersLabel": "Zufriedene Gäste",
+    "tailoredTitle": "Reisen nach Maß",
+    "tailoredDesc": "Geplant nach Ihren Terminen, Ihrem Tempo & Wunschhotels",
+    "coordTitle": "Persönliche Betreuung",
+    "coordDesc": "Ein fester Ansprechpartner von der Abholung bis zum Rückflug",
+    "contactUs": "Kontakt"
+  },
+  "vibes": {
+    "eyebrow": "Nach Reisestil wählen",
+    "heading": "Wählen Sie Ihr Reisegefühl",
+    "subtitle": "Kennen Sie Sri Lankas Regionen noch nicht? Wählen Sie die Stimmung, nach der Sie sich sehnen — wir planen Route, Fahrer und Boutique-Hotels darum herum.",
+    "exploreAll": "Alle Routen entdecken",
+    "momentsClickHint": "{count} Eindrücke · Zum Öffnen klicken",
+    "journeysReady": "{count, plural, one {# kuratierte Route anpassbar} other {# kuratierte Routen anpassbar}}",
+    "journeysCount": "{count, plural, one {# kuratierte Route} other {# kuratierte Routen}}",
+    "exploreVibe": "{title} entdecken",
+    "mixLead": "Sie möchten mehrere Stile verbinden?",
+    "mixText": "Kombinieren Sie Strände, Teehochland, Safari und Kulturschätze in einer privaten Rundreise.",
+    "mixCta": "Eigene Route zusammenstellen",
+    "prevPhoto": "Vorheriges Foto",
+    "nextPhoto": "Nächstes Foto",
+    "items": {
+      "beach": {
+        "moodBadge": "Meeresbrise & Sonnenuntergang",
+        "pace": "Entspannt · Sonnig",
+        "title": "Strand & Küste",
+        "story": "Barfuß am Morgen, warmes türkisblaues Meer und entspannte Küstenfahrten entlang palmenumsäumter Buchten.",
+        "scenes": {
+          "beach-headland": {
+            "label": "Palmenklippen",
+            "caption": "Rote Klippen und Kokospalmen über der Brandung des Indischen Ozeans"
+          },
+          "beach-bays": {
+            "label": "Goldene Buchten",
+            "caption": "Sonnige Traumstrände von Mirissa bis zur Festungsstadt Galle"
+          },
+          "beach-horizon": {
+            "label": "Ozean-Horizont",
+            "caption": "Walbeobachtung am Morgen, Surfer-Cafés und Abendessen am Strand"
+          }
+        }
+      },
+      "hill": {
+        "moodBadge": "Nebelwälder & Ceylon-Tee",
+        "pace": "Kühl · Erholsam",
+        "title": "Hochland & Tee",
+        "story": "Frische Bergluft, berühmte Zugfahrten mit offener Tür und frisch gebrühter Ceylon-Tee über smaragdgrünen Tälern.",
+        "scenes": {
+          "hill-rail": {
+            "label": "Panoramazug",
+            "caption": "Der legendäre blaue Hochlandzug über der Nine Arch Bridge in Ella"
+          },
+          "hill-ridges": {
+            "label": "Nebelgipfel",
+            "caption": "Sonnenaufgangswanderungen über wolkenverhangenen Bergkämmen"
+          },
+          "hill-tea": {
+            "label": "Teepfade",
+            "caption": "Kurvige Plantagenstraßen, koloniale Teebungalows und Wasserfälle"
+          }
+        }
+      },
+      "wildlife": {
+        "moodBadge": "Wildnis & Natur",
+        "pace": "Authentisch · Abenteuerlich",
+        "title": "Safari & Tierwelt",
+        "story": "Frühmorgendliche 4x4-Pirschfahrten durch Nationalparks, badende Elefantenherden und goldene Abenddämmerung.",
+        "scenes": {
+          "wildlife-herds": {
+            "label": "Flusselefanten",
+            "caption": "Wilde asiatische Elefantenherden an sonnenbeschienenen Flussufern"
+          },
+          "wildlife-jeep": {
+            "label": "Private 4x4-Safari",
+            "caption": "Frühe Jeep-Touren mit erfahrenen Fährtenlesern in Yala und Udawalawe"
+          },
+          "wildlife-dusk": {
+            "label": "Abendstimmung",
+            "caption": "Ruhige Tierbeobachtungen abseits der großen Gruppen im Abendlicht"
+          }
+        }
+      },
+      "family": {
+        "moodBadge": "Lebendige Geschichte",
+        "pace": "Kulturreich · Zeitlos",
+        "title": "Kultur & Geschichte",
+        "story": "Sonnenaufgang auf der Felsenfestung Sigiriya, stille Tempelhöfe und 2.500 Jahre alte Königsstädte.",
+        "scenes": {
+          "culture-stupas": {
+            "label": "Heilige Stupas",
+            "caption": "Mächtige weiße Dagobas im ruhigen Morgenlicht des Kulturdreiecks"
+          },
+          "culture-kingdoms": {
+            "label": "Alte Königreiche",
+            "caption": "UNESCO-Weltkulturerbe, Felsenklöster und kunstvolle Steintempel"
+          },
+          "culture-stories": {
+            "label": "Lokale Begegnungen",
+            "caption": "Entspannte Tempelbesuche und authentische sri-lankische Küche"
+          }
+        }
+      }
+    }
+  },
+  "featuredPackages": {
+    "badge": "Ausgewählte Routen",
+    "headingLead": "Beliebte",
+    "headingAccent": "Sri Lanka Rundreisen",
+    "subtitle": "Sorgfältig geplante Privatrundreisen mit deutsch- oder englischsprachigem Chauffeur-Guide, charmanten Boutique-Hotels und nahtlosem Transfer.",
+    "viewAll": "Alle Pakete ansehen",
+    "sampleEstimate": "Richtpreis*",
+    "from": "Ab",
+    "perTrip": "/ Reise",
+    "enquire": "Anfragen",
+    "footnote": "*Richtpreise variieren je nach Saison, Fahrzeugklasse und Hotelkategorie. Jede Rundreise wird flexibel an Ihre Reisedaten angepasst.",
+    "modalTitle": "Anfrage: {title}",
+    "modalPackage": "Rundreise",
+    "modalDuration": "Dauer",
+    "modalRoute": "Route",
+    "modalEstimate": "Richtpreis",
+    "modalMessage": "[DE] Ayubowan TrueWay Lanka! Ich interessiere mich für die Rundreise „{title}“ ({duration}) ab {price}.",
+    "cards": {
+      "hero": {
+        "ribbon": "SEHR BELIEBT",
+        "category": "KULTUR & NATUR",
+        "title": "Klassische Sri Lanka Entdeckungsreise",
+        "duration": "7 Tage / 6 Nächte",
+        "route": "Sigiriya · Dambulla · Kandy · Nuwara Eliya · Ella · Galle · Colombo",
+        "h1": "Erklimmen Sie die UNESCO-Felsenfestung Sigiriya im goldenen Morgenlicht",
+        "h2": "Besuchen Sie den heiligen Zahntempel in der alten Königsstadt Kandy",
+        "h3": "Erleben Sie die weltberühmte Panoramazugfahrt durch das grüne Teehochland"
+      },
+      "wide": {
+        "ribbon": "KULTUR-FOKUS",
+        "category": "KULTUR & GESCHICHTE",
+        "title": "Kulturdreieck & Königsstädte",
+        "duration": "3 Tage / 2 Nächte",
+        "route": "Anuradhapura · Polonnaruwa · Sigiriya · Dambulla · Kandy"
+      },
+      "hill": {
+        "ribbon": "ZUG-HIGHLIGHT",
+        "category": "HOCHLAND & TEE",
+        "title": "Hochland & Panoramazug Ella",
+        "duration": "4 Tage / 3 Nächte",
+        "route": "Kandy · Nuwara Eliya · Ella"
+      },
+      "wildlife": {
+        "ribbon": "SAFARI-FOKUS",
+        "category": "SAFARI & KÜSTE",
+        "title": "Südküste & Yala Safari",
+        "duration": "5 Tage / 4 Nächte",
+        "route": "Udawalawe · Yala · Mirissa · Galle"
+      }
+    }
+  },
+  "rentals": {
+    "badge": "Selbstfahrer-Verleih",
+    "readyBadge": "12 Roller & 8 Tuk-Tuks verfügbar",
+    "headingLead": "Selbst fahren —",
+    "headingAccent": "Roller & Tuk-Tuks",
+    "description": "Kein langes Verhandeln vor Ort. Prüfen Sie freie Termine für gepflegte Honda Dio Roller und Bajaj RE Tuk-Tuks inklusive 2 Helmen, lokaler Versicherung und Übergabe in Colombo, Galle, Mirissa, Ella und Kandy.",
+    "perks": {
+      "helmets": "2 Helme inklusive",
+      "insurance": "Lokale Versicherung",
+      "permit": "Hilfe beim Führerschein",
+      "hubs": "5 Übergabeorte"
+    },
+    "checkAvailability": "Verfügbarkeit prüfen",
+    "inspectFleet": "3D-Flotte ansehen",
+    "liveRates": "Aktuelle Tagespreise",
+    "instantHold": "Schnelle Reservierung per WhatsApp",
+    "perDay": "pro Tag"
+  },
+  "howItWorks": {
+    "eyebrow": "Einfacher Ablauf",
+    "headingLead": "So entsteht Ihre",
+    "headingAccent": "Traumreise",
+    "subtitle": "Erleben Sie, wie Ihre private Sri-Lanka-Reise in drei einfachen Schritten entsteht — mit klaren Preisen und ohne Vorab-Kreditkarte.",
+    "tryBuilder": "Reiseplaner starten",
+    "stepCounter": "Schritt {num} / 03",
+    "startStep": "Jetzt Schritt 01 starten",
+    "steps": {
+      "s1": {
+        "short": "Planen",
+        "stage": "Live-Reiseplaner",
+        "pill": "Klare Preise",
+        "title": "Route wählen & Richtpreis sehen",
+        "desc": "Wählen Sie Etappen, Fahrzeug und Hotelklasse und sehen Sie direkt transparente Preise in EUR, USD oder LKR.",
+        "footerNote": "Stationen, Hotels und Währung jederzeit flexibel anpassbar."
+      },
+      "s2": {
+        "short": "WhatsApp",
+        "stage": "Direktes Colombo-Team",
+        "pill": "Antwort in ~15 Min.",
+        "title": "Unverbindlich per WhatsApp senden",
+        "desc": "Keine starren Zahlungsformulare — senden Sie Ihre Wunschroute direkt an unsere lokalen Reiseberater.",
+        "footerNote": "Ein Klick sendet Ihre Zusammenfassung — ganz ohne Formularstress."
+      },
+      "s3": {
+        "short": "Bestätigt",
+        "stage": "Digitaler Reise-Pass",
+        "pill": "24/7 Betreuung",
+        "title": "Wir bestätigen & holen Sie ab",
+        "desc": "Wir reservieren Boutique-Hotels und lizenzierten Chauffeur, senden Ihre Bestätigung und empfangen Sie am Flughafen.",
+        "footerNote": "Ihr persönliches Team in Colombo begleitet Sie bis zum Rückflug."
+      }
+    },
+    "demo": {
+      "selectedRoute": "Ausgewählte Route",
+      "duration": "4 Tage · 3 Nächte",
+      "privateVehicle": "Privatfahrzeug",
+      "vehicleValue": "Toyota KDH Van · Klimaanlage",
+      "stayPref": "Unterkunft",
+      "stayValue": "Boutique-Hotels oder eigene Wahl",
+      "estimateLabel": "Sofortiger Richtpreis",
+      "noHiddenFees": "Keine versteckten Kosten",
+      "deskName": "TrueWay Reisebüro Colombo",
+      "deskOnline": "Online · Antwort meist in 15 Min.",
+      "youTag": "Sie · Aus dem Reiseplaner übernommen",
+      "youMsg": "Ayubowan! Wir interessieren uns für die 4-Tage-Route nach Ella im KDH Van (ca. {price}) vom 20.–24. Dez.",
+      "agentTag": "TrueWay Berater · Colombo",
+      "agentMsg": "Ayubowan! Unser KDH Van und Chauffeur Chaminda sind vom 20.–24. Dez. frei. Wir blocken Ihre Termine unverbindlich.",
+      "confirmedTag": "Buchung bestätigt",
+      "passTitle": "Hochland & Panoramazug Ella",
+      "pickupLabel": "Abholung am Flughafen",
+      "pickupValue": "Ankunftshalle Colombo (BIA)",
+      "chauffeurLabel": "Ihr Chauffeur-Guide",
+      "chauffeurValue": "Chaminda · SLTDA-lizenziert",
+      "vehicleLabel": "Privatfahrzeug",
+      "vehiclePassValue": "Toyota KDH Van · WLAN & Klima",
+      "careLabel": "Betreuung vor Ort",
+      "careValue": "24/7 WhatsApp-Service",
+      "passNote": "Fahrerkontakt 24 Std. vor Ankunft per WhatsApp",
+      "readyBadge": "Startklar"
+    }
+  },
+  "reviews": {
+    "eyebrow": "Verifizierte Bewertungen",
+    "headingLead": "Vertrauen von",
+    "headingAccent": "Sri-Lanka-Reisenden",
+    "subtitle": "Echte Rückmeldungen von Familien, Paaren und Individualreisenden, die die Insel mit TrueWay Lanka entdeckt haben.",
+    "summary": "128 Google-Bewertungen",
+    "verified": "Verifiziert",
+    "items": {
+      "r1": {
+        "quote": "Wir haben eine 4-tägige KDH-Van-Rundreise über Kandy nach Ella gebucht. Faire Preise und unser Fahrer kannte jeden Aussichtspunkt.",
+        "author": "Kasun Perera",
+        "trip": "4-Tage KDH Van Tour",
+        "meta": "Google · vor 2 Wo."
+      },
+      "r2": {
+        "quote": "Zwei Honda Dio Roller für 5 Tage in Mirissa gemietet. Schnelle Bestätigung per WhatsApp, saubere Helme, völlig unkompliziert.",
+        "author": "Elena Rostova",
+        "trip": "5 Tage Roller Mirissa",
+        "meta": "Google · vor 1 Mon."
+      },
+      "r3": {
+        "quote": "Perfekt, dass wir unsere eigenen Hotels buchen konnten und dennoch einen erstklassigen Wagen mit privatem Fahrer hatten.",
+        "author": "Dilshan Fernando",
+        "trip": "Privatwagen & Chauffeur",
+        "meta": "Google · vor 1 Mon."
+      }
+    }
+  },
+  "contactSection": {
+    "badge": "24/7 Colombo Reisebüro",
+    "headingLead": "Planen wir Ihre",
+    "headingAccent": "Sri Lanka Reise",
+    "description": "Fragen zu individuellen Rundreisen, Familien-Vans oder Roller-Übergaben? Sprechen Sie direkt mit unserem Team in Colombo.",
+    "officeLabel": "Büro in Colombo",
+    "officeValue": "42 Galle Road, Colombo 03, Sri Lanka",
+    "hotlineLabel": "WhatsApp & Hotline",
+    "emailLabel": "E-Mail",
+    "chatWhatsApp": "Direkt per WhatsApp schreiben",
+    "chatTelegram": "Direkt per Telegram schreiben",
+    "formTitle": "Kurze Nachricht senden",
+    "formSubtitle": "Teilen Sie uns Ihren Reisezeitraum oder Ihre Wünsche mit — wir senden passende Vorschläge.",
+    "topicLabel": "Wobei können wir helfen?",
+    "topics": {
+      "tour": "Privatrundreise",
+      "rental": "Selbstfahrer-Miete",
+      "transfer": "Flughafentransfer",
+      "custom": "Wunschroute"
+    },
+    "nameLabel": "Ihr Name",
+    "namePlaceholder": "Lukas Schneider",
+    "replyLabel": "WhatsApp oder E-Mail",
+    "replyPlaceholder": "+49 ... oder E-Mail",
+    "messageLabel": "Erzählen Sie uns von Ihrer Reise",
+    "messagePlaceholder": "Reisedaten, Personenanzahl, gewünschte Orte...",
+    "replyTime": "Antwort in der Regel innerhalb von 15 Minuten",
+    "sentConfirm": "Nachricht erhalten! Unser Team in Colombo meldet sich in Kürze.",
+    "sendBtn": "Nachricht senden",
+    "modalTitle": "Kontakt zum Team in Colombo",
+    "modalMessage": "[DE] Ayubowan TrueWay Lanka! Ich habe eine Frage zum Thema {topic} in Sri Lanka."
+  },
+  "footer": {
+    "eyebrow": "Ayubowan — Willkommen",
+    "headline1": "Planen wir",
+    "headline2": "etwas",
+    "headline3": "Unvergessliches.",
+    "whatsappLabel": "WhatsApp",
+    "whatsappAction": "Mit Berater chatten",
+    "telegramLabel": "Telegram",
+    "telegramAction": "@TrueWayLanka",
+    "callLabel": "Telefon",
+    "emailLabel": "E-Mail",
+    "brandSubtitle": "Rundreisen & Erlebnisse",
+    "brandDesc": "Handverlesene Privatrundreisen, echtes Insiderwissen und zuverlässige Reiseorganisation auf ganz Sri Lanka.",
+    "localTimeLabel": "Ortszeit in Sri Lanka",
+    "teamOnline": "Unser Team ist online",
+    "support247": "24/7 Direkter Support",
+    "exploreHeading": "Entdecken",
+    "packagesHeading": "Rundreisen",
+    "visitHeading": "Standort",
+    "visitCity": "Colombo 03, Sri Lanka",
+    "visitHours": "Mo – So: 08:00 – 22:00 Uhr IST (GMT+5:30)",
+    "planTrip": "Reise planen",
+    "rights": "© 2026 TrueWay Lanka. Alle Rechte vorbehalten.",
+    "backToTop": "Nach oben",
+    "whatsappModalTitle": "Mit einem TrueWay-Berater chatten",
+    "whatsappModalMessage": "[DE] Ayubowan TrueWay Lanka! Ich möchte gerne eine unvergessliche Sri-Lanka-Reise planen."
+  },
+  "contactPage": {
+    "badge": "24/7 Colombo Reisebüro",
+    "title": "Kontakt zu TrueWay Lanka",
+    "desc": "Unsere ausführliche Kontaktseite befindet sich gerade im Aufbau. In der Zwischenzeit können Sie direkt Ihre Wunschreise zusammenstellen oder uns per WhatsApp erreichen.",
+    "buildTrip": "Reise zusammenstellen",
+    "backHome": "Zur Startseite"
+  },
+  "modal": {
+    "eyebrow": "Direkte Anfrage · Keine Vorauszahlung nötig",
+    "estimatedTotal": "Geschätzter Gesamtpreis",
+    "whatsappPayload": "Vorbereitete WhatsApp-Nachricht:",
+    "telegramPayload": "Vorbereitete Telegram-Nachricht:",
+    "emailPayload": "E-Mail-Anfrage:",
+    "copyBtn": "Text kopieren",
+    "copiedBtn": "Kopiert!",
+    "openWhatsApp": "WhatsApp öffnen",
+    "openTelegram": "Telegram öffnen",
+    "openEmail": "E-Mail öffnen",
+    "fabWhatsAppTitle": "Schnelle WhatsApp-Anfrage",
+    "fabTelegramTitle": "Schnelle Telegram-Anfrage",
+    "fabDeskLabel": "Ansprechpartner",
+    "fabDeskValue": "Büro Colombo (+94 77 123 4567)",
+    "fabTypeLabel": "Anfragetyp",
+    "fabTypeValue": "Privatrundreise / Fahrzeugverleih",
+    "fabMessage": "[DE] Hallo TrueWay Lanka! Ich interessiere mich für Ihre Sri-Lanka-Rundreisen und Mietfahrzeuge und hätte gerne eine kurze Beratung."
+  }
+}
