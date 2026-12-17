@@ -426,5 +426,194 @@
     "fabTypeLabel": "Anfragetyp",
     "fabTypeValue": "Privatrundreise / Fahrzeugverleih",
     "fabMessage": "[DE] Hallo TrueWay Lanka! Ich interessiere mich für Ihre Sri-Lanka-Rundreisen und Mietfahrzeuge und hätte gerne eine kurze Beratung."
+  },
+  "fleet": {
+    "eyebrow": "Interaktiver 3D-Fuhrpark",
+    "title": "Entdecken Sie unsere Flotte in 360°",
+    "tabsAria": "Fahrzeugkategorien",
+    "stageAria": "Interaktive 3D-Fahrzeugansicht",
+    "specsAria": "Fahrzeugdaten und Buchung",
+    "viewerModeAria": "Ansichtsmodus",
+    "stage3d": "3D-Ansicht",
+    "fallback2d": "2D-Ansicht",
+    "dragRotate": "360° Ziehen zum Drehen",
+    "dragHint": "Ziehen zum Drehen (360°)",
+    "loadingModel": "3D-Ansicht wird geladen...",
+    "webglUnavailable": "3D-WebGL wird von diesem Browser nicht unterstützt. Wechseln Sie zur 2D-Ansicht für alle Fahrzeugdaten.",
+    "switchTo2d": "Zur 2D-Ansicht wechseln",
+    "fallback2dHeading": "2D-Schematische Ansicht",
+    "fallback2dBlueprintSuffix": "2D-Übersicht",
+    "fallback2dSpecNotes": "Datensparende 2D-Fahrzeugdaten",
+    "presets": {
+      "hero": "3/4-Ansicht",
+      "side": "Seite",
+      "front": "Front",
+      "rear": "Heck",
+      "top": "Oben"
+    },
+    "controls": {
+      "pauseSpin": "Drehung pausieren",
+      "playSpin": "Drehung fortsetzen",
+      "hidePins": "Markierungen ausblenden",
+      "showPins": "Markierungen anzeigen",
+      "zoomIn": "Heranzoomen",
+      "zoomOut": "Herauszoomen",
+      "resetView": "Ansicht zurücksetzen",
+      "enterFullscreen": "Vollbild öffnen",
+      "exitFullscreen": "Vollbild schließen",
+      "modelInfo": "3D-Modell-Info",
+      "modelCreditPrefix": "3D-Modell von",
+      "qualityMobile": "Mobil-optimierte Textur aktiv",
+      "qualityDesktop": "Hochauflösende Textur aktiv",
+      "keyboardHint": "Mit Pfeiltasten links/rechts drehen"
+    },
+    "specs": {
+      "seats": "Sitzplätze",
+      "bags": "Gepäck",
+      "mode": "Service",
+      "bestFor": "Ideal für",
+      "estDailyRate": "Ca. {price} / Tag",
+      "modeSelfDrive": "Selbstfahrer",
+      "modeWithDriver": "Mit Fahrer"
+    },
+    "cta": {
+      "checkRental": "Mietverfügbarkeit prüfen",
+      "useInCustomTrip": "Fahrzeug für Wunschreise wählen",
+      "selfDriveNote": "Selbstfahrer-Fahrzeuge werden direkt über die Live-Verfügbarkeit gebucht",
+      "driverNote": "Wählt dieses Fahrzeug im individuellen Reiseplaner voraus"
+    },
+    "loadingPage": "Fuhrpark wird geladen...",
+    "vehicles": {
+      "scooter": {
+        "tabLabel": "Roller",
+        "modelName": "Honda Dio 110cc",
+        "seats": "2 Pers.",
+        "bags": "1 Helmfach",
+        "bestFor": "Allein & Paare",
+        "hotspots": {
+          "seating": {
+            "label": "Sitzbank für 2",
+            "description": "Bequeme Doppelsitzbank für Küstenausflüge und kurze Fahrten im Hochland."
+          },
+          "storage": {
+            "label": "Staufach & Helme",
+            "description": "Inklusive 2 geprüften Helmen sowie 18L Staufach unter dem Sitz."
+          },
+          "economy": {
+            "label": "Verbrauch & Versicherung",
+            "description": "Automatikgetriebe (~45 km/L) inklusive lokaler Haftpflichtversicherung."
+          }
+        },
+        "fallbackNotes": [
+          "Seitenprofil-Schema",
+          "Abholorte: Colombo, Galle, Mirissa, Ella",
+          "Gültiger Motorradführerschein / IDP erforderlich"
+        ]
+      },
+      "tuk": {
+        "tabLabel": "Tuk-Tuk",
+        "modelName": "Bajaj RE Tuk-Tuk",
+        "seats": "3 Pers.",
+        "bags": "2 Rucksäcke",
+        "bestFor": "Küstentouren",
+        "hotspots": {
+          "cabin": {
+            "label": "Offene Kabine",
+            "description": "Platz für Fahrer + 2 Passagiere auf der Rückbank mit aufrollbarem Regenschutz."
+          },
+          "luggage": {
+            "label": "Gepäckablage hinten",
+            "description": "Bietet Platz für 2 Reiserucksäcke oder Surfbrett-Halterung hinter der Sitzbank."
+          },
+          "briefing": {
+            "label": "Fahreinweisung",
+            "description": "Inklusive 30-minütiger Einweisung und Hilfe bei der lokalen Fahrerlaubnis."
+          }
+        },
+        "fallbackNotes": [
+          "Dreirad-Kabinen-Schema",
+          "Seitenvorhänge gegen Regen & Handyhalterung",
+          "24/7 Pannenhilfe per WhatsApp"
+        ]
+      },
+      "car": {
+        "tabLabel": "PKW",
+        "modelName": "Toyota Axio / Prius Limousine",
+        "seats": "3 Pers.",
+        "bags": "2 Große",
+        "bestFor": "Paare & Städte",
+        "hotspots": {
+          "seating": {
+            "label": "Sitzkomfort",
+            "description": "Bis zu 3 erwachsene Fahrgäste mit großzügiger Beinfreiheit inklusive Chauffeur."
+          },
+          "luggage": {
+            "label": "Kofferraum",
+            "description": "Geschlossener Kofferraum für 2 große Reisekoffer und 2 Handgepäckstücke."
+          },
+          "ac": {
+            "label": "Klima & Komfort",
+            "description": "Vollklimatisiert, Autobahn-Maut inklusive und englischsprachiger Privatfahrer."
+          }
+        },
+        "fallbackNotes": [
+          "Limousinen-Seitenprofil",
+          "Max. 3 Fahrgäste + Fahrer",
+          "Treibstoff & Fahrerverpflegung inklusive"
+        ]
+      },
+      "kdh": {
+        "tabLabel": "KDH Van",
+        "modelName": "Toyota KDH Hochdach-Van",
+        "seats": "9 Pers.",
+        "bags": "6 Große",
+        "bestFor": "Gruppenreisen",
+        "hotspots": {
+          "seating": {
+            "label": "Sitzkapazität",
+            "description": "9 verstellbare Einzelsitze mit Armlehnen und 3-Punkt-Sicherheitsgurten."
+          },
+          "luggage": {
+            "label": "Gepäckraum",
+            "description": "Separater hinterer Stauraum für 6 große Koffer plus Handgepäck-Rucksäcke."
+          },
+          "ac": {
+            "label": "Klima & Komfort",
+            "description": "Zwei-Zonen-Dachklimaanlage, USB-Ladeanschlüsse und Panoramafenster."
+          }
+        },
+        "fallbackNotes": [
+          "Hochdach-Van-Schema",
+          "Bestseller für Gruppen von 4–9 Personen",
+          "Stark genug für steile Hochlandpässe"
+        ]
+      },
+      "bus": {
+        "tabLabel": "Bus",
+        "modelName": "Mitsubishi Rosa Reisebus",
+        "seats": "25 Pers.",
+        "bags": "18 Große",
+        "bestFor": "Große Gruppen",
+        "hotspots": {
+          "seating": {
+            "label": "25 Reisebus-Sitze",
+            "description": "Hohe verstellbare Sitze mit Mittelgang und separatem Reiseleitersitz."
+          },
+          "luggage": {
+            "label": "Unterflur-Gepäckraum",
+            "description": "Großes abschließbares Gepäckfach für 18 Koffer plus Ablagen über den Sitzen."
+          },
+          "ac": {
+            "label": "Mikrofon & Kühlbox",
+            "description": "Volle Kabinenklimaanlage, Reiseleiter-Mikrofon und gekühltes Trinkwasser an Bord."
+          }
+        },
+        "fallbackNotes": [
+          "25-Sitzer Reisebus-Schema",
+          "Fahrer + Assistent inklusive",
+          "Ideal für Familientreffen & Gruppenreisen"
+        ]
+      }
+    }
   }
 }

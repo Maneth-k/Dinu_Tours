@@ -1,5 +1,35 @@
 import type { BuilderVehicleId, FleetCategoryId } from "./destinations";
 
+export type CameraPresetId = "hero" | "side" | "front" | "rear" | "top";
+
+export interface Model3DCameraPreset {
+  id: CameraPresetId;
+  position: [number, number, number];
+  target: [number, number, number];
+}
+
+export interface Model3DHotspotAnchor {
+  hotspotId: string;
+  position: [number, number, number];
+  cameraPosition: [number, number, number];
+  cameraTarget: [number, number, number];
+}
+
+export interface FleetModel3DConfig {
+  desktopUrl: string;
+  mobileUrl: string;
+  targetLength: number;
+  initialRotationY?: number;
+  cameraPresets: Model3DCameraPreset[];
+  hotspotAnchors: Model3DHotspotAnchor[];
+  attribution: {
+    title: string;
+    author: string;
+    license: string;
+    sourceUrl: string;
+  };
+}
+
 export interface HotspotInfo {
   id: string;
   number: number;
@@ -20,6 +50,7 @@ export interface FleetVehicleSpec {
   dailyRateLkr: number;
   builderVehicleId?: BuilderVehicleId;
   rentalFilterType?: "scooter" | "tuk";
+  model3d?: FleetModel3DConfig;
   hotspots: HotspotInfo[];
   fallback2dNotes: string[];
 }
@@ -149,6 +180,46 @@ export const FLEET_VEHICLES: Record<FleetCategoryId, FleetVehicleSpec> = {
     bestFor: "Group Trips",
     dailyRateLkr: 22000,
     builderVehicleId: "kdh",
+    model3d: {
+      desktopUrl: "/3dmodels/toyota_hiace_passenger_van_l2h3_glx_2020.glb",
+      mobileUrl: "/3dmodels/toyota_hiace_passenger_van_l2h3_glx_2020%20_low_quality.glb",
+      targetLength: 4.6,
+      initialRotationY: 0,
+      cameraPresets: [
+        { id: "hero", position: [4.25, 2.0, 4.35], target: [0, 0.88, 0] },
+        { id: "side", position: [6.0, 1.55, 0.05], target: [0, 0.88, 0] },
+        { id: "front", position: [0.02, 1.55, 5.95], target: [0, 0.9, 0] },
+        { id: "rear", position: [-1.4, 1.85, -5.65], target: [0, 0.9, -0.25] },
+        { id: "top", position: [0.05, 5.75, 2.65], target: [0, 0.65, 0] },
+      ],
+      hotspotAnchors: [
+        {
+          hotspotId: "seating",
+          position: [1.02, 1.18, 0.15],
+          cameraPosition: [4.55, 1.85, 2.05],
+          cameraTarget: [0, 0.95, 0.1],
+        },
+        {
+          hotspotId: "luggage",
+          position: [-0.08, 1.08, -2.32],
+          cameraPosition: [-2.1, 1.8, -5.15],
+          cameraTarget: [0, 0.9, -0.55],
+        },
+        {
+          hotspotId: "ac",
+          position: [0.68, 1.86, 0.78],
+          cameraPosition: [3.65, 2.55, 3.85],
+          cameraTarget: [0, 1.1, 0.35],
+        },
+      ],
+      attribution: {
+        title: "Toyota Hiace Passenger Van L2H3 GLX 2020",
+        author: "Aeroux Games 3D",
+        license: "CC-BY-4.0",
+        sourceUrl:
+          "https://sketchfab.com/3d-models/toyota-hiace-passenger-van-l2h3-glx-2020-cddcf39773b84b62ac5f247d18eadda2",
+      },
+    },
     hotspots: [
       {
         id: "seating",

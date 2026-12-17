@@ -426,5 +426,194 @@
     "fabTypeLabel": "Inquiry Type",
     "fabTypeValue": "Private Tour / Self-Drive Rental",
     "fabMessage": "[EN] Hi TrueWay Lanka! I'm exploring your Sri Lanka tours and rentals and would like to speak with a travel advisor."
+  },
+  "fleet": {
+    "eyebrow": "Interactive 3D Fleet Showcase",
+    "title": "Explore Our Fleet in 360°",
+    "tabsAria": "Vehicle categories",
+    "stageAria": "Interactive 3D vehicle stage",
+    "specsAria": "Vehicle specifications and action",
+    "viewerModeAria": "Viewer mode",
+    "stage3d": "3D Stage",
+    "fallback2d": "2D Fallback",
+    "dragRotate": "360° Drag to Rotate",
+    "dragHint": "Drag to rotate 360°",
+    "loadingModel": "Loading 3D showroom...",
+    "webglUnavailable": "3D WebGL rendering is unavailable on this browser. Switch to the 2D schematic view to inspect specifications.",
+    "switchTo2d": "Switch to 2D View",
+    "fallback2dHeading": "2D Schematic Fallback View",
+    "fallback2dBlueprintSuffix": "2D Fallback Blueprint",
+    "fallback2dSpecNotes": "Low-Bandwidth 2D Spec Notes",
+    "presets": {
+      "hero": "3/4 View",
+      "side": "Side",
+      "front": "Front",
+      "rear": "Rear",
+      "top": "Top"
+    },
+    "controls": {
+      "pauseSpin": "Pause auto-rotation",
+      "playSpin": "Resume auto-rotation",
+      "hidePins": "Hide feature pins",
+      "showPins": "Show feature pins",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetView": "Reset camera view",
+      "enterFullscreen": "Expand fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "modelInfo": "3D Model Info",
+      "modelCreditPrefix": "3D model by",
+      "qualityMobile": "Mobile-optimized texture active",
+      "qualityDesktop": "High-resolution texture active",
+      "keyboardHint": "Use left and right arrow keys to rotate"
+    },
+    "specs": {
+      "seats": "Seats",
+      "bags": "Bags",
+      "mode": "Mode",
+      "bestFor": "Best For",
+      "estDailyRate": "Est. {price} / day",
+      "modeSelfDrive": "Self-Drive",
+      "modeWithDriver": "With Driver"
+    },
+    "cta": {
+      "checkRental": "Check Rental Availability",
+      "useInCustomTrip": "Use This Vehicle in a Custom Trip",
+      "selfDriveNote": "Self-drive vehicles are booked via live rental availability",
+      "driverNote": "Pre-selects this vehicle inside the Custom Package Builder"
+    },
+    "loadingPage": "Loading fleet showcase...",
+    "vehicles": {
+      "scooter": {
+        "tabLabel": "Scooter",
+        "modelName": "Honda Dio 110cc",
+        "seats": "2 Pax",
+        "bags": "1 Helmet Bay",
+        "bestFor": "Solo & Couples",
+        "hotspots": {
+          "seating": {
+            "label": "2-Up Seating",
+            "description": "Comfortable dual-rider seat suited for coastal hops and short hill-town trips."
+          },
+          "storage": {
+            "label": "Under-Seat & Helmets",
+            "description": "Includes 2 DOT-certified helmets plus 18L under-seat daypack storage."
+          },
+          "economy": {
+            "label": "Fuel & Insurance",
+            "description": "Automatic CVT transmission (~45 km/L) with third-party local insurance."
+          }
+        },
+        "fallbackNotes": [
+          "Side Profile Schematic",
+          "Pickup hubs: Colombo, Galle, Mirissa, Ella",
+          "Requires valid bike license / IDP"
+        ]
+      },
+      "tuk": {
+        "tabLabel": "Tuk-Tuk",
+        "modelName": "Bajaj RE Tuk-Tuk",
+        "seats": "3 Pax",
+        "bags": "2 Backpacks",
+        "bestFor": "Coastal Loops",
+        "hotspots": {
+          "cabin": {
+            "label": "Open-Air Cabin",
+            "description": "Seats driver + 2 passengers in the rear bench with roll-up weather curtains."
+          },
+          "luggage": {
+            "label": "Rear Cargo Shelf",
+            "description": "Fits 2 travel backpacks or surf-rack strap mounts behind the rear bench."
+          },
+          "briefing": {
+            "label": "Driving Briefing",
+            "description": "Includes 30-min manual clutch briefing & local driving permit assistance."
+          }
+        },
+        "fallbackNotes": [
+          "3-Wheel Canopy Schematic",
+          "Rain side-curtains & phone mount",
+          "24/7 roadside WhatsApp support"
+        ]
+      },
+      "car": {
+        "tabLabel": "Car",
+        "modelName": "Toyota Axio / Prius Sedan",
+        "seats": "3 Pax",
+        "bags": "2 Large",
+        "bestFor": "Couples & City",
+        "hotspots": {
+          "seating": {
+            "label": "Seating Capacity",
+            "description": "Up to 3 adult passengers with generous rear legroom and chauffeur included."
+          },
+          "luggage": {
+            "label": "Trunk Space",
+            "description": "Dedicated enclosed trunk holds 2 large check-in suitcases + 2 carry-ons."
+          },
+          "ac": {
+            "label": "AC & Comfort",
+            "description": "Full climate control AC, highway expressway pass, and English-speaking driver."
+          }
+        },
+        "fallbackNotes": [
+          "Sedan Side Schematic",
+          "Max 3 passengers + driver",
+          "Includes fuel & driver meals"
+        ]
+      },
+      "kdh": {
+        "tabLabel": "KDH Van",
+        "modelName": "Toyota KDH High-Roof Van",
+        "seats": "9 Pax",
+        "bags": "6 Large",
+        "bestFor": "Group Trips",
+        "hotspots": {
+          "seating": {
+            "label": "Seating Capacity",
+            "description": "9 reclining captain seats with individual armrests and 3-point seatbelts."
+          },
+          "luggage": {
+            "label": "Luggage Space",
+            "description": "Dedicated rear cargo bay fits 6 large suitcases plus carry-on backpacks."
+          },
+          "ac": {
+            "label": "AC & Comfort",
+            "description": "Dual-zone overhead AC vents, USB charging ports, and panoramic windows."
+          }
+        },
+        "fallbackNotes": [
+          "High-Roof Van Schematic",
+          "Best seller for 4–9 pax groups",
+          "Highland hill-climb capable"
+        ]
+      },
+      "bus": {
+        "tabLabel": "Bus",
+        "modelName": "Mitsubishi Rosa Coach",
+        "seats": "25 Pax",
+        "bags": "18 Large",
+        "bestFor": "Large Tours",
+        "hotspots": {
+          "seating": {
+            "label": "25 Coach Seats",
+            "description": "High-back reclining seats with center aisle and dedicated tour guide jump seat."
+          },
+          "luggage": {
+            "label": "Under-Floor Bay",
+            "description": "Large lockable luggage compartment fits 18 suitcases + overhead daypacks."
+          },
+          "ac": {
+            "label": "PA & Coolbox",
+            "description": "Full-cabin coach AC, tour guide microphone, and onboard chilled water cooler."
+          }
+        },
+        "fallbackNotes": [
+          "25-Seater Coach Schematic",
+          "Driver + Assistant included",
+          "Ideal for family reunions & retreats"
+        ]
+      }
+    }
   }
 }

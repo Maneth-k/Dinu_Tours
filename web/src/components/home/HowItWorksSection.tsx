@@ -8,7 +8,6 @@ import { useAppState } from "@/context/AppStateContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
   ArrowRightIcon,
-  CarIcon,
   CheckIcon,
   SlidersIcon,
   TelegramIcon,
@@ -23,8 +22,8 @@ const STEP_CONFIGS: { key: StepKey; num: string; icon: "sliders" | "messenger" |
   { key: "s3", num: "03", icon: "check" },
 ];
 
-const DEMO_ROUTE_STOPS = ["Colombo", "Kandy", "Nuwara Eliya", "Ella"];
-const AUTO_STEP_MS = 5200;
+const CUSTOMIZE_VIDEO_SRC = "/videos/customize%26seeinstantprice.mp4";
+const AUTO_STEP_MS = 8500;
 
 export function HowItWorksSection() {
   const locale = useLocale() as AppLocale;
@@ -285,86 +284,39 @@ export function HowItWorksSection() {
 
           <div className="flex-1 p-5 sm:p-7 flex flex-col justify-center">
             {activeStep === 0 && (
-              <div key="stage-0" className="flow-stage-enter flex flex-col gap-5">
-                <div className="rounded-2xl bg-[#15382A]/85 border border-[#EFE6D5]/12 p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2 mb-3.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C8D3CD]">
-                      {t("demo.selectedRoute")}
-                    </span>
-                    <span className="text-[11px] font-semibold text-[#E09F3E]">
-                      {t("demo.duration")}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    {DEMO_ROUTE_STOPS.map((stop, idx) => (
-                      <React.Fragment key={stop}>
-                        <span
-                          className="flow-chip-reveal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D261C] border border-[#D4A017]/55 text-xs font-semibold text-[#F7F1E5]"
-                          style={{ animationDelay: `${80 + idx * 140}ms` }}
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#E09F3E]" />
-                          <span>{stop}</span>
-                        </span>
-                        {idx < DEMO_ROUTE_STOPS.length - 1 && (
-                          <span
-                            className="flow-chip-reveal text-[#E09F3E]/75 text-xs font-bold"
-                            style={{ animationDelay: `${150 + idx * 140}ms` }}
-                            aria-hidden="true"
-                          >
-                            →
-                          </span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
+              <div key="stage-0" className="flow-stage-enter flex flex-col gap-4">
+                {/* Real Video Showcase: Customize & See Instant Price */}
+                <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#081A13] border border-[#D4A017]/40 shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+                  <video
+                    src={CUSTOMIZE_VIDEO_SRC}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={t("steps.s1.title")}
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0D261C]/75 to-transparent"
+                  />
+                  <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D261C]/80 backdrop-blur-md border border-[#EFE6D5]/20 text-[10px] font-bold uppercase tracking-[0.14em] text-[#E09F3E]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E09F3E]" />
+                    <span>{t("steps.s1.stage")}</span>
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div
-                    className="flow-chip-reveal rounded-2xl bg-[#15382A]/85 border border-[#D4A017]/45 p-4 flex items-center gap-3.5"
-                    style={{ animationDelay: "320ms" }}
-                  >
-                    <span className="w-10 h-10 rounded-xl bg-[#0D261C] text-[#E09F3E] flex items-center justify-center shrink-0">
-                      <CarIcon className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-[10px] uppercase tracking-wider text-[#C8D3CD]">
-                        {t("demo.privateVehicle")}
-                      </span>
-                      <span className="block font-display text-sm font-bold text-[#F7F1E5] truncate">
-                        {t("demo.vehicleValue")}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div
-                    className="flow-chip-reveal rounded-2xl bg-[#15382A]/85 border border-[#EFE6D5]/12 p-4 flex items-center gap-3.5"
-                    style={{ animationDelay: "440ms" }}
-                  >
-                    <span className="w-10 h-10 rounded-xl bg-[#0D261C] text-[#E09F3E] flex items-center justify-center shrink-0">
-                      <SlidersIcon className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-[10px] uppercase tracking-wider text-[#C8D3CD]">
-                        {t("demo.stayPref")}
-                      </span>
-                      <span className="block font-display text-sm font-bold text-[#F7F1E5] truncate">
-                        {t("demo.stayValue")}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
+                {/* Live Transparent Estimate Pill */}
                 <div
-                  className="flow-chip-reveal rounded-2xl bg-[#F7F1E5] text-[#0D261C] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-lg"
-                  style={{ animationDelay: "560ms" }}
+                  className="flow-chip-reveal rounded-2xl bg-[#F7F1E5] text-[#0D261C] px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-lg"
+                  style={{ animationDelay: "180ms" }}
                 >
-                  <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#465C50]">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#465C50]">
                       {t("demo.estimateLabel")}
                     </span>
-                    <span className="block font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0D261C] tabular-nums mt-0.5">
+                    <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D261C] tabular-nums">
                       {sampleQuote}
                     </span>
                   </div>

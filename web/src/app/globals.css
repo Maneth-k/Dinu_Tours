@@ -204,7 +204,7 @@ html[lang="ru"] {
 
 .flow-progress-fill {
   transform-origin: left center;
-  animation: flowProgressFill 5.2s linear forwards;
+  animation: flowProgressFill 8.5s linear forwards;
 }
 
 .flow-stage-enter {
