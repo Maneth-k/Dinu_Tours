@@ -22,6 +22,7 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: t("home") },
+    { href: "/map", label: t("map") },
     { href: "/packages", label: t("packages") },
     { href: "/build-your-trip", label: t("buildTrip") },
     { href: "/rentals", label: t("rentals") },

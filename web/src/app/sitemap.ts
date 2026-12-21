@@ -3,6 +3,7 @@ import { SITE_URL } from "@/i18n/routing";
 
 const STATIC_ROUTES = [
   "",
+  "/map",
   "/packages",
   "/build-your-trip",
   "/rentals",

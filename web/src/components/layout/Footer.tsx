@@ -126,6 +126,7 @@ export function Footer() {
 
   const exploreLinks = [
     { href: "/", label: tNav("home") },
+    { href: "/map", label: tNav("map") },
     { href: "/packages", label: tNav("packages") },
     { href: "/build-your-trip", label: tNav("buildTrip") },
     { href: "/rentals", label: tNav("rentals") },

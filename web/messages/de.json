@@ -3,11 +3,14 @@
     "title": "TrueWay Lanka — Sri Lanka Privatrundreisen mit Fahrer & Mietroller",
     "description": "Maßgeschneiderte Sri Lanka Rundreisen mit lizenziertem Chauffeur-Guide, transparenten EUR-Preisen sowie Roller- & Tuk-Tuk-Verleih.",
     "contactTitle": "Kontakt | TrueWay Lanka",
-    "contactDescription": "Erreichen Sie unser lokales Team in Colombo rund um die Uhr per WhatsApp oder E-Mail für individuelle Sri Lanka Rundreisen."
+    "contactDescription": "Erreichen Sie unser lokales Team in Colombo rund um die Uhr per WhatsApp oder E-Mail für individuelle Sri Lanka Rundreisen.",
+    "mapTitle": "Interaktive Sri-Lanka-Karte & Sonderpakete | TrueWay Lanka",
+    "mapDescription": "Entdecken Sie 12 Highlights in Sri Lanka auf unserer interaktiven Satelliten- und Topokarte mit speziellen Rundreisepaketen und Routenvorschau."
   },
   "nav": {
     "brandSubtitle": "Privatrundreisen",
     "home": "Startseite",
+    "map": "Inselkarte",
     "packages": "Rundreisen",
     "buildTrip": "Reise planen",
     "rentals": "Roller & Tuk-Tuk",
@@ -613,6 +616,197 @@
           "Fahrer + Assistent inklusive",
           "Ideal für Familientreffen & Gruppenreisen"
         ]
+      }
+    }
+  },
+  "islandMap": {
+    "badge": "Interaktive Inselkarte",
+    "pinsSummary": "{count} markierte Reiseziele · Mit Sonderpaketen",
+    "headingLead": "Sri Lanka entdecken &",
+    "headingAccent": "Sonderpakete finden",
+    "subtitle": "Tippen Sie auf einen Pin auf der Satelliten- oder Topokarte, um Highlights, exklusive Reisepakete vor Ort und komplette Routen über die Insel anzusehen.",
+    "searchPlaceholder": "Suche Sigiriya, Galle, Kandy, Safari...",
+    "allRegions": "Alle Regionen",
+    "allRegionsShort": "Regionen",
+    "allCategories": "Alle Kategorien",
+    "allChip": "Alle",
+    "specialDealsOnly": "Nur Sonderangebote",
+    "specialDealShort": "Sonderangebote",
+    "specialDealBadge": "Sonderangebot",
+    "specialDealLegend": "Sonderpaket",
+    "resetFilters": "Filter zurücksetzen",
+    "resetShort": "Reset",
+    "basemaps": {
+      "vibrant": "Farbkarte",
+      "vibrantShort": "Karte",
+      "satellite": "Satellit",
+      "satelliteShort": "Satellit",
+      "topo": "Hochland-Topo",
+      "topoShort": "Topo"
+    },
+    "controls": {
+      "resetIsland": "Ganze Insel",
+      "fitVisible": "Auswahl zeigen",
+      "zoomIn": "Hineinzoomen",
+      "zoomOut": "Herauszoomen"
+    },
+    "showingRoute": "Route",
+    "clearRoute": "Routenvorschau schließen",
+    "categories": {
+      "heritage": "Kultur",
+      "wildlife": "Safari & Natur",
+      "beaches": "Strände",
+      "highlands": "Hochland",
+      "city": "Startpunkt"
+    },
+    "regions": {
+      "cultural-triangle": "Kulturdreieck",
+      "central-highlands": "Zentrales Hochland",
+      "east-coast": "Ostküste",
+      "south-coast": "Südküste",
+      "southeast": "Südost-Safari",
+      "west-coast": "Westküste"
+    },
+    "highlightsHeading": "Highlights & Erlebnisse",
+    "packagesHereHeading": "Sonderpakete vor Ort ({count})",
+    "routePreviewHint": "Route auf Karte zeigen",
+    "fromPrice": "Ab",
+    "showRoute": "Route auf Karte",
+    "hideRoute": "Route aktiv",
+    "customizePackage": "Anpassen",
+    "buildTripHere": "Reise mit {destination} planen",
+    "inquireDestination": "Über {destination} anfragen",
+    "destinationsCount": "Reiseziele ({count})",
+    "tapToFly": "antippen zum Anfliegen",
+    "noMatches": "Keine Reiseziele für diese Filterauswahl gefunden.",
+    "pkgShortCount": "{count, plural, one {# Paket} other {# Pakete}}",
+    "mobileTabsAria": "Ansicht wechseln",
+    "mobileTabSpotlight": "{destination}",
+    "mobileTabAllStops": "Alle Ziele ({count})",
+    "customItinerary": "Individuelle Privatrundreise",
+    "inquireModalTitle": "Anfrage zu {destination}",
+    "modalDestination": "Reiseziel",
+    "modalRegion": "Region",
+    "modalBestSeason": "Beste Reisezeit",
+    "modalPackage": "Empfohlenes Paket",
+    "inquireModalMessage": "Hallo TrueWay Lanka! Ich habe mir eure interaktive Sri-Lanka-Karte angesehen und interessiere mich für Sonderpakete rund um {destination} (Paket: {packageName}).",
+    "specialBadges": {
+      "bestSeller": "Bestseller",
+      "trainScenic": "Zug-Highlight",
+      "safariIncluded": "4x4 Safari inkl.",
+      "eastSeasonDeal": "Ostküsten-Special",
+      "familySafari": "Elefanten-Special",
+      "surfSpecial": "Surf-Special",
+      "groupSavings": "Gruppen-Vorteil"
+    },
+    "destinations": {
+      "sigiriya": {
+        "name": "Sigiriya",
+        "tagline": "Felsenfestung im Himmel",
+        "description": "Erklimmen Sie die UNESCO-Felsenfestung aus dem 5. Jahrhundert mit königlichen Wassergärten, Fresken und weitem Blick über den Dschungel.",
+        "h1": "Löwenfelsen Sigiriya",
+        "h2": "Pidurangala Sonnenaufgang",
+        "h3": "Höhlentempel Dambulla",
+        "h4": "Minneriya Elefanten-Safari"
+      },
+      "trincomalee": {
+        "name": "Trincomalee",
+        "tagline": "Juwel der Ostküste",
+        "description": "Türkisblaues Meer, weiße Sandbuchten, der Koneswaram-Klippentempel und erstklassiges Schnorcheln im Pigeon Island Nationalpark.",
+        "h1": "Pigeon Island Korallenriff",
+        "h2": "Koneswaram Tempel",
+        "h3": "Nilaveli Traumstrand",
+        "h4": "Fort Frederick"
+      },
+      "anuradhapura": {
+        "name": "Anuradhapura",
+        "tagline": "Heilige Königsstadt",
+        "description": "Sri Lankas erste Hauptstadt mit riesigen weißen Stupas, antiken Wasserbecken und dem 2.300 Jahre alten heiligen Bodhi-Baum.",
+        "h1": "Ruwanwelisaya Stupa",
+        "h2": "Jaya Sri Maha Bodhi",
+        "h3": "Mihintale Felsen",
+        "h4": "Antike Kuttam Pokuna"
+      },
+      "kandy": {
+        "name": "Kandy",
+        "tagline": "Königsstadt im Bergland",
+        "description": "Kulturelles Herz am See mit dem heiligen Zahntempel, dem königlichen Botanischen Garten und traditionellen Kandy-Tänzen.",
+        "h1": "Zahntempel Sri Dalada",
+        "h2": "Botanischer Garten Peradeniya",
+        "h3": "Spaziergang am Kandy-See",
+        "h4": "Kandy Kulturshow"
+      },
+      "nuwara-eliya": {
+        "name": "Nuwara Eliya",
+        "tagline": "Ceylon-Teehochland",
+        "description": "Kühle Bergtäler voller smaragdgrüner Teeplantagen, kolonialer Landhäuser und der Nebelwälder des Horton-Plains-Nationalparks.",
+        "h1": "Teefabrik & Verkostung",
+        "h2": "Horton Plains & World's End",
+        "h3": "Gregory-See Promenade",
+        "h4": "Lover's Leap Wasserfall"
+      },
+      "ella": {
+        "name": "Ella",
+        "tagline": "Smaragdgrüne Bergwelt",
+        "description": "Entspanntes Bergdorf berühmt für den blauen Zug über die Nine Arch Bridge, Wanderungen zum Little Adam's Peak und Panoramacafés.",
+        "h1": "Nine Arch Bridge Zug",
+        "h2": "Little Adam's Peak",
+        "h3": "Ella Rock Wanderung",
+        "h4": "Ravana-Wasserfall"
+      },
+      "udawalawe": {
+        "name": "Udawalawe",
+        "tagline": "Land der Elefanten",
+        "description": "Offene Savannenlandschaft mit ganzjährig nahezu garantierten Sichtungen wilder asiatischer Elefanten auf privater 4x4-Safari.",
+        "h1": "Private 4x4 Jeep-Safari",
+        "h2": "Wilde Elefantenherden",
+        "h3": "Elephant Transit Home",
+        "h4": "Vogelbeobachtung am See"
+      },
+      "yala": {
+        "name": "Yala",
+        "tagline": "Reich der Leoparden",
+        "description": "Berühmter Küsten-Nationalpark mit einer der weltweit höchsten Leopardendichten sowie Lippenbären, Krokodilen und wilden Dünen.",
+        "h1": "Leoparden-Safari im Morgengrauen",
+        "h2": "Lippenbären & Elefanten",
+        "h3": "Küstenpisten im Park",
+        "h4": "Sithulpawwa Felsentempel"
+      },
+      "arugam-bay": {
+        "name": "Arugam Bay",
+        "tagline": "Surf-Paradies im Osten",
+        "description": "Weltberühmte Surfwellen, ruhige Mangroven-Lagunensafaris und entspanntes Barfuß-Flair von Mai bis Oktober.",
+        "h1": "Main Point Surfspot",
+        "h2": "Pottuvil Lagunen-Safari",
+        "h3": "Elephant Rock Sonnenuntergang",
+        "h4": "Kumana Nationalpark"
+      },
+      "mirissa": {
+        "name": "Mirissa",
+        "tagline": "Wale & Palmenbuchten",
+        "description": "Halbmondförmige Traumbucht für Blauwal-Ausfahrten, den Coconut Tree Hill, versteckte Strände und frischen Fisch am Meer.",
+        "h1": "Blauwal-Beobachtung",
+        "h2": "Coconut Tree Hill",
+        "h3": "Secret Beach Bucht",
+        "h4": "Surfen in Weligama"
+      },
+      "galle": {
+        "name": "Galle",
+        "tagline": "UNESCO-Festungsstadt",
+        "description": "Niederländische Festung aus dem 17. Jahrhundert mit Kopfsteinpflastergassen, Boutique-Cafés und traumhaften Sonnenuntergängen am Leuchtturm.",
+        "h1": "Galle Fort Stadtmauer",
+        "h2": "Historischer Leuchtturm",
+        "h3": "Boutiquen & Cafés",
+        "h4": "Unawatuna & Jungle Beach"
+      },
+      "colombo": {
+        "name": "Colombo",
+        "tagline": "Ankunft & Küstenmetropole",
+        "description": "Lebendiges Tor zur Insel ab dem Flughafen Bandaranaike — mit kolonialer Architektur, Galle Face Promenade und moderner Küche.",
+        "h1": "VIP-Flughafenabholung",
+        "h2": "Galle Face Green",
+        "h3": "Gangaramaya Tempel",
+        "h4": "Pettah & Lotus Tower"
       }
     }
   }

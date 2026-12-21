@@ -3,11 +3,14 @@
     "title": "TrueWay Lanka — Private Sri Lanka Tours, Chauffeurs & Rentals",
     "description": "Handcrafted private Sri Lanka tours with licensed chauffeur-guides, transparent USD/EUR/LKR quotes, and self-drive scooter & tuk-tuk rentals.",
     "contactTitle": "Contact Us | TrueWay Lanka",
-    "contactDescription": "Reach our Colombo travel desk 24/7 via WhatsApp or email for bespoke Sri Lanka itineraries, chauffeur-driven tours, and vehicle rentals."
+    "contactDescription": "Reach our Colombo travel desk 24/7 via WhatsApp or email for bespoke Sri Lanka itineraries, chauffeur-driven tours, and vehicle rentals.",
+    "mapTitle": "Interactive Sri Lanka Map & Special Packages | TrueWay Lanka",
+    "mapDescription": "Explore 12 pinned Sri Lanka destinations on our interactive satellite & topographic map—discover special tour packages, preview multi-stop routes, and customize your private journey."
   },
   "nav": {
     "brandSubtitle": "Private Journeys",
     "home": "Home",
+    "map": "Island Map",
     "packages": "Packages",
     "buildTrip": "Build a Trip",
     "rentals": "Rent a Ride",
@@ -613,6 +616,197 @@
           "Driver + Assistant included",
           "Ideal for family reunions & retreats"
         ]
+      }
+    }
+  },
+  "islandMap": {
+    "badge": "Interactive Island Map",
+    "pinsSummary": "{count} pinned destinations · Special packages inside",
+    "headingLead": "Explore Sri Lanka &",
+    "headingAccent": "Special Packages",
+    "subtitle": "Tap any pin on the satellite or topographic map to inspect highlights, unlock special package deals at that stop, and preview full multi-stop routes across the island.",
+    "searchPlaceholder": "Search Sigiriya, Galle, Kandy, wildlife...",
+    "allRegions": "All Regions",
+    "allRegionsShort": "Regions",
+    "allCategories": "All Categories",
+    "allChip": "All",
+    "specialDealsOnly": "Special Deals Only",
+    "specialDealShort": "Special Deals",
+    "specialDealBadge": "Special Deal",
+    "specialDealLegend": "Special Package",
+    "resetFilters": "Reset filters",
+    "resetShort": "Reset",
+    "basemaps": {
+      "vibrant": "Vibrant Map",
+      "vibrantShort": "Map",
+      "satellite": "Satellite",
+      "satelliteShort": "Satellite",
+      "topo": "Highland Topo",
+      "topoShort": "Topo"
+    },
+    "controls": {
+      "resetIsland": "Reset Island",
+      "fitVisible": "Fit Visible",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "showingRoute": "Route",
+    "clearRoute": "Clear route preview",
+    "categories": {
+      "heritage": "Heritage",
+      "wildlife": "Wildlife",
+      "beaches": "Beaches",
+      "highlands": "Highlands",
+      "city": "City Hub"
+    },
+    "regions": {
+      "cultural-triangle": "Cultural Triangle",
+      "central-highlands": "Central Highlands",
+      "east-coast": "East Coast",
+      "south-coast": "South Coast",
+      "southeast": "Southeast Safari",
+      "west-coast": "West Coast"
+    },
+    "highlightsHeading": "Highlights & Key Experiences",
+    "packagesHereHeading": "Special Packages Here ({count})",
+    "routePreviewHint": "Preview route on map",
+    "fromPrice": "From",
+    "showRoute": "Show Route on Map",
+    "hideRoute": "Viewing Route",
+    "customizePackage": "Customize",
+    "buildTripHere": "Build Custom Trip with {destination}",
+    "inquireDestination": "Inquire About {destination}",
+    "destinationsCount": "Destinations ({count})",
+    "tapToFly": "tap to fly on map",
+    "noMatches": "No destinations match that search or filter.",
+    "pkgShortCount": "{count, plural, one {# pkg} other {# pkgs}}",
+    "mobileTabsAria": "Destination inspector tabs",
+    "mobileTabSpotlight": "{destination}",
+    "mobileTabAllStops": "All Stops ({count})",
+    "customItinerary": "Custom Private Itinerary",
+    "inquireModalTitle": "Inquire About {destination}",
+    "modalDestination": "Destination",
+    "modalRegion": "Region",
+    "modalBestSeason": "Best Season",
+    "modalPackage": "Featured Package",
+    "inquireModalMessage": "Hi TrueWay Lanka! I was exploring your interactive Sri Lanka map and would love details & special package options for {destination} (interested in: {packageName}).",
+    "specialBadges": {
+      "bestSeller": "Best Seller",
+      "trainScenic": "Scenic Rail Deal",
+      "safariIncluded": "4x4 Safari Included",
+      "eastSeasonDeal": "East Coast Special",
+      "familySafari": "Elephant Safari Deal",
+      "surfSpecial": "Surf Coast Special",
+      "groupSavings": "Group Savings"
+    },
+    "destinations": {
+      "sigiriya": {
+        "name": "Sigiriya",
+        "tagline": "Sky Citadel",
+        "description": "Climb the 5th-century UNESCO Lion Rock fortress rising dramatically above royal water gardens, frescoes, and misty jungle canopies.",
+        "h1": "Lion Rock Fortress",
+        "h2": "Pidurangala Sunrise",
+        "h3": "Dambulla Cave Temple",
+        "h4": "Minneriya Elephant Gathering"
+      },
+      "trincomalee": {
+        "name": "Trincomalee",
+        "tagline": "Jewel of the East",
+        "description": "Pristine turquoise waters, white sand coves, Koneswaram cliff-top temple, and world-class snorkeling around Pigeon Island National Park.",
+        "h1": "Pigeon Island Coral Reefs",
+        "h2": "Koneswaram Hindu Temple",
+        "h3": "Nilaveli White Beach",
+        "h4": "Fort Frederick & Deer"
+      },
+      "anuradhapura": {
+        "name": "Anuradhapura",
+        "tagline": "Sacred Ancient City",
+        "description": "Sri Lanka's first royal capital featuring towering whitewashed stupas, stone reservoirs, and the 2,300-year-old Jaya Sri Maha Bodhi tree.",
+        "h1": "Ruwanwelisaya Stupa",
+        "h2": "Jaya Sri Maha Bodhi",
+        "h3": "Mihintale Sunset Rock",
+        "h4": "Ancient Twin Ponds"
+      },
+      "kandy": {
+        "name": "Kandy",
+        "tagline": "Royal Hill Capital",
+        "description": "Lakeside cultural sanctuary home to the sacred Temple of the Tooth Relic, royal botanical gardens, and evening Kandyan dance traditions.",
+        "h1": "Temple of the Tooth",
+        "h2": "Peradeniya Botanical Gardens",
+        "h3": "Kandy Lake Walk",
+        "h4": "Kandyan Cultural Show"
+      },
+      "nuwara-eliya": {
+        "name": "Nuwara Eliya",
+        "tagline": "Ceylon Tea Country",
+        "description": "Cool misty highland valleys blanketed in emerald tea estates, colonial bungalows, strawberry farms, and the cloud forests of Horton Plains.",
+        "h1": "Ceylon Tea Factory Tour",
+        "h2": "Horton Plains & World's End",
+        "h3": "Gregory Lake Promenade",
+        "h4": "Lover's Leap Waterfall"
+      },
+      "ella": {
+        "name": "Ella",
+        "tagline": "Emerald Ridge Views",
+        "description": "Laid-back mountain village famous for the blue highland train over Nine Arch Bridge, Little Adam's Peak sunrise hikes, and valley cafes.",
+        "h1": "Nine Arch Bridge Train",
+        "h2": "Little Adam's Peak",
+        "h3": "Ella Rock Trek",
+        "h4": "Ravana Falls & Zip-Line"
+      },
+      "udawalawe": {
+        "name": "Udawalawe",
+        "tagline": "Land of Elephants",
+        "description": "Open savannah grasslands and reservoir banks offering Sri Lanka's most reliable year-round wild Asian elephant sightings by private 4x4 jeep.",
+        "h1": "Private 4x4 Jeep Safari",
+        "h2": "Wild Elephant Herds",
+        "h3": "Elephant Transit Home",
+        "h4": "Reservoir Birdwatching"
+      },
+      "yala": {
+        "name": "Yala",
+        "tagline": "Leopard Kingdom",
+        "description": "Iconic coastal wilderness with one of the world's highest densities of wild leopards, plus sloth bears, crocodiles, and dramatic ocean dunes.",
+        "h1": "Dawn Leopard Game Drive",
+        "h2": "Sloth Bear & Elephants",
+        "h3": "Coastal Safari Tracks",
+        "h4": "Sithulpawwa Rock Temple"
+      },
+      "arugam-bay": {
+        "name": "Arugam Bay",
+        "tagline": "East Coast Surf Hub",
+        "description": "World-renowned right-hand point breaks, tranquil mangrove lagoon boat safaris, and barefoot sunset beach culture from May to October.",
+        "h1": "Main Point Surf Break",
+        "h2": "Pottuvil Lagoon Safari",
+        "h3": "Elephant Rock Sunset",
+        "h4": "Kumana National Park"
+      },
+      "mirissa": {
+        "name": "Mirissa",
+        "tagline": "Whales & Palm Coves",
+        "description": "Crescent golden bay famed for blue whale ocean cruises, iconic Coconut Tree Hill panoramas, secret coves, and fresh seafood on the sand.",
+        "h1": "Blue Whale Watching",
+        "h2": "Coconut Tree Hill",
+        "h3": "Secret Beach Cove",
+        "h4": "Weligama Beginner Surf"
+      },
+      "galle": {
+        "name": "Galle",
+        "tagline": "UNESCO Dutch Fort",
+        "description": "17th-century fortified seaside citadel lined with cobbled lanes, boutique cafes, oceanfront ramparts, and golden-hour lighthouse strolls.",
+        "h1": "Galle Fort Ramparts",
+        "h2": "Historic Lighthouse",
+        "h3": "Boutique Artisan Lanes",
+        "h4": "Unawatuna & Jungle Beach"
+      },
+      "colombo": {
+        "name": "Colombo",
+        "tagline": "Arrival & Coastal Hub",
+        "description": "Vibrant capital gateway linking Bandaranaike Airport to every corner of the island—colonial heritage, Galle Face sunsets, and modern dining.",
+        "h1": "VIP Airport Meet & Greet",
+        "h2": "Galle Face Green Sunset",
+        "h3": "Gangaramaya Temple",
+        "h4": "Pettah & Lotus Tower"
       }
     }
   }
