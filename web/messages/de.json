@@ -15,13 +15,16 @@
     "fleetTitle": "Interaktive 3D-Fahrzeugflotte | TrueWay Lanka",
     "fleetDescription": "Entdecken Sie unsere Privatlimousinen, Toyota KDH Vans in interaktivem 3D, 25-Sitzer Rosa Coach sowie Roller und Tuk-Tuks mit transparenten Tagespreisen.",
     "rentalsTitle": "Roller & Tuk-Tuk mieten in Sri Lanka | TrueWay Lanka",
-    "rentalsDescription": "Prüfen Sie Live-Verfügbarkeit für Honda Dio, NMAX, PCX Roller und Bajaj RE Tuk-Tuks in Colombo, Galle, Mirissa, Ella und Kandy — ohne Kreditkarte vorab."
+    "rentalsDescription": "Prüfen Sie Live-Verfügbarkeit für Honda Dio, NMAX, PCX Roller und Bajaj RE Tuk-Tuks in Colombo, Galle, Mirissa, Ella und Kandy — ohne Kreditkarte vorab.",
+    "adventureTitle": "Sri Lanka Abenteuer — Rafting in Kitulgala & Wandern | TrueWay Lanka",
+    "adventureDescription": "Privates Wildwasser-Rafting in Kitulgala, Wasserfall-Wanderungen im Hochland, Regenwald-Canyoning und Knuckles-Touren mit zertifizierten Guides und Privattransfer."
   },
   "nav": {
     "brandSubtitle": "Privatrundreisen",
     "home": "Startseite",
     "map": "Inselkarte",
     "packages": "Rundreisen",
+    "adventure": "Abenteuer",
     "buildTrip": "Reise planen",
     "rentals": "Roller & Tuk-Tuk",
     "fleet": "Fahrzeuge",
@@ -34,6 +37,8 @@
     "deAction": "Auf Deutsch wechseln",
     "ruMessage": "Эта страница доступна на русском языке.",
     "ruAction": "Перейти на русский",
+    "siMessage": "මෙම පිටුව සිංහල භාෂාවෙන්ද ලබාගත හැක.",
+    "siAction": "සිංහල වෙත මාරු වන්න",
     "enMessage": "This page is also available in English.",
     "enAction": "Switch to English",
     "dismiss": "Hinweis schließen"
@@ -101,97 +106,105 @@
   "vibes": {
     "eyebrow": "Nach Reisestil wählen",
     "heading": "Wählen Sie Ihr Reisegefühl",
-    "subtitle": "Kennen Sie Sri Lankas Regionen noch nicht? Wählen Sie die Stimmung, nach der Sie sich sehnen — wir planen Route, Fahrer und Boutique-Hotels darum herum.",
+    "subtitle": "Von palmenumsäumten Buchten und Teehochland bis zu Wasserfall-Wanderungen und Wildwasser-Rafting — wählen Sie die Stimmung, wir planen den Rest.",
     "exploreAll": "Alle Routen entdecken",
     "momentsClickHint": "{count} Eindrücke · Zum Öffnen klicken",
-    "journeysReady": "{count, plural, one {# kuratierte Route anpassbar} other {# kuratierte Routen anpassbar}}",
+    "journeysReady": "{count, plural, one {# kuratierte Route} other {# kuratierte Routen}}",
     "journeysCount": "{count, plural, one {# kuratierte Route} other {# kuratierte Routen}}",
-    "exploreVibe": "{title} entdecken",
+    "customReady": "Individuell planbar",
+    "exploreVibe": "Entdecken",
+    "mixBadge": "Individuelle Privatroute",
     "mixLead": "Sie möchten mehrere Stile verbinden?",
-    "mixText": "Kombinieren Sie Strände, Teehochland, Safari und Kulturschätze in einer privaten Rundreise.",
+    "mixText": "Kombinieren Sie Strände, Teehochland, Wasserfälle, Rafting, Safari und Kulturschätze in einer privaten Rundreise.",
     "mixCta": "Eigene Route zusammenstellen",
-    "prevPhoto": "Vorheriges Foto",
-    "nextPhoto": "Nächstes Foto",
+    "prevPhoto": "Vorherige Stimmung",
+    "nextPhoto": "Nächste Stimmung",
+    "autoplayPlay": "Automatik fortsetzen",
+    "autoplayPause": "Automatik pausieren",
+    "swipeHint": "Wischen oder ziehen zum Entdecken",
+    "cardCounter": "{current} / {total}",
     "items": {
       "beach": {
+        "shortLabel": "Strand",
         "moodBadge": "Meeresbrise & Sonnenuntergang",
         "pace": "Entspannt · Sonnig",
         "title": "Strand & Küste",
         "story": "Barfuß am Morgen, warmes türkisblaues Meer und entspannte Küstenfahrten entlang palmenumsäumter Buchten.",
-        "scenes": {
-          "beach-headland": {
-            "label": "Palmenklippen",
-            "caption": "Rote Klippen und Kokospalmen über der Brandung des Indischen Ozeans"
-          },
-          "beach-bays": {
-            "label": "Goldene Buchten",
-            "caption": "Sonnige Traumstrände von Mirissa bis zur Festungsstadt Galle"
-          },
-          "beach-horizon": {
-            "label": "Ozean-Horizont",
-            "caption": "Walbeobachtung am Morgen, Surfer-Cafés und Abendessen am Strand"
-          }
-        }
+        "highlights": "Mirissa · Weligama · Arugam Bay"
       },
       "hill": {
+        "shortLabel": "Hochland",
         "moodBadge": "Nebelwälder & Ceylon-Tee",
         "pace": "Kühl · Erholsam",
         "title": "Hochland & Tee",
         "story": "Frische Bergluft, berühmte Zugfahrten mit offener Tür und frisch gebrühter Ceylon-Tee über smaragdgrünen Tälern.",
-        "scenes": {
-          "hill-rail": {
-            "label": "Panoramazug",
-            "caption": "Der legendäre blaue Hochlandzug über der Nine Arch Bridge in Ella"
-          },
-          "hill-ridges": {
-            "label": "Nebelgipfel",
-            "caption": "Sonnenaufgangswanderungen über wolkenverhangenen Bergkämmen"
-          },
-          "hill-tea": {
-            "label": "Teepfade",
-            "caption": "Kurvige Plantagenstraßen, koloniale Teebungalows und Wasserfälle"
-          }
-        }
+        "highlights": "Ella · Nuwara Eliya · Nine Arch"
+      },
+      "hiking": {
+        "shortLabel": "Wandern",
+        "moodBadge": "Nebel & Wasserfälle",
+        "pace": "Aktiv · Panoramareich",
+        "title": "Wandern & Wasserfälle",
+        "story": "Sonnenaufgangswanderungen über Bergkämmen, versteckte Dschungelwasserfälle und kühle Nebelwaldpfade.",
+        "highlights": "Ella Rock · Knuckles · Ramboda"
+      },
+      "adventure": {
+        "shortLabel": "Abenteuer",
+        "moodBadge": "Stromschnellen & Action",
+        "pace": "Dynamisch · Mutig",
+        "title": "Abenteuer & Rafting",
+        "story": "Wildwasser-Rafting im Regenwald von Kitulgala, Canyoning in Felsen und aktive Flussabenteuer.",
+        "highlights": "Kitulgala · Kelani River · Canyoning"
       },
       "wildlife": {
+        "shortLabel": "Safari",
         "moodBadge": "Wildnis & Natur",
         "pace": "Authentisch · Abenteuerlich",
         "title": "Safari & Tierwelt",
         "story": "Frühmorgendliche 4x4-Pirschfahrten durch Nationalparks, badende Elefantenherden und goldene Abenddämmerung.",
-        "scenes": {
-          "wildlife-herds": {
-            "label": "Flusselefanten",
-            "caption": "Wilde asiatische Elefantenherden an sonnenbeschienenen Flussufern"
-          },
-          "wildlife-jeep": {
-            "label": "Private 4x4-Safari",
-            "caption": "Frühe Jeep-Touren mit erfahrenen Fährtenlesern in Yala und Udawalawe"
-          },
-          "wildlife-dusk": {
-            "label": "Abendstimmung",
-            "caption": "Ruhige Tierbeobachtungen abseits der großen Gruppen im Abendlicht"
-          }
-        }
+        "highlights": "Yala · Udawalawe · Pinnawala"
       },
       "family": {
+        "shortLabel": "Kultur",
         "moodBadge": "Lebendige Geschichte",
         "pace": "Kulturreich · Zeitlos",
         "title": "Kultur & Geschichte",
         "story": "Sonnenaufgang auf der Felsenfestung Sigiriya, stille Tempelhöfe und 2.500 Jahre alte Königsstädte.",
-        "scenes": {
-          "culture-stupas": {
-            "label": "Heilige Stupas",
-            "caption": "Mächtige weiße Dagobas im ruhigen Morgenlicht des Kulturdreiecks"
-          },
-          "culture-kingdoms": {
-            "label": "Alte Königreiche",
-            "caption": "UNESCO-Weltkulturerbe, Felsenklöster und kunstvolle Steintempel"
-          },
-          "culture-stories": {
-            "label": "Lokale Begegnungen",
-            "caption": "Entspannte Tempelbesuche und authentische sri-lankische Küche"
-          }
-        }
+        "highlights": "Sigiriya · Anuradhapura · Kandy"
+      }
+    }
+  },
+  "customSpotlight": {
+    "badge": "Individuelle Privatroute",
+    "headingLead": "Mehrere Stile verbinden?",
+    "headingAccent": "Route selbst mischen",
+    "subtitle": "Wählen Sie Stopps, Fahrzeugklasse und Hotels, sehen Sie den Preis live in Ihrer Währung und senden Sie alles direkt an unser Team in Colombo.",
+    "primaryCta": "Eigene Route planen",
+    "secondaryCta": "Mit dieser Mischung starten",
+    "trustCurrency": "Live EUR / USD / LKR",
+    "trustNoCard": "Keine Kreditkarte vorab",
+    "trustReply": "Antwort in ~15 Min.",
+    "livePreview": "Live-Vorschau Reiseplaner",
+    "previewAria": "Reiseplaner mit {title} vorausgefüllt öffnen",
+    "routeStopsLabel": "Kombinierte Beispielroute",
+    "estLabel": "Live-Richtpreis",
+    "customizeBlend": "Diese Route anpassen",
+    "vehicleKdh": "Toyota KDH Van",
+    "blends": {
+      "udawalawe-safari": {
+        "tab": "Hochland · Safari · Strand",
+        "title": "Bergland bis Südküsten-Safari",
+        "duration": "4 Tage · 3 Nächte"
+      },
+      "south-coast-yala": {
+        "tab": "Kultur · Strand · Safari",
+        "title": "Galle Fort, Buchten & Yala-Park",
+        "duration": "5 Tage · 4 Nächte"
+      },
+      "east-beach-escape": {
+        "tab": "Wandern · Rafting · Surf",
+        "title": "Bergpässe bis Ostküsten-Surf",
+        "duration": "5 Tage · 4 Nächte"
       }
     }
   },
@@ -1251,6 +1264,155 @@
       "dates": "Zeitraum",
       "dailyRate": "Tagespreis",
       "message": "[DE] Ayubowan TrueWay Lanka! Ich möchte {vehicle} in {hub} vom {start} bis {end} ({days} Tage) reservieren. Richtpreis: {total}."
+    }
+  },
+  "adventurePage": {
+    "eyebrow": "Aktives Sri Lanka · Private Expeditionen",
+    "headingLead": "Flüsse, Gipfel &",
+    "headingAccent": "wilde Inselpfade",
+    "subtitle": "Wildwasser-Stromschnellen Grad II–III am Kelani River in Kitulgala, nebelverhangene Wasserfall-Wanderungen und UNESCO-Bergkämme — stets mit zertifizierten lokalen Guides und privatem A/C-Fahrzeug am Zielpunkt.",
+    "primaryCta": "Touren entdecken",
+    "secondaryCta": "Abenteuer-Route planen",
+    "heroCard": {
+      "badge": "Signatur-Flusstour",
+      "title": "Kitulgala Wildwasser-Rafting",
+      "meta": "Kelani River · 5 km · Grad II–III · Ganzjährig",
+      "stat1Value": "6",
+      "stat1Label": "Kuratiert",
+      "stat2Value": "IRF & SLTDA",
+      "stat2Label": "Geprüfte Guides",
+      "stat3Value": "0% Anzahlung",
+      "stat3Label": "Erst bei Bestätigung"
+    },
+    "filters": {
+      "categoryLabel": "Nach Terrain filtern",
+      "all": "Alle Abenteuer",
+      "water": "Wasser & Rafting",
+      "hiking": "Wandern & Trails",
+      "canyoning": "Canyoning & Wasserfälle",
+      "difficultyLabel": "Anspruch",
+      "diffAll": "Alle Levels",
+      "beginner": "Einsteigerfreundlich",
+      "moderate": "Mittel",
+      "challenging": "Anspruchsvoll",
+      "currencyLabel": "Währung",
+      "showing": "{count} von {total} Expeditionen angezeigt",
+      "reset": "Filter zurücksetzen"
+    },
+    "card": {
+      "featured": "Highlight",
+      "perPerson": "pro Person",
+      "minAge": "Ab {age} J.",
+      "viewDossier": "Details ansehen",
+      "addToDay": "Zum Tag",
+      "addedToDay": "Ausgewählt",
+      "bookNow": "Jetzt anfragen"
+    },
+    "empty": {
+      "title": "Keine Touren für diese Auswahl",
+      "desc": "Setzen Sie die Filter zurück, um alle Rafting- und Wandererlebnisse in Sri Lanka anzuzeigen."
+    },
+    "planner": {
+      "eyebrow": "Individueller Abenteuertag",
+      "heading": "Ausgewählte Aktivitäten ({count})",
+      "subtitle": "Kombinieren Sie morgendliches Rafting mit Canyoning oder einer Wasserfall-Wanderung — Ihr privater Chauffeur verwahrt trockene Kleidung und Gepäck.",
+      "travelersLabel": "Reisende",
+      "pickupLabel": "Abholort",
+      "estimatedTotal": "Richtpreis Aktivitäten",
+      "transferNote": "Privater A/C-Transfer je nach Abholort abgestimmt",
+      "sendWhatsApp": "Per WhatsApp anfragen",
+      "sendTelegram": "Per Telegram anfragen",
+      "clearAll": "Auswahl leeren"
+    },
+    "dualSpotlight": {
+      "eyebrow": "Zwei Welten der Insel",
+      "heading": "Von Regenwald-Stromschnellen zu Nebelwald-Wasserfällen",
+      "subtitle": "Nur zwei Fahrstunden trennen Sri Lankas Wildwasser-Schluchten von 1.500 Meter hohen Bergkämmen — perfekt für eine abwechslungsreiche Rundreise.",
+      "waterTag": "01 · Kelani-Flussschlucht",
+      "waterTitle": "Kitulgala Wildwasser-Rafting & Canyoning",
+      "waterBody": "Gespeist von Hochlandflüssen bietet Kitulgala spritzige Stromschnellen der Klassen II–III mitten im Regenwald — ideal für Einsteiger wie erfahrene Paddler.",
+      "waterPoint1": "Geprüfte Helme, Schwimmwesten & selbstlenzende Boote",
+      "waterPoint2": "Sicherheits-Kajak-Begleitung und Umkleiden direkt am Fluss",
+      "waterPoint3": "Perfekter Zwischenstopp zwischen Colombo, Kandy und Nuwara Eliya",
+      "waterCta": "Wassertouren ansehen",
+      "hikingTag": "02 · Zentrales Hochland & Knuckles",
+      "hikingTitle": "Versteckte Wasserfälle & Sonnenaufgangs-Gipfel",
+      "hikingBody": "Wandern Sie abseits der Hauptstraßen über stille Teeplantagen-Pfade zu abgelegenen Wasserfällen und aussichtsreichen Kämmen mit einheimischen Bergführern.",
+      "hikingPoint1": "Punkt-zu-Punkt-Routen: Ihr Fahrer holt Sie direkt am Trail-Ende ab",
+      "hikingPoint2": "Frühe Starts für kühle Bergluft, klare Sicht und ruhige Pools",
+      "hikingPoint3": "Wanderstöcke, Blutegelschutz & lokale Erfrischungen organisiert",
+      "hikingCta": "Wandertouren ansehen"
+    },
+    "seasonGuide": {
+      "eyebrow": "Saison- & Terrain-Matrix",
+      "heading": "Wann Flüsse strömen & Gipfel klar sind",
+      "subtitle": "Durch zwei wechselnde Monsune herrschen auf Sri Lanka das ganze Jahr über optimale Bedingungen in mindestens einer Region.",
+      "regionCol": "Region & Terrain",
+      "windowCol": "Beste Reisezeit",
+      "legendPrime": "Optimal",
+      "legendGood": "Gut / üppig",
+      "legendCaution": "Regenzeit-Hinweis"
+    },
+    "safety": {
+      "eyebrow": "Sicher & durchdacht",
+      "heading": "Ausrüstung, Sicherheit & Privattransfer inklusive",
+      "subtitle": "Sie genießen Fluss und Pfad — unser Team in Colombo koordiniert Genehmigungen, Dry-Bags und Timing.",
+      "p1Title": "Zertifizierte Fluss- & Bergführer",
+      "p1Desc": "IRF-geschulte Guides in Kitulgala und lizenzierte Naturführer im Hochland prüfen Pegel und Wetter vor jedem Start.",
+      "p2Title": "Geprüfte Ausrüstung & Dry-Bags",
+      "p2Desc": "Saubere Helme, Schwimmwesten, Trekkingstöcke und sicher verschlossenes Gepäck in Ihrem Privatfahrzeug.",
+      "p3Title": "Privater Tür-zu-Tür-Transfer",
+      "p3Desc": "Ihr lizenzierter Chauffeur bringt Sie zum Einstieg und erwartet Sie am Ziel mit kaltem Wasser und Handtüchern.",
+      "p4Title": "Flexible Wetter-Umbuchung",
+      "p4Desc": "Bei starkem Hochlandregen passen wir Startzeiten oder Routen kostenfrei und sicher an."
+    },
+    "faq": {
+      "eyebrow": "Gut zu wissen",
+      "heading": "Häufige Fragen zu Abenteuertouren",
+      "q1": "Brauche ich Rafting-Erfahrung für den Kelani River in Kitulgala?",
+      "a1": "Nein, für unsere Grad II–III Tour sind keine Vorkenntnisse nötig. Hochwertige Schwimmwesten geben sicheren Auftrieb, vor dem Start erfolgt eine ausführliche Einweisung, und für Familien gibt es ruhige Flussabschnitte.",
+      "q2": "Wo bleiben Koffer und Wertsachen während der Tour?",
+      "a2": "Ihr Gepäck bleibt sicher verschlossen im klimatisierten TrueWay-Fahrzeug bei Ihrem Chauffeur am Zielpunkt. Zusätzlich stehen wasserdichte Dry-Bags bereit.",
+      "q3": "Lässt sich Kitulgala-Rafting auf dem Weg nach Kandy oder Ella einbauen?",
+      "a3": "Ja — Kitulgala liegt direkt an der landschaftlich schönen Verbindung zwischen Colombo/Flughafen und dem Hochland. Vormittags raften, mittags am Fluss essen und nachmittags entspannt in den Bergen ankommen.",
+      "q4": "Ab welchem Alter sind Wanderungen und Canyoning geeignet?",
+      "a4": "Unsere Wasserfall-Wanderung ist ab 8 Jahren geeignet, Rafting ab 10 Jahren, Canyoning ab 12 Jahren (jeder Sprung kann umgangen werden) und die 14-km-Knuckles-Tour ab 14 Jahren."
+    },
+    "bottomCta": {
+      "eyebrow": "Abenteuer in Ihre Rundreise integrieren",
+      "heading": "Rafting, Wasserfall-Trails & Privatfahrer in einer Route?",
+      "subtitle": "Kombinieren Sie Kitulgala, Ella und Knuckles im Reiseplaner mit Stränden, Safaris und Ihren Wunschhotels.",
+      "primary": "Abenteuer-Route bauen",
+      "secondary": "Team direkt fragen"
+    },
+    "drawer": {
+      "close": "Detailansicht schließen",
+      "minAge": "Ab {age} Jahren",
+      "season": "Beste Zeit",
+      "highlightsTitle": "Highlights der Tour",
+      "timelineTitle": "Ablauf im Überblick",
+      "gearTitle": "Inklusive Ausrüstung & Service",
+      "bringTitle": "Was Sie mitbringen sollten",
+      "travelers": "Reisende",
+      "estimatedTotal": "Richtpreis gesamt",
+      "perPersonNote": "{rate} × {count}",
+      "reserveWhatsApp": "Per WhatsApp buchen",
+      "reserveTelegram": "Per Telegram buchen",
+      "addToDay": "Zum Abenteuertag",
+      "addedToDay": "Im Abenteuertag",
+      "noPrepayment": "Keine Kreditkarte nötig · Kostenfreie Wetter-Anpassung"
+    },
+    "modal": {
+      "singleTitle": "Anfrage: {title}",
+      "bundleTitle": "Individueller Abenteuertag Sri Lanka",
+      "activities": "Aktivitäten",
+      "region": "Region",
+      "pickup": "Abholort",
+      "travelers": "Reisende",
+      "estimate": "Richtpreis",
+      "singleMessage": "[DE] Ayubowan TrueWay Lanka! Ich möchte \"{title}\" ({region}) für {count} Person(en) mit Abholung ab {hub} anfragen. Richtpreis: {total}.",
+      "bundleMessage": "[DE] Ayubowan TrueWay Lanka! Ich möchte einen Abenteuertag ({activities}) für {count} Person(en) ab {hub} planen. Richtpreis Aktivitäten: {total}.",
+      "deskMessage": "[DE] Ayubowan TrueWay Lanka! Ich wünsche Beratung zu Kitulgala-Rafting oder Hochland-Wanderungen für meine Sri-Lanka-Reise ({currency})."
     }
   }
 }

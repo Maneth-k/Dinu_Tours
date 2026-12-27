@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "../globals.css";
-import { archivoBlack, inter, manrope, plusJakarta } from "../fonts";
+import { archivoBlack, inter, manrope, notoSansSinhala, plusJakarta } from "../fonts";
 import { LOCALE_METADATA, routing, SITE_URL, type AppLocale } from "@/i18n/routing";
 import { AppStateProvider } from "@/context/AppStateContext";
 import { Navbar } from "@/components/layout/Navbar";
@@ -38,6 +38,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/`,
         de: `${SITE_URL}/de`,
         ru: `${SITE_URL}/ru`,
+        si: `${SITE_URL}/si`,
         "x-default": `${SITE_URL}/`,
       },
     },
@@ -86,7 +87,7 @@ export default async function LocaleLayout({
       addressCountry: "LK",
     },
     areaServed: "Sri Lanka",
-    availableLanguage: ["English", "German", "Russian"],
+    availableLanguage: ["English", "German", "Russian", "Sinhala"],
     priceRange: "$$",
   };
 
@@ -94,7 +95,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${manrope.variable} ${inter.variable} ${archivoBlack.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${manrope.variable} ${inter.variable} ${notoSansSinhala.variable} ${archivoBlack.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-wf-bg text-wf-ink">
         <script

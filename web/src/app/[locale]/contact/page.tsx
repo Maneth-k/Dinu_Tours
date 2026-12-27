@@ -27,6 +27,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/contact`,
         de: `${SITE_URL}/de/contact`,
         ru: `${SITE_URL}/ru/contact`,
+        si: `${SITE_URL}/si/contact`,
         "x-default": `${SITE_URL}/contact`,
       },
     },

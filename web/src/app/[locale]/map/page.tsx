@@ -26,6 +26,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/map`,
         de: `${SITE_URL}/de/map`,
         ru: `${SITE_URL}/ru/map`,
+        si: `${SITE_URL}/si/map`,
         "x-default": `${SITE_URL}/map`,
       },
     },

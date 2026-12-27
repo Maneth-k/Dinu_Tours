@@ -72,6 +72,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/build-your-trip`,
         de: `${SITE_URL}/de/build-your-trip`,
         ru: `${SITE_URL}/ru/build-your-trip`,
+        si: `${SITE_URL}/si/build-your-trip`,
         "x-default": `${SITE_URL}/build-your-trip`,
       },
     },

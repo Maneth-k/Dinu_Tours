@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useAppState } from "@/context/AppStateContext";
 import { HERO_FIRST_IMAGE } from "@/components/layout/SplashScreen";
@@ -59,7 +59,9 @@ const HERO_SLIDES: HeroSlideConfig[] = [
 const AUTO_ADVANCE_MS = 6500;
 
 export function HeroSection() {
+  const locale = useLocale();
   const t = useTranslations("hero");
+  const isSinhala = locale === "si";
   const { splashDone } = useAppState();
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -212,11 +214,15 @@ export function HeroSection() {
               </span>
             </div>
 
-            {/* Massive Display Title with Kinetic Character Reveal */}
+            {/* Massive Display Title with Kinetic Reveal (word-level for Sinhala to preserve OpenType shaping) */}
             <h1
               key={`title-${activeSlide.id}-${activeTitle}-${splashDone ? "in" : "idle"}`}
               aria-label={activeTitle}
-              className="font-display font-extrabold uppercase tracking-tight leading-none text-[#F7F1E5] text-[46px] sm:text-[68px] lg:text-[88px] drop-shadow-[0_12px_32px_rgba(13,38,28,0.65)]"
+              className={`font-display font-extrabold uppercase tracking-tight text-[#F7F1E5] drop-shadow-[0_12px_32px_rgba(13,38,28,0.65)] ${
+                isSinhala
+                  ? "leading-[1.15] text-[40px] sm:text-[56px] lg:text-[74px]"
+                  : "leading-none text-[46px] sm:text-[68px] lg:text-[88px]"
+              }`}
             >
               {activeTitle.split(" ").map((word, wordIdx, words) => {
                 const startOffset = words
@@ -228,26 +234,41 @@ export function HeroSection() {
                     aria-hidden="true"
                     className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
                   >
-                    {Array.from(word).map((char, cIdx) => {
-                      const globalIdx = startOffset + cIdx;
-                      return (
+                    {isSinhala ? (
+                      <span className="inline-block overflow-hidden align-bottom py-[0.08em] -my-[0.08em]">
                         <span
-                          key={`${char}-${cIdx}`}
-                          className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
+                          className={splashDone ? "hero-char-reveal" : "inline-block opacity-0"}
+                          style={
+                            splashDone
+                              ? { animationDelay: `${80 + wordIdx * 90}ms` }
+                              : undefined
+                          }
                         >
-                          <span
-                            className={splashDone ? "hero-char-reveal" : "inline-block opacity-0"}
-                            style={
-                              splashDone
-                                ? { animationDelay: `${60 + globalIdx * 28}ms` }
-                                : undefined
-                            }
-                          >
-                            {char}
-                          </span>
+                          {word}
                         </span>
-                      );
-                    })}
+                      </span>
+                    ) : (
+                      Array.from(word).map((char, cIdx) => {
+                        const globalIdx = startOffset + cIdx;
+                        return (
+                          <span
+                            key={`${char}-${cIdx}`}
+                            className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
+                          >
+                            <span
+                              className={splashDone ? "hero-char-reveal" : "inline-block opacity-0"}
+                              style={
+                                splashDone
+                                  ? { animationDelay: `${60 + globalIdx * 28}ms` }
+                                  : undefined
+                              }
+                            >
+                              {char}
+                            </span>
+                          </span>
+                        );
+                      })
+                    )}
                   </span>
                 );
               })}

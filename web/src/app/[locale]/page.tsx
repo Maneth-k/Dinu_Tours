@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustStripSection } from "@/components/home/TrustStripSection";
 import { VibeSection } from "@/components/home/VibeSection";
+import { CustomTripSpotlight } from "@/components/home/CustomTripSpotlight";
 import { FeaturedPackagesSection } from "@/components/home/FeaturedPackagesSection";
 import { HomeSections } from "@/components/home/HomeSections";
 
@@ -23,6 +24,7 @@ export default async function HomePage({
       <HeroSection />
       <TrustStripSection />
       <VibeSection />
+      <CustomTripSpotlight />
       <FeaturedPackagesSection />
       <HomeSections />
     </main>

@@ -5,6 +5,7 @@ const STATIC_ROUTES = [
   "",
   "/map",
   "/packages",
+  "/adventure",
   "/build-your-trip",
   "/rentals",
   "/fleet",
@@ -18,12 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const enUrl = `${SITE_URL}${route || "/"}`;
     const deUrl = `${SITE_URL}/de${route}`;
     const ruUrl = `${SITE_URL}/ru${route}`;
+    const siUrl = `${SITE_URL}/si${route}`;
 
     const alternates = {
       languages: {
         en: enUrl,
         de: deUrl,
         ru: ruUrl,
+        si: siUrl,
       },
     };
 
@@ -44,6 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
       {
         url: ruUrl,
+        lastModified: new Date(),
+        changeFrequency: route === "" ? "weekly" : "monthly",
+        priority: route === "" ? 0.95 : 0.75,
+        alternates,
+      },
+      {
+        url: siUrl,
         lastModified: new Date(),
         changeFrequency: route === "" ? "weekly" : "monthly",
         priority: route === "" ? 0.95 : 0.75,

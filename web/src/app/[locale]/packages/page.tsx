@@ -26,6 +26,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/packages`,
         de: `${SITE_URL}/de/packages`,
         ru: `${SITE_URL}/ru/packages`,
+        si: `${SITE_URL}/si/packages`,
         "x-default": `${SITE_URL}/packages`,
       },
     },

@@ -26,6 +26,7 @@ export async function generateMetadata({
         en: `${SITE_URL}/fleet`,
         de: `${SITE_URL}/de/fleet`,
         ru: `${SITE_URL}/ru/fleet`,
+        si: `${SITE_URL}/si/fleet`,
         "x-default": `${SITE_URL}/fleet`,
       },
     },

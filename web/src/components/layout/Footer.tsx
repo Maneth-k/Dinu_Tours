@@ -128,6 +128,7 @@ export function Footer() {
     { href: "/", label: tNav("home") },
     { href: "/map", label: tNav("map") },
     { href: "/packages", label: tNav("packages") },
+    { href: "/adventure", label: tNav("adventure") },
     { href: "/build-your-trip", label: tNav("buildTrip") },
     { href: "/rentals", label: tNav("rentals") },
     { href: "/fleet", label: tNav("fleet") },

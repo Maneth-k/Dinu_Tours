@@ -1,5 +1,5 @@
 export type CurrencyCode = "LKR" | "USD" | "EUR";
-export type LanguageCode = "en" | "de" | "ru";
+export type LanguageCode = "en" | "de" | "ru" | "si";
 
 export type MapCategoryId = "heritage" | "wildlife" | "beaches" | "highlands" | "city";
 export type RegionGroupId =
@@ -90,7 +90,13 @@ export function formatMoney(
   locale: LanguageCode = "en",
 ): string {
   const intlLocale =
-    locale === "de" ? "de-DE" : locale === "ru" ? "ru-RU" : "en-US";
+    locale === "de"
+      ? "de-DE"
+      : locale === "ru"
+        ? "ru-RU"
+        : locale === "si"
+          ? "si-LK"
+          : "en-US";
   if (currency === "LKR") {
     return `LKR ${Math.round(amountLkr).toLocaleString(intlLocale)}`;
   }

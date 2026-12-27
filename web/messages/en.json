@@ -15,13 +15,16 @@
     "fleetTitle": "Interactive 3D Fleet Showcase | TrueWay Lanka",
     "fleetDescription": "Inspect TrueWay Lanka's private sedans, Toyota KDH high-roof vans in interactive 3D, 25-seat Rosa coaches, scooters, and tuk-tuks with transparent daily rates.",
     "rentalsTitle": "Self-Drive Scooter & Tuk-Tuk Rentals | TrueWay Lanka",
-    "rentalsDescription": "Check live date and hub availability for Honda Dio, NMAX, PCX scooters and Bajaj RE tuk-tuks across Colombo, Galle, Mirissa, Ella, and Kandy with zero upfront card payment."
+    "rentalsDescription": "Check live date and hub availability for Honda Dio, NMAX, PCX scooters and Bajaj RE tuk-tuks across Colombo, Galle, Mirissa, Ella, and Kandy with zero upfront card payment.",
+    "adventureTitle": "Sri Lanka Adventure Tours — White-Water Rafting & Hiking | TrueWay Lanka",
+    "adventureDescription": "Private Kitulgala white-water rafting, highland waterfall treks, rainforest canyoning, and Knuckles ridge hikes with certified local guides and door-to-door A/C transfers."
   },
   "nav": {
     "brandSubtitle": "Private Journeys",
     "home": "Home",
     "map": "Island Map",
     "packages": "Packages",
+    "adventure": "Adventure",
     "buildTrip": "Build a Trip",
     "rentals": "Rent a Ride",
     "fleet": "Our Fleet",
@@ -34,6 +37,8 @@
     "deAction": "Auf Deutsch wechseln",
     "ruMessage": "Эта страница доступна на русском языке.",
     "ruAction": "Перейти на русский",
+    "siMessage": "මෙම පිටුව සිංහල භාෂාවෙන්ද ලබාගත හැක.",
+    "siAction": "සිංහල වෙත මාරු වන්න",
     "enMessage": "This page is also available in English.",
     "enAction": "Switch to English",
     "dismiss": "Dismiss language suggestion"
@@ -101,97 +106,105 @@
   "vibes": {
     "eyebrow": "Travel by Feeling",
     "heading": "Start with a Vibe",
-    "subtitle": "Choose the rhythm you're craving and preview the moments inside each journey—we'll shape the routes, chauffeur, and stays around how you want to feel.",
+    "subtitle": "From barefoot bays and misty tea ridges to waterfall hikes and Kitulgala rapids—pick the rhythm you're craving and we'll shape the route around it.",
     "exploreAll": "Explore All Routes",
     "momentsClickHint": "{count} moments · Click to preview",
-    "journeysReady": "{count, plural, one {# curated journey ready to customize} other {# curated journeys ready to customize}}",
+    "journeysReady": "{count, plural, one {# curated journey} other {# curated journeys}}",
     "journeysCount": "{count, plural, one {# curated journey} other {# curated journeys}}",
-    "exploreVibe": "Explore {title}",
+    "customReady": "Custom route ready",
+    "exploreVibe": "Explore",
+    "mixBadge": "Bespoke Private Route",
     "mixLead": "Can't pick just one?",
-    "mixText": "Blend beaches, misty tea hills, wildlife & ancient cities into a single private route.",
+    "mixText": "Blend beaches, misty tea hills, waterfall trails, rapids, wildlife & ancient cities into a single private route.",
     "mixCta": "Mix Your Own Vibe",
-    "prevPhoto": "Previous experience photo",
-    "nextPhoto": "Next experience photo",
+    "prevPhoto": "Previous vibe",
+    "nextPhoto": "Next vibe",
+    "autoplayPlay": "Resume auto-scroll",
+    "autoplayPause": "Pause auto-scroll",
+    "swipeHint": "Swipe or drag to explore",
+    "cardCounter": "{current} / {total}",
     "items": {
       "beach": {
+        "shortLabel": "Beach",
         "moodBadge": "Salt Air & Sunsets",
         "pace": "Slow · Sun-Soaked",
         "title": "Beach Chill",
         "story": "Barefoot mornings, warm turquoise swells, and unhurried golden-hour drives along palm-fringed coves.",
-        "scenes": {
-          "beach-headland": {
-            "label": "Palm Headlands",
-            "caption": "Red-earth cliffs & swaying coconut groves above rolling Indian Ocean surf"
-          },
-          "beach-bays": {
-            "label": "Golden Bays",
-            "caption": "Sunlit turquoise coves from Mirissa to Galle's Dutch-colonial ramparts"
-          },
-          "beach-horizon": {
-            "label": "Ocean Horizons",
-            "caption": "Dawn whale cruises, surf-town cafes, and barefoot sunset dinners"
-          }
-        }
+        "highlights": "Mirissa · Weligama · Arugam Bay"
       },
       "hill": {
+        "shortLabel": "Hill Country",
         "moodBadge": "Cloud Forests & Tea",
         "pace": "Cool · Restorative",
         "title": "Hill Country",
         "story": "Crisp mountain mist, open-door highland train rides, and fresh Ceylon tea overlooking emerald valleys.",
-        "scenes": {
-          "hill-rail": {
-            "label": "Scenic Rail Rides",
-            "caption": "Iconic blue highland trains gliding across stone arches in Ella"
-          },
-          "hill-ridges": {
-            "label": "Misty Ridges",
-            "caption": "Sunrise hikes above cloud-draped peaks and cool mountain air"
-          },
-          "hill-tea": {
-            "label": "Ceylon Tea Trails",
-            "caption": "Winding estate roads, colonial tea bungalows, and cascading waterfalls"
-          }
-        }
+        "highlights": "Ella · Nuwara Eliya · Nine Arch"
+      },
+      "hiking": {
+        "shortLabel": "Hiking",
+        "moodBadge": "Mists & Cascades",
+        "pace": "Active · Scenic",
+        "title": "Hiking & Waterfalls",
+        "story": "Sunrise ridge climbs, hidden jungle cascades, and crisp cloud-forest trails across the central peaks.",
+        "highlights": "Ella Rock · Knuckles · Ramboda"
+      },
+      "adventure": {
+        "shortLabel": "Adventure",
+        "moodBadge": "Rapids & Adrenaline",
+        "pace": "Bold · Thrilling",
+        "title": "Adventure & Rafting",
+        "story": "White-water rapids through Kitulgala rainforest, cliffside canyoning, and action-packed river runs.",
+        "highlights": "Kitulgala · Kelani River · Canyoning"
       },
       "wildlife": {
+        "shortLabel": "Safari",
         "moodBadge": "Untamed & Wild",
         "pace": "Raw · Adventurous",
         "title": "Wildlife & Safari",
         "story": "First-light 4x4 tracks through dry-zone jungles, river-bathing elephant herds, and golden dusk safaris.",
-        "scenes": {
-          "wildlife-herds": {
-            "label": "River Elephants",
-            "caption": "Wild Asian elephant herds gathering along sunlit riverbanks"
-          },
-          "wildlife-jeep": {
-            "label": "Private 4x4 Drives",
-            "caption": "Early-morning tracker drives into Yala and Udawalawe wilderness"
-          },
-          "wildlife-dusk": {
-            "label": "Bush Sunsets",
-            "caption": "Quiet golden-hour wildlife encounters away from crowded trails"
-          }
-        }
+        "highlights": "Yala · Udawalawe · Pinnawala"
       },
       "family": {
+        "shortLabel": "Heritage",
         "moodBadge": "Living History",
         "pace": "Soulful · Timeless",
         "title": "Culture & Heritage",
         "story": "Sunrise climbs up ancient rock fortresses, lotus-lined temple courtyards, and 2,500-year-old kingdoms.",
-        "scenes": {
-          "culture-stupas": {
-            "label": "Sacred Stupas",
-            "caption": "Towering whitewashed dagobas glowing in quiet morning light"
-          },
-          "culture-kingdoms": {
-            "label": "Ancient Kingdoms",
-            "caption": "Royal rock citadels, carved stone reservoirs, and UNESCO heritage trails"
-          },
-          "culture-stories": {
-            "label": "Local Storytelling",
-            "caption": "Unrushed temple walks and authentic village kitchens with local hosts"
-          }
-        }
+        "highlights": "Sigiriya · Anuradhapura · Kandy"
+      }
+    }
+  },
+  "customSpotlight": {
+    "badge": "Bespoke Private Route",
+    "headingLead": "Can't pick just one?",
+    "headingAccent": "Mix your own route",
+    "subtitle": "Pick stops, vehicle class and stays, see the price live in your currency, then send it straight to our Colombo desk.",
+    "primaryCta": "Mix Your Own Vibe",
+    "secondaryCta": "Start from this blend",
+    "trustCurrency": "Live LKR / USD / EUR",
+    "trustNoCard": "No card upfront",
+    "trustReply": "Replies in ~15 min",
+    "livePreview": "Live Trip Builder Preview",
+    "previewAria": "Open trip builder pre-filled with {title}",
+    "routeStopsLabel": "Sample Blended Route",
+    "estLabel": "Live Sample Estimate",
+    "customizeBlend": "Customize this blend",
+    "vehicleKdh": "Toyota KDH Van",
+    "blends": {
+      "udawalawe-safari": {
+        "tab": "Hills · Safari · Beach",
+        "title": "Highlands to South Coast Safari",
+        "duration": "4 Days · 3 Nights"
+      },
+      "south-coast-yala": {
+        "tab": "Heritage · Beach · Safari",
+        "title": "Dutch Fort, Bays & Yala Park",
+        "duration": "5 Days · 4 Nights"
+      },
+      "east-beach-escape": {
+        "tab": "Hiking · Rapids · Surf",
+        "title": "Mountain Passes to East Coast Surf",
+        "duration": "5 Days · 4 Nights"
       }
     }
   },
@@ -1251,6 +1264,155 @@
       "dates": "Dates",
       "dailyRate": "Daily Rate",
       "message": "[EN] Ayubowan TrueWay Lanka! I'd like to reserve a {vehicle} in {hub} from {start} to {end} ({days} days). Estimated total: {total}."
+    }
+  },
+  "adventurePage": {
+    "eyebrow": "Active Sri Lanka · Private Expeditions",
+    "headingLead": "Rivers, ridges &",
+    "headingAccent": "raw island trails",
+    "subtitle": "Grade II–III Kelani River rapids in Kitulgala, mist-wrapped highland waterfall treks, and UNESCO ridge climbs—each paired with certified local guides and a private A/C vehicle waiting at the trail finish.",
+    "primaryCta": "Explore Expeditions",
+    "secondaryCta": "Build Adventure Route",
+    "heroCard": {
+      "badge": "Signature River Run",
+      "title": "Kitulgala White-Water Rafting",
+      "meta": "Kelani River · 5 km · Grade II–III · Year-round",
+      "stat1Value": "6",
+      "stat1Label": "Curated runs",
+      "stat2Value": "IRF & SLTDA",
+      "stat2Label": "Certified guides",
+      "stat3Value": "0% Deposit",
+      "stat3Label": "Pay on confirmation"
+    },
+    "filters": {
+      "categoryLabel": "Filter by terrain",
+      "all": "All Adventures",
+      "water": "Water & Rapids",
+      "hiking": "Hiking & Trails",
+      "canyoning": "Canyoning & Cascades",
+      "difficultyLabel": "Difficulty",
+      "diffAll": "All levels",
+      "beginner": "Beginner Friendly",
+      "moderate": "Moderate",
+      "challenging": "Challenging",
+      "currencyLabel": "Currency",
+      "showing": "Showing {count} of {total} expeditions",
+      "reset": "Reset filters"
+    },
+    "card": {
+      "featured": "Signature",
+      "perPerson": "per person",
+      "minAge": "Age {age}+",
+      "viewDossier": "View Dossier",
+      "addToDay": "Add to Day",
+      "addedToDay": "Added to Day",
+      "bookNow": "Book Now"
+    },
+    "empty": {
+      "title": "No adventures match this combination",
+      "desc": "Reset the terrain or difficulty filter to view all Kitulgala river runs and highland trekking routes."
+    },
+    "planner": {
+      "eyebrow": "Custom Adventure Day",
+      "heading": "Selected expeditions ({count})",
+      "subtitle": "Combine morning rapids with an afternoon canyon or mountain trek—your private chauffeur carries dry clothes and luggage between stops.",
+      "travelersLabel": "Travelers",
+      "pickupLabel": "Private pickup hub",
+      "estimatedTotal": "Estimated activities total",
+      "transferNote": "Private A/C vehicle transfer quoted by pickup hub",
+      "sendWhatsApp": "Request via WhatsApp",
+      "sendTelegram": "Request via Telegram",
+      "clearAll": "Clear selection"
+    },
+    "dualSpotlight": {
+      "eyebrow": "Two Signature Terrains",
+      "heading": "From rainforest rapids to cloud-forest cascades",
+      "subtitle": "Sri Lanka compresses white-water gorges and misty 1,500-meter ridges into a two-hour scenic drive—making it effortless to experience both in a single trip.",
+      "waterTag": "01 · Kelani River Gorge",
+      "waterTitle": "Kitulgala White-Water & Stream Canyoning",
+      "waterBody": "Fed by highland streams and timed hydro releases, Kitulgala delivers lively Grade II–III rapids framed by emerald rainforest—ideal for first-time paddlers and thrill-seekers alike.",
+      "waterPoint1": "International-grade helmets, buoyancy vests & self-bailing rafts",
+      "waterPoint2": "Safety kayaker escort and riverside changing facilities",
+      "waterPoint3": "Easy transit stop between Colombo, Kandy, and Nuwara Eliya",
+      "waterCta": "See Water Expeditions",
+      "hikingTag": "02 · Central Highlands & Knuckles",
+      "hikingTitle": "Misty Waterfalls & Sunrise Ridge Trails",
+      "hikingBody": "Step off the main tourist roads onto shaded tea-estate footpaths, hidden waterfall amphitheaters, and high-altitude cloud-forest crests led by trackers who grew up on these ridges.",
+      "hikingPoint1": "Point-to-point routing so your private van meets you at the trail exit",
+      "hikingPoint2": "Early dawn starts for cool air, clear vistas, and quiet pools",
+      "hikingPoint3": "Leech protection, trekking poles & village refreshments arranged",
+      "hikingCta": "See Hiking Expeditions"
+    },
+    "seasonGuide": {
+      "eyebrow": "Field Conditions Matrix",
+      "heading": "When water flows & ridges clear",
+      "subtitle": "Because Sri Lanka sits between two alternating monsoons, at least one adventure zone is always in prime condition.",
+      "regionCol": "Zone & Terrain",
+      "windowCol": "Best Window",
+      "legendPrime": "Prime conditions",
+      "legendGood": "Lush / good flow",
+      "legendCaution": "Heavy rain caution"
+    },
+    "safety": {
+      "eyebrow": "Built for Peace of Mind",
+      "heading": "Safety, gear & door-to-door logistics handled",
+      "subtitle": "You focus on the trail and river; our Colombo desk and field marshals handle permits, dry bags, and timing.",
+      "p1Title": "Certified River & Trail Guides",
+      "p1Desc": "IRF-trained white-water marshals in Kitulgala and licensed highland naturalists who inspect weather and water levels before launch.",
+      "p2Title": "Sanitized Gear & Dry-Bag Care",
+      "p2Desc": "Fitted helmets, high-buoyancy vests, trekking poles, and locked dry luggage storage inside your private vehicle.",
+      "p3Title": "Point-to-Point Private Transfers",
+      "p3Desc": "Your SLTDA-licensed chauffeur drops you at the trailhead or put-in and greets you at the finish with cold water and dry towels.",
+      "p4Title": "Weather-Smart Rescheduling",
+      "p4Desc": "If heavy highland rain swells a river or clouds a ridge, we pivot your start time or swap routes with zero penalty."
+    },
+    "faq": {
+      "eyebrow": "Before You Launch",
+      "heading": "Common adventure questions",
+      "q1": "Do I need prior rafting experience or strong swimming skills for Kitulgala?",
+      "a1": "No prior rafting experience is required for our Grade II–III Kelani River run. High-buoyancy life vests keep you effortlessly afloat, your river guide leads a full paddle briefing before launch, and calm flat-water alternatives are available for families.",
+      "q2": "What happens to our suitcases and cameras while we raft or hike?",
+      "a2": "Everything stays locked safely inside your private TrueWay Lanka vehicle with your dedicated chauffeur waiting at the river lodge or trail exit. Waterproof dry bags are also provided for essentials.",
+      "q3": "Can we fit Kitulgala rafting on our transfer day between Colombo and Kandy or Ella?",
+      "a3": "Yes—Kitulgala sits right along the scenic route connecting Colombo/BIA to Kandy, Nuwara Eliya, and Hatton. Most travelers raft in the morning, enjoy a riverside rice-and-curry lunch, and arrive in the Hill Country by late afternoon.",
+      "q4": "What is the minimum age and fitness level for waterfall treks and canyoning?",
+      "a4": "Our Highland Waterfall Trek welcomes ages 8+ at an unhurried pace, Kitulgala rafting starts at age 10+, canyoning at age 12+ (with walk-around paths for every jump), and the 14 km Knuckles Ridge Expedition suits active travelers aged 14+."
+    },
+    "bottomCta": {
+      "eyebrow": "Weave Adventure Into Your Island Trip",
+      "heading": "Want rafting, waterfall hikes & a private chauffeur in one route?",
+      "subtitle": "Open the Custom Trip Builder to pair Kitulgala, Ella, and Knuckles with beaches, safaris, and your preferred stays.",
+      "primary": "Build Custom Adventure Route",
+      "secondary": "Ask Our Adventure Desk"
+    },
+    "drawer": {
+      "close": "Close expedition dossier",
+      "minAge": "Min age {age}+",
+      "season": "Best season",
+      "highlightsTitle": "Expedition Highlights",
+      "timelineTitle": "How the Session Flows",
+      "gearTitle": "Included Gear & Support",
+      "bringTitle": "What to Pack",
+      "travelers": "Travelers",
+      "estimatedTotal": "Estimated Total",
+      "perPersonNote": "{rate} × {count}",
+      "reserveWhatsApp": "Book via WhatsApp",
+      "reserveTelegram": "Book via Telegram",
+      "addToDay": "Add to Custom Day",
+      "addedToDay": "In Custom Day",
+      "noPrepayment": "No upfront card payment · Free weather reschedule"
+    },
+    "modal": {
+      "singleTitle": "Book {title}",
+      "bundleTitle": "Custom Sri Lanka Adventure Day",
+      "activities": "Expeditions",
+      "region": "Region",
+      "pickup": "Pickup Hub",
+      "travelers": "Travelers",
+      "estimate": "Estimated Total",
+      "singleMessage": "[EN] Ayubowan TrueWay Lanka! I'd like to book \"{title}\" ({region}) for {count} traveler(s) with pickup from {hub}. Estimated total: {total}.",
+      "bundleMessage": "[EN] Ayubowan TrueWay Lanka! I'd like to plan a custom adventure day ({activities}) for {count} traveler(s) with private pickup from {hub}. Estimated activities total: {total}.",
+      "deskMessage": "[EN] Ayubowan TrueWay Lanka! I'd like advice on adding Kitulgala rafting or highland hiking to my Sri Lanka itinerary ({currency})."
     }
   }
 }

@@ -25,7 +25,7 @@ export function LanguageSuggestionBanner() {
 
       let match: AppLocale | null = null;
       for (const code of preferred) {
-        if (code === "de" || code === "ru" || code === "en") {
+        if (code === "de" || code === "ru" || code === "si" || code === "en") {
           match = code;
           break;
         }
@@ -48,14 +48,18 @@ export function LanguageSuggestionBanner() {
       ? t("deMessage")
       : suggestedLocale === "ru"
         ? t("ruMessage")
-        : t("enMessage");
+        : suggestedLocale === "si"
+          ? t("siMessage")
+          : t("enMessage");
 
   const actionLabel =
     suggestedLocale === "de"
       ? t("deAction")
       : suggestedLocale === "ru"
         ? t("ruAction")
-        : t("enAction");
+        : suggestedLocale === "si"
+          ? t("siAction")
+          : t("enAction");
 
   const dismiss = () => {
     try {

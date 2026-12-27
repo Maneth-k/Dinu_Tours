@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "de", "ru"],
+  locales: ["en", "de", "ru", "si"],
   defaultLocale: "en",
   localePrefix: "as-needed",
   // SEO-safe: never auto-redirect visitors or Googlebot; use the client suggestion banner instead.
@@ -19,4 +19,5 @@ export const LOCALE_METADATA: Record<
   en: { nativeName: "English", shortCode: "EN", ogLocale: "en_US", defaultCurrency: "USD" },
   de: { nativeName: "Deutsch", shortCode: "DE", ogLocale: "de_DE", defaultCurrency: "EUR" },
   ru: { nativeName: "Русский", shortCode: "RU", ogLocale: "ru_RU", defaultCurrency: "USD" },
+  si: { nativeName: "සිංහල", shortCode: "SI", ogLocale: "si_LK", defaultCurrency: "LKR" },
 };

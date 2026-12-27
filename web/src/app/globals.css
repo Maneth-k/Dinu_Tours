@@ -234,6 +234,141 @@ html[lang="ru"] {
   animation: flowCheckDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
 }
 
+@keyframes vibeCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16px, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vibe-card-enter {
+  opacity: 0;
+  animation: vibeCardEnter 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes spotlightChipIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spotlightPinDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spotlightRouteDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.spotlight-chip-in {
+  opacity: 0;
+  animation: spotlightChipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-pin-drop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: spotlightPinDrop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: spotlightRouteDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+/* ===================================================================== */
+/* Floating Navbar Scroll Transition (Docked Top -> Floating Island)     */
+/* ===================================================================== */
+.tw-navbar-shell {
+  width: 100%;
+  max-width: 1120px;
+  padding-inline: 0px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding-inline 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-navbar-shell[data-scrolled="true"] {
+  transform: translate3d(0, 12px, 0);
+  padding-inline: 6px;
+}
+
+@media (min-width: 640px) {
+  .tw-navbar-shell[data-scrolled="true"] {
+    transform: translate3d(0, 14px, 0);
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tw-navbar-shell[data-scrolled="true"] {
+    padding-inline: 0px;
+  }
+}
+
+@media (min-width: 1152px) {
+  .tw-navbar-shell[data-scrolled="true"] {
+    max-width: 1064px;
+  }
+}
+
+.tw-navbar-surface {
+  border-radius: 0px 0px 24px 24px;
+  background-color: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(212, 196, 168, 0.8);
+  border-top-color: rgba(212, 196, 168, 0);
+  box-shadow:
+    0 16px 40px 0 rgba(13, 38, 28, 0.34),
+    0 0 0 0 rgba(13, 38, 28, 0),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  transition:
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-navbar-shell[data-scrolled="true"] .tw-navbar-surface {
+  border-radius: 28px 28px 28px 28px;
+  background-color: rgba(255, 253, 252, 0.92);
+  border-color: rgba(212, 196, 168, 0.88);
+  box-shadow:
+    0 20px 50px -8px rgba(13, 38, 28, 0.24),
+    0 6px 18px -4px rgba(13, 38, 28, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-char-reveal,
   .hero-text-rise,
@@ -245,12 +380,21 @@ html[lang="ru"] {
   .flow-typing-dot-2,
   .flow-typing-dot-3,
   .flow-check-draw,
+  .vibe-card-enter,
+  .spotlight-chip-in,
+  .spotlight-pin-drop,
+  .spotlight-route-draw,
   .tw-pin-halo {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .tw-navbar-shell,
+  .tw-navbar-surface {
+    transition-duration: 0.01ms !important;
   }
 }
 
