@@ -92,7 +92,7 @@ export default function FleetCanvas3D({
       }}
       className="w-full h-full block"
     >
-      {/* Clean sunlit studio lighting — zero external HDRI downloads, no extra 3D props */}
+      {/* Clean sunlit studio lighting - zero external HDRI downloads, no extra 3D props */}
       <ambientLight intensity={0.45} color="#fffcf5" />
       <hemisphereLight args={["#ffffff", "#e9e2d2", 0.65]} />
       <directionalLight position={[6, 10, 7]} intensity={1.35} color="#fffaf0" />
@@ -137,7 +137,7 @@ export default function FleetCanvas3D({
           onReady={handleReady}
         />
 
-        {/* Soft baked contact shadow under tires only — zero per-frame GPU overhead */}
+        {/* Soft baked contact shadow under tires only - zero per-frame GPU overhead */}
         {modelLoaded && (
           <ContactShadows
             key={modelUrl}

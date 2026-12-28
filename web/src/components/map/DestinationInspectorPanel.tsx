@@ -6,8 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import {
-  DESTINATIONS,
   MAP_CATEGORIES,
   MAP_CATEGORY_BY_ID,
   REGION_GROUPS,
@@ -15,7 +15,7 @@ import {
   type MapCategoryId,
   type RegionGroupId,
 } from "@/data/destinations";
-import { getPackagesForDestination, type TravelPackage } from "@/data/packages";
+import type { TravelPackage } from "@/data/packages";
 import {
   ArrowRightIcon,
   StarIcon,
@@ -65,6 +65,7 @@ export function DestinationInspectorPanel({
   const locale = useLocale() as AppLocale;
   const t = useTranslations("islandMap");
   const { formatPrice, openConversionModal, currency } = useAppState();
+  const { destinations, getPackagesForDestination } = useCatalog();
 
   const isRussian = locale === "ru";
   const categoryMeta = MAP_CATEGORY_BY_ID[selectedDestination.category];
@@ -208,7 +209,7 @@ export function DestinationInspectorPanel({
               const isRouteActive = activeRoutePackageId === pkg.id;
               const routeLabels = pkg.stops
                 .map((id) => {
-                  const found = DESTINATIONS.find((d) => d.id === id);
+                  const found = destinations.find((d) => d.id === id);
                   return found ? t(`destinations.${found.id}.name`) : id;
                 })
                 .join(" → ");

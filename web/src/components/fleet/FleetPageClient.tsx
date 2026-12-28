@@ -9,6 +9,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { CurrencyCode, FleetCategoryId } from "@/data/destinations";
 import { FLEET_VEHICLES } from "@/data/fleet";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import { FleetSvg } from "@/components/fleet/FleetSvg";
 import {
   FleetModelStage,
@@ -46,7 +47,8 @@ export function FleetPageClient() {
   const dragStartDeg = useRef<number>(20);
 
   const { currency, setCurrency, formatPrice, openConversionModal } = useAppState();
-  const vehicle = FLEET_VEHICLES[category];
+  const { fleetVehicles } = useCatalog();
+  const vehicle = fleetVehicles[category] ?? FLEET_VEHICLES[category];
   const hasReal3d = Boolean(vehicle.model3d);
   const isRussian = locale === "ru";
 
@@ -518,7 +520,7 @@ export function FleetPageClient() {
                 <div className="md:col-span-7 flex flex-col items-center justify-center rounded-2xl border border-[#D4C4A8]/80 bg-[#FFFDFC] p-5">
                   <FleetSvg category={category} rotationDeg={0} />
                   <span className="text-xs text-[#465C50] mt-1">
-                    {modelName} — {t("fallback2dBlueprintSuffix")}
+                    {modelName} - {t("fallback2dBlueprintSuffix")}
                   </span>
                 </div>
                 <div className="md:col-span-5 rounded-2xl border border-[#D4C4A8]/80 bg-[#FFFDFC] p-5 flex flex-col gap-2.5">

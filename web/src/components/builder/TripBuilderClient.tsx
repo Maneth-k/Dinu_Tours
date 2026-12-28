@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import {
   DESTINATIONS,
   ROUTE_PRESETS,
@@ -158,6 +159,14 @@ export function TripBuilderClient() {
       : matchedPkg?.recommendedVehicle ?? matchedPreset?.recommendedVehicle ?? "kdh";
 
   const { currency, setCurrency, formatPrice, openConversionModal } = useAppState();
+  const {
+    destinations,
+    routePresets,
+    builderVehicles,
+    partnerHotels,
+    builderAddons,
+    settings,
+  } = useCatalog();
   const syncedSharedCurrency = useRef(false);
 
   const [routeMode, setRouteMode] = useState<RouteMode>(
@@ -213,8 +222,8 @@ export function TripBuilderClient() {
   const isRussian = locale === "ru";
 
   const enabledAddonIds = useMemo(
-    () => BUILDER_ADDONS.filter((a) => checkedAddons[a.id]).map((a) => a.id),
-    [checkedAddons],
+    () => builderAddons.filter((a) => checkedAddons[a.id]).map((a) => a.id),
+    [builderAddons, checkedAddons],
   );
 
   const quote = useMemo(
@@ -232,6 +241,13 @@ export function TripBuilderClient() {
         stayTier,
         partnerHotelId,
         enabledAddonIds,
+        overrides: {
+          presets: routePresets,
+          vehicles: builderVehicles,
+          hotels: partnerHotels,
+          addons: builderAddons,
+          stayTierRates: settings.stayTierRates,
+        },
       }),
     [
       routeMode,
@@ -246,26 +262,31 @@ export function TripBuilderClient() {
       stayTier,
       partnerHotelId,
       enabledAddonIds,
+      routePresets,
+      builderVehicles,
+      partnerHotels,
+      builderAddons,
+      settings.stayTierRates,
     ],
   );
 
   const selectedVehicle =
-    BUILDER_VEHICLES.find((v) => v.id === vehicleId) ?? BUILDER_VEHICLES[1];
+    builderVehicles.find((v) => v.id === vehicleId) ?? builderVehicles[1] ?? BUILDER_VEHICLES[1];
   const selectedHotel =
-    PARTNER_HOTELS.find((h) => h.id === partnerHotelId) ?? PARTNER_HOTELS[0];
+    partnerHotels.find((h) => h.id === partnerHotelId) ?? partnerHotels[0] ?? PARTNER_HOTELS[0];
 
   const capacityExceeded = quote.totalTravelers > selectedVehicle.maxPax;
 
   const recommendedVehicleForGroup = useMemo(() => {
     return (
-      BUILDER_VEHICLES.find((v) => v.maxPax >= quote.totalTravelers) ??
-      BUILDER_VEHICLES[BUILDER_VEHICLES.length - 1]
+      builderVehicles.find((v) => v.maxPax >= quote.totalTravelers) ??
+      builderVehicles[builderVehicles.length - 1]
     );
-  }, [quote.totalTravelers]);
+  }, [builderVehicles, quote.totalTravelers]);
 
   const stopNames = useMemo(
-    () => stops.map((id) => DESTINATIONS.find((d) => d.id === id)?.name ?? id),
-    [stops],
+    () => stops.map((id) => destinations.find((d) => d.id === id)?.name ?? id),
+    [destinations, stops],
   );
 
   const currentShareConfig: SharedTripConfig = useMemo(
@@ -336,7 +357,7 @@ export function TripBuilderClient() {
 
   const selectPreset = (presetId: string) => {
     setSelectedPresetId(presetId);
-    const preset = ROUTE_PRESETS.find((r) => r.id === presetId);
+    const preset = routePresets.find((r) => r.id === presetId);
     if (!preset) return;
     setStops(preset.stops);
     setVehicleId(preset.recommendedVehicle);
@@ -373,7 +394,7 @@ export function TripBuilderClient() {
     if (initialSharedTrip?.tn) return initialSharedTrip.tn;
     if (matchedPkg) return matchedPkg.title;
     if (routeMode === "fixed") {
-      const preset = ROUTE_PRESETS.find((r) => r.id === selectedPresetId);
+      const preset = routePresets.find((r) => r.id === selectedPresetId);
       if (preset) return `${preset.title} · ${quote.nights}N`;
     }
     const highlightStops = stopNames.filter((n) => n !== "Colombo").slice(0, 2);
@@ -381,7 +402,7 @@ export function TripBuilderClient() {
       return `${highlightStops.join(" & ")} · ${quote.nights}N`;
     }
     return t("shareModal.defaultTripName");
-  }, [initialSharedTrip, matchedPkg, routeMode, selectedPresetId, quote.nights, stopNames, t]);
+  }, [initialSharedTrip, matchedPkg, routeMode, routePresets, selectedPresetId, quote.nights, stopNames, t]);
 
   const prefillLabel = matchedPkg
     ? t("prefillFromPackage", { title: matchedPkg.title })
@@ -396,7 +417,7 @@ export function TripBuilderClient() {
           : null;
 
   const openConfirmInquiry = (channel: "whatsapp" | "telegram" | "email") => {
-    const activeAddonNames = BUILDER_ADDONS.filter((a) => checkedAddons[a.id]).map(
+    const activeAddonNames = builderAddons.filter((a) => checkedAddons[a.id]).map(
       (a) => a.label,
     );
     const groupText =
@@ -728,7 +749,7 @@ export function TripBuilderClient() {
 
               {routeMode === "fixed" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {ROUTE_PRESETS.map((preset) => {
+                  {routePresets.map((preset) => {
                     const active = selectedPresetId === preset.id;
                     const thumb = getPresetImage(preset.stops);
                     return (
@@ -775,7 +796,7 @@ export function TripBuilderClient() {
                       {t("step1.toggleHint")}
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
-                      {DESTINATIONS.map((dest) => {
+                      {destinations.map((dest) => {
                         const selected = stops.includes(dest.id);
                         return (
                           <button
@@ -809,7 +830,7 @@ export function TripBuilderClient() {
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
                         {stops.map((stopId, idx) => {
-                          const dest = DESTINATIONS.find((d) => d.id === stopId);
+                          const dest = destinations.find((d) => d.id === stopId);
                           const label = dest?.name ?? stopId;
                           return (
                             <div
@@ -1055,7 +1076,7 @@ export function TripBuilderClient() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
-                {BUILDER_VEHICLES.map((v) => {
+                {builderVehicles.map((v) => {
                   const active = vehicleId === v.id;
                   const isRecommended = recommendedVehicleForGroup.id === v.id;
                   return (
@@ -1186,7 +1207,7 @@ export function TripBuilderClient() {
                       </div>
                     </div>
                     <span className="text-xs font-bold text-[#0D261C] tabular-nums">
-                      {formatPrice(TIER_NIGHTLY_LKR[stayTier].rate)}{" "}
+                      {formatPrice(settings.stayTierRates[stayTier])}{" "}
                       <span className="font-normal text-[#465C50]">
                         {t("step4.perNight")}
                       </span>
@@ -1213,7 +1234,7 @@ export function TripBuilderClient() {
                         >
                           {t(`step4.tiers.${tierKey}`)} ·{" "}
                           <span className="tabular-nums">
-                            {formatPrice(TIER_NIGHTLY_LKR[tierKey].rate)}
+                            {formatPrice(settings.stayTierRates[tierKey])}
                           </span>
                         </button>
                       );
@@ -1270,7 +1291,7 @@ export function TripBuilderClient() {
                       }}
                       className="w-full rounded-xl border border-[#D4C4A8] bg-[#FFFDFC] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0D261C] focus:outline-none focus:border-[#0D261C]"
                     >
-                      {PARTNER_HOTELS.map((hotel) => (
+                      {partnerHotels.map((hotel) => (
                         <option key={hotel.id} value={hotel.id}>
                           {hotel.name} ({formatPrice(hotel.nightlyLkr)}
                           {t("step4.perNight")})
@@ -1335,7 +1356,7 @@ export function TripBuilderClient() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {BUILDER_ADDONS.map((addon) => {
+                {builderAddons.map((addon) => {
                   const enabled = Boolean(checkedAddons[addon.id]);
                   return (
                     <label

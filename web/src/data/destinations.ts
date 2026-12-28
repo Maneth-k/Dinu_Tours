@@ -88,6 +88,7 @@ export function formatMoney(
   amountLkr: number,
   currency: CurrencyCode,
   locale: LanguageCode = "en",
+  customRates?: Record<CurrencyCode, number>,
 ): string {
   const intlLocale =
     locale === "de"
@@ -100,7 +101,8 @@ export function formatMoney(
   if (currency === "LKR") {
     return `LKR ${Math.round(amountLkr).toLocaleString(intlLocale)}`;
   }
-  const converted = Math.round(amountLkr * CURRENCY_RATES[currency]);
+  const rate = (customRates ?? CURRENCY_RATES)[currency];
+  const converted = Math.round(amountLkr * rate);
   try {
     return new Intl.NumberFormat(intlLocale, {
       style: "currency",

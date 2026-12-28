@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import { CheckIcon, CloseIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export function WhatsAppFabAndModal() {
@@ -12,6 +13,7 @@ export function WhatsAppFabAndModal() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("modal");
   const { conversionModal, openConversionModal, closeConversionModal } = useAppState();
+  const { settings } = useCatalog();
   const [copied, setCopied] = useState(false);
 
   const isRussian = locale === "ru";
@@ -40,14 +42,14 @@ export function WhatsAppFabAndModal() {
     if (!conversionModal) return "#";
     const encoded = encodeURIComponent(conversionModal.messagePreview);
     if (conversionModal.channel === "telegram") {
-      return `https://t.me/TrueWayLanka?text=${encoded}`;
+      return `https://t.me/${settings.telegramHandle}?text=${encoded}`;
     }
     if (conversionModal.channel === "email") {
-      return `mailto:hello@truewaylanka.lk?subject=${encodeURIComponent(
+      return `mailto:${settings.email}?subject=${encodeURIComponent(
         conversionModal.title,
       )}&body=${encoded}`;
     }
-    return `https://wa.me/94771234567?text=${encoded}`;
+    return `https://wa.me/${settings.whatsappNumber}?text=${encoded}`;
   };
 
   return (

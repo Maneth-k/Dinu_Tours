@@ -3,14 +3,14 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import { useCatalog } from "@/context/CatalogContext";
 import {
-  DESTINATIONS,
   MAP_CATEGORIES,
   REGION_GROUPS,
   type MapCategoryId,
   type RegionGroupId,
 } from "@/data/destinations";
-import { PACKAGES, type TravelPackage } from "@/data/packages";
+import type { TravelPackage } from "@/data/packages";
 import { DestinationInspectorPanel } from "@/components/map/DestinationInspectorPanel";
 import type { BasemapId } from "@/components/map/SriLankaLeafletMap";
 import { CompassIcon, StarIcon } from "@/components/ui/Icons";
@@ -54,10 +54,11 @@ export function IslandExplorerMap({
   className = "",
 }: IslandExplorerMapProps) {
   const t = useTranslations("islandMap");
+  const { destinations, packages } = useCatalog();
   const mapAnchorRef = useRef<HTMLDivElement | null>(null);
 
   const defaultStopId =
-    initialStopId && DESTINATIONS.some((d) => d.id === initialStopId)
+    initialStopId && destinations.some((d) => d.id === initialStopId)
       ? initialStopId
       : "trincomalee";
 
@@ -78,7 +79,7 @@ export function IslandExplorerMap({
 
   const filteredDestinations = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return DESTINATIONS.filter((dest) => {
+    return destinations.filter((dest) => {
       if (selectedRegion !== "all" && dest.regionGroup !== selectedRegion) return false;
       if (selectedCategory !== "all" && dest.category !== selectedCategory) return false;
       if (specialOnly && !dest.hasSpecialOffer) return false;
@@ -101,21 +102,21 @@ export function IslandExplorerMap({
 
       return hay.includes(q);
     });
-  }, [searchQuery, selectedRegion, selectedCategory, specialOnly, t]);
+  }, [destinations, searchQuery, selectedRegion, selectedCategory, specialOnly, t]);
 
   const selectedDestination = useMemo(() => {
     return (
-      DESTINATIONS.find((d) => d.id === selectedId) ??
+      destinations.find((d) => d.id === selectedId) ??
       filteredDestinations[0] ??
-      DESTINATIONS[0]
+      destinations[0]
     );
-  }, [selectedId, filteredDestinations]);
+  }, [destinations, selectedId, filteredDestinations]);
 
   const activeRoutePackage = useMemo(() => {
     const activeId = pinnedRoutePackageId ?? hoveredRoutePackageId;
     if (!activeId) return null;
-    return PACKAGES.find((p) => p.id === activeId) ?? null;
-  }, [pinnedRoutePackageId, hoveredRoutePackageId]);
+    return packages.find((p) => p.id === activeId) ?? null;
+  }, [packages, pinnedRoutePackageId, hoveredRoutePackageId]);
 
   const scrollMapIntoViewOnMobile = useCallback(() => {
     if (typeof window === "undefined" || window.innerWidth >= 1024) return;
@@ -159,7 +160,7 @@ export function IslandExplorerMap({
 
   const mapLabels = useMemo(() => {
     const destinationNames: Record<string, string> = {};
-    for (const d of DESTINATIONS) {
+    for (const d of destinations) {
       destinationNames[d.id] = t(`destinations.${d.id}.name`);
     }
     return {
@@ -185,7 +186,7 @@ export function IslandExplorerMap({
       },
       destinationNames,
     };
-  }, [t]);
+  }, [destinations, t]);
 
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
@@ -210,7 +211,7 @@ export function IslandExplorerMap({
                 <span>{t("badge")}</span>
               </span>
               <span className="text-[11px] font-semibold text-[#465C50]">
-                {t("pinsSummary", { count: DESTINATIONS.length })}
+                {t("pinsSummary", { count: destinations.length })}
               </span>
             </div>
 
@@ -355,7 +356,7 @@ export function IslandExplorerMap({
         >
           <SriLankaLeafletMap
             destinations={filteredDestinations}
-            allDestinations={DESTINATIONS}
+            allDestinations={destinations}
             selectedId={selectedDestination.id}
             onSelectDestination={(id) => handleSelectDestination(id, "pin")}
             basemap={basemap}

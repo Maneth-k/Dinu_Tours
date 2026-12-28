@@ -340,10 +340,10 @@ export interface PartnerHotel {
 }
 
 export const PARTNER_HOTELS: PartnerHotel[] = [
-  { id: "98-acres", name: "98 Acres Resort & Spa — Ella", location: "Ella", nightlyLkr: 24000 },
-  { id: "heritance-kandalama", name: "Heritance Kandalama — Dambulla", location: "Sigiriya", nightlyLkr: 28500 },
-  { id: "jetwing-lighthouse", name: "Jetwing Lighthouse — Galle", location: "Galle", nightlyLkr: 26000 },
-  { id: "cinnamon-grand", name: "Cinnamon Citadel — Kandy", location: "Kandy", nightlyLkr: 19500 },
+  { id: "98-acres", name: "98 Acres Resort & Spa - Ella", location: "Ella", nightlyLkr: 24000 },
+  { id: "heritance-kandalama", name: "Heritance Kandalama - Dambulla", location: "Sigiriya", nightlyLkr: 28500 },
+  { id: "jetwing-lighthouse", name: "Jetwing Lighthouse - Galle", location: "Galle", nightlyLkr: 26000 },
+  { id: "cinnamon-grand", name: "Cinnamon Citadel - Kandy", location: "Kandy", nightlyLkr: 19500 },
 ];
 
 export interface BuilderAddon {

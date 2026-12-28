@@ -3,16 +3,17 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { PACKAGES } from "@/data/packages";
+import { useCatalog } from "@/context/CatalogContext";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
 export function TrustStripSection() {
   const t = useTranslations("trustStrip");
+  const { packages, settings } = useCatalog();
 
   const stats = [
-    { value: `${PACKAGES.length}+`, label: t("packagesLabel") },
-    { value: "24/7", label: t("supportLabel") },
-    { value: "500+", label: t("travelersLabel") },
+    { value: `${packages.length}+`, label: t("packagesLabel") },
+    { value: settings.trustStats.supportLabel || "24/7", label: t("supportLabel") },
+    { value: settings.trustStats.trustedTravelers || "500+", label: t("travelersLabel") },
   ];
 
   const highlights = [

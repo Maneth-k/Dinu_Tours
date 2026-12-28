@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
-import { PACKAGES } from "@/data/packages";
+import { useCatalog } from "@/context/CatalogContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
@@ -120,6 +120,7 @@ export function Footer() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
   const { openConversionModal, currency } = useAppState();
+  const { packages, settings } = useCatalog();
   const [slTime, setSlTime] = useState<{ time: string; online: boolean } | null>(null);
 
   const isRussian = locale === "ru";
@@ -231,7 +232,7 @@ export function Footer() {
             </button>
 
             <a
-              href="tel:+94771234567"
+              href={`tel:+${settings.whatsappNumber}`}
               className="group rounded-2xl bg-[#15382A]/85 hover:bg-[#1B4635] border border-[#EFE6D5]/12 hover:border-[#D4A017]/60 px-4 py-3.5 flex items-center gap-3.5 text-left transition-all"
             >
               <span className="w-10 h-10 rounded-xl bg-[#1E5640] text-[#E09F3E] border border-[#EFE6D5]/12 flex items-center justify-center shrink-0">
@@ -242,13 +243,13 @@ export function Footer() {
                   {t("callLabel")}
                 </span>
                 <span className="block text-xs sm:text-sm font-bold text-[#F7F1E5] group-hover:text-[#E09F3E] transition-colors tabular-nums truncate mt-0.5">
-                  +94 77 123 4567
+                  {settings.phoneDisplay}
                 </span>
               </span>
             </a>
 
             <a
-              href="mailto:hello@truewaylanka.lk"
+              href={`mailto:${settings.email}`}
               className="group rounded-2xl bg-[#15382A]/85 hover:bg-[#1B4635] border border-[#EFE6D5]/12 hover:border-[#D4A017]/60 px-4 py-3.5 flex items-center gap-3.5 text-left transition-all"
             >
               <span className="w-10 h-10 rounded-xl bg-[#D4A017] text-[#0D261C] flex items-center justify-center shrink-0 shadow-sm">
@@ -259,7 +260,7 @@ export function Footer() {
                   {t("emailLabel")}
                 </span>
                 <span className="block text-xs sm:text-sm font-bold text-[#F7F1E5] group-hover:text-[#E09F3E] transition-colors truncate mt-0.5">
-                  hello@truewaylanka.lk
+                  {settings.email}
                 </span>
               </span>
             </a>
@@ -334,7 +335,7 @@ export function Footer() {
               {t("packagesHeading")}
             </h3>
             <ul className="flex flex-col gap-2.5">
-              {PACKAGES.map((pkg) => {
+              {packages.map((pkg) => {
                 const days = pkg.nights + 1;
                 return (
                   <li key={pkg.id}>

@@ -371,7 +371,7 @@ export function FleetModelStage({
       ref={containerRef}
       tabIndex={0}
       onKeyDown={handleStageKeyDown}
-      aria-label={`${modelName} — ${copy.keyboardHint}`}
+      aria-label={`${modelName} - ${copy.keyboardHint}`}
       className={
         isFullscreen
           ? "fixed inset-0 z-50 bg-[#F7F3EA] p-4 sm:p-6 flex flex-col justify-between overflow-hidden outline-none"

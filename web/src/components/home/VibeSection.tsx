@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { PACKAGES } from "@/data/packages";
-import { ArrowRightIcon } from "@/components/ui/Icons";
 
 type VibeCardId =
   | "beach"
@@ -116,8 +115,8 @@ function shortestModularDelta(from: number, to: number, period: number): number 
 }
 
 function getLeadInset(viewportWidth: number): number {
-  if (viewportWidth >= 1280) {
-    return Math.round((viewportWidth - 1280) / 2) + 24;
+  if (viewportWidth >= 1024) {
+    return 0;
   }
   return viewportWidth >= 768 ? 24 : 16;
 }
@@ -183,7 +182,6 @@ export function VibeSection() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const firstSetRef = useRef<HTMLDivElement | null>(null);
-  const pillRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [inView, setInView] = useState(false);
@@ -242,18 +240,6 @@ export function VibeSection() {
     velX: 0,
   });
 
-  const centerPillInStrip = useCallback((idx: number) => {
-    const pill = pillRefs.current[idx];
-    if (!pill || !pill.parentElement) return;
-    const strip = pill.parentElement;
-    if (strip.scrollWidth <= strip.clientWidth) return;
-    const targetLeft = pill.offsetLeft - strip.clientWidth / 2 + pill.offsetWidth / 2;
-    strip.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: reducedMotionRef.current ? "auto" : "smooth",
-    });
-  }, []);
-
   const syncActiveFromOffset = useCallback(() => {
     const setWidth = setWidthRef.current;
     if (setWidth <= 0) return;
@@ -263,9 +249,8 @@ export function VibeSection() {
     if (idx !== lastActiveIdxRef.current) {
       lastActiveIdxRef.current = idx;
       setActiveIndex(idx);
-      centerPillInStrip(idx);
     }
-  }, [centerPillInStrip, vibes.length]);
+  }, [vibes.length]);
 
   const applyTransform = useCallback(() => {
     const track = trackRef.current;
@@ -462,10 +447,9 @@ export function VibeSection() {
       const nextIdx = mod(lastActiveIdxRef.current + direction, vibes.length);
       lastActiveIdxRef.current = nextIdx;
       setActiveIndex(nextIdx);
-      centerPillInStrip(nextIdx);
       glideToDelta(direction * stride);
     },
-    [centerPillInStrip, glideToDelta, vibes.length],
+    [glideToDelta, vibes.length],
   );
 
   const jumpToVibe = useCallback(
@@ -478,10 +462,9 @@ export function VibeSection() {
       const delta = shortestModularDelta(offsetRef.current, targetOffset, setWidth);
       lastActiveIdxRef.current = normalized;
       setActiveIndex(normalized);
-      centerPillInStrip(normalized);
       glideToDelta(delta);
     },
-    [centerPillInStrip, glideToDelta, vibes.length],
+    [glideToDelta, vibes.length],
   );
 
   // Native non-passive touch & horizontal trackpad wheel listeners
@@ -675,113 +658,36 @@ export function VibeSection() {
           focusedRef.current = false;
         }
       }}
-      className="w-full pt-12 pb-14 md:pt-16 md:pb-20 overflow-x-clip"
+      className="w-full pt-14 pb-12 md:pt-20 md:pb-16 overflow-x-clip"
     >
-      {/* Editorial Section Header (aligned to page container) */}
-      <div className="w-full max-w-[1280px] mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 md:mb-7">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-6 h-[2px] rounded-full bg-[#D4A017]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A0762A]">
-                {t("eyebrow")}
-              </span>
-            </div>
-            <h2
-              id="vibe-section-heading"
-              className="font-display text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-[#0D261C] leading-[1.08]"
-            >
-              {t("heading")}
-            </h2>
-            <p className="text-sm sm:text-base text-[#465C50] mt-2.5 leading-relaxed text-pretty">
-              {t("subtitle")}
-            </p>
-          </div>
-
-          {/* Desktop Controls + Explore All Link */}
-          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-end shrink-0">
-            <div className="hidden sm:inline-flex items-center gap-1.5 mr-1">
-              <button
-                type="button"
-                onClick={toggleAutoPlay}
-                aria-pressed={!isAutoPlaying}
-                aria-label={isAutoPlaying ? t("autoplayPause") : t("autoplayPlay")}
-                title={isAutoPlaying ? t("autoplayPause") : t("autoplayPlay")}
-                className="w-10 h-10 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] text-[#0D261C] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                {isAutoPlaying ? (
-                  <PauseIcon className="w-3.5 h-3.5" />
-                ) : (
-                  <PlayIcon className="w-3.5 h-3.5 translate-x-[1px]" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => stepByCard(-1)}
-                aria-label={t("prevPhoto")}
-                className="w-10 h-10 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] hover:bg-[#0D261C] hover:text-[#F7F1E5] text-[#0D261C] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronLeftIcon className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepByCard(1)}
-                aria-label={t("nextPhoto")}
-                className="w-10 h-10 rounded-full bg-[#0D261C] hover:bg-[#15382A] border border-[#0D261C] text-[#E09F3E] flex items-center justify-center transition-colors cursor-pointer shadow-xs"
-              >
-                <ChevronRightIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <Link
-              href="/packages"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] hover:bg-[#0D261C] hover:text-[#F7F1E5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0D261C] transition-colors whitespace-nowrap shadow-xs"
-            >
-              <span>{t("exploreAll")}</span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Quick-Jump Horizontal Pill Row */}
-        <div
-          role="tablist"
-          aria-label={t("heading")}
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 mb-3"
+      {/* Centered Editorial Section Header */}
+      <div className="w-full max-w-[820px] mx-auto px-4 md:px-6 text-center mb-10 md:mb-12">
+        <h2
+          id="vibe-section-heading"
+          className="font-display text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight text-[#093C2F] leading-[1.12]"
         >
-          {vibes.map((vibe, idx) => {
-            const isSelected = idx === activeIndex;
-            return (
-              <button
-                key={vibe.id}
-                ref={(el) => {
-                  pillRefs.current[idx] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => jumpToVibe(idx)}
-                className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold border transition-[background-color,color,border-color,box-shadow] duration-300 cursor-pointer whitespace-nowrap ${
-                  isSelected
-                    ? "bg-[#0D261C] text-[#F7F1E5] border-[#D4A017]/80 shadow-md"
-                    : "bg-[#FFFDFC] text-[#15382A] border-[#D4C4A8]/80 hover:border-[#0D261C]/45 hover:bg-[#F7F1E5]"
-                }`}
-              >
-                <span
-                  className={`text-[10px] font-bold tabular-nums ${
-                    isSelected ? "text-[#E09F3E]" : "text-[#A0762A]"
-                  }`}
-                >
-                  {vibe.num}
-                </span>
-                <span>{t(`items.${vibe.id}.shortLabel`)}</span>
-              </button>
-            );
-          })}
-        </div>
+          {t("heading")}
+        </h2>
+        <p className="mt-3 text-base sm:text-lg md:text-[20px] font-normal text-[#093C2F]/75 leading-relaxed text-pretty">
+          {t("subtitle")}
+        </p>
+
+        <Link
+          href="/packages"
+          className="group mt-6 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-[#A0762A] hover:text-[#093C2F] transition-colors whitespace-nowrap"
+        >
+          <span>{t("exploreAll")}</span>
+          <svg
+            className="w-2.5 h-2.5 fill-current transition-transform duration-300 group-hover:translate-x-0.5"
+            viewBox="0 0 10 10"
+            aria-hidden="true"
+          >
+            <path d="M2 1.2L8.5 5 2 8.8V1.2Z" />
+          </svg>
+        </Link>
       </div>
 
-      {/* Full-Bleed Endless Auto-Scrolling Horizontal Reel */}
+      {/* Full-Bleed Endless Auto-Scrolling 3-Up Horizontal Strip */}
       <div
         ref={viewportRef}
         onMouseEnter={() => {
@@ -802,31 +708,23 @@ export function VibeSection() {
       >
         <div
           ref={trackRef}
-          className="flex w-max items-stretch py-3 will-change-transform"
+          className="flex w-max items-stretch will-change-transform"
         >
           {LOOP_COPIES.map((copyIdx) => (
             <div
               key={copyIdx}
               ref={copyIdx === 0 ? firstSetRef : undefined}
               aria-hidden={copyIdx > 0 ? true : undefined}
-              className="flex shrink-0 items-stretch gap-4 md:gap-5 pr-4 md:pr-5"
+              className="flex shrink-0 items-stretch gap-0"
             >
               {vibes.map((vibe, idx) => {
-                const isActive = idx === activeIndex;
                 const title = t(`items.${vibe.id}.title`);
-                const mood = t(`items.${vibe.id}.moodBadge`);
-                const pace = t(`items.${vibe.id}.pace`);
-                const story = t(`items.${vibe.id}.story`);
-                const highlights = t(`items.${vibe.id}.highlights`);
-                const routeText =
-                  vibe.countMode === "curated"
-                    ? t("journeysReady", { count: vibe.routeCount })
-                    : t("customReady");
+                const label = t(`items.${vibe.id}.shortLabel`);
 
                 return (
                   <div
                     key={`${copyIdx}-${vibe.id}`}
-                    className="shrink-0 w-[78vw] max-w-[320px] sm:w-[324px] lg:w-[352px] xl:w-[372px]"
+                    className="shrink-0 w-[84vw] max-w-[380px] sm:w-[50vw] sm:max-w-none lg:w-[calc(100vw/3)]"
                   >
                     <Link
                       href={vibe.href}
@@ -837,20 +735,16 @@ export function VibeSection() {
                           e.preventDefault();
                         }
                       }}
-                      className={`group relative flex flex-col justify-between overflow-hidden rounded-[26px] bg-[#0D261C] aspect-[4/5] w-full p-5 sm:p-6 border transition-[border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-2 ${
-                        isActive
-                          ? "border-[#D4A017]/70 shadow-[0_22px_50px_rgba(13,38,28,0.22)] hover:-translate-y-1.5"
-                          : "border-[#0D261C]/12 shadow-[0_12px_30px_rgba(13,38,28,0.12)] hover:border-[#D4A017]/60 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_rgba(13,38,28,0.22)]"
-                      }`}
+                      className="group relative flex flex-col justify-end overflow-hidden rounded-none bg-[#093C2F] aspect-[4/4.3] sm:aspect-square lg:aspect-[1/0.92] lg:max-h-[72vh] w-full p-6 sm:p-7 lg:p-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C79940]"
                     >
-                      {/* Full-Bleed Photography Backdrop */}
-                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#0D261C]">
+                      {/* Full-Bleed Bright Photography Backdrop */}
+                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#093C2F]">
                         <Image
                           src={vibe.img}
                           alt={copyIdx === 0 ? vibe.alt : ""}
                           fill
-                          priority={copyIdx === 0 && idx < 2}
-                          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 340px, 380px"
+                          priority={copyIdx === 0 && idx < 3}
+                          sizes="(max-width: 639px) 84vw, (max-width: 1023px) 50vw, 34vw"
                           className={`object-cover ${vibe.imgClass ?? "object-center"} ${
                             vibe.baseScaleClass ?? "scale-100"
                           } ${
@@ -858,60 +752,29 @@ export function VibeSection() {
                           } transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
                         />
 
-                        {/* Deep Evergreen Editorial Scrim */}
+                        {/* Subtle Bottom Scrim for Crisp White Caption Legibility */}
                         <div
                           aria-hidden="true"
                           className="absolute inset-0"
                           style={{
                             background:
-                              "linear-gradient(180deg, rgba(13, 38, 28, 0.46) 0%, rgba(13, 38, 28, 0.12) 34%, rgba(13, 38, 28, 0.62) 64%, rgba(13, 38, 28, 0.96) 100%)",
+                              "linear-gradient(180deg, rgba(9, 24, 18, 0) 46%, rgba(9, 24, 18, 0.28) 72%, rgba(9, 24, 18, 0.78) 100%)",
                           }}
                         />
                       </div>
 
-                      {/* Top Row: Index + Mood Badge */}
-                      <div className="relative z-10 flex items-center justify-between gap-2.5">
-                        <span className="inline-flex items-center justify-center font-display text-[11px] font-bold tracking-widest text-[#F7F1E5] tabular-nums px-2.5 py-1 rounded-full bg-[#0D261C]/70 backdrop-blur-md border border-[#EFE6D5]/20">
-                          {vibe.num}
-                        </span>
-
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D261C]/70 backdrop-blur-md border border-[#EFE6D5]/20 text-[11px] font-medium text-[#F7F1E5] max-w-[72%]">
+                      {/* Minimal Bottom-Left Caption Only */}
+                      <div className="relative z-10 flex flex-col gap-1.5">
+                        <h3 className="font-display text-2xl sm:text-[26px] lg:text-[28px] xl:text-[32px] font-bold tracking-tight text-[#FDFEFD] leading-[1.12] drop-shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+                          {title}
+                        </h3>
+                        <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#FDFEFD]/95">
                           <span
-                            className="w-1.5 h-1.5 rounded-full bg-[#E09F3E] shrink-0"
+                            className="w-2 h-2 rounded-full bg-[#C79940] shrink-0"
                             aria-hidden="true"
                           />
-                          <span className="truncate">{mood}</span>
+                          <span>{label}</span>
                         </span>
-                      </div>
-
-                      {/* Bottom Editorial Content */}
-                      <div className="relative z-10 flex flex-col gap-3">
-                        <div>
-                          <span className="block text-[11px] font-semibold tracking-[0.12em] text-[#E09F3E] mb-1">
-                            {pace}
-                          </span>
-                          <h3 className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#F7F1E5] leading-[1.1]">
-                            {title}
-                          </h3>
-                          <p className="mt-2 text-xs sm:text-[13px] text-[#EFE6D5]/90 leading-relaxed line-clamp-2 text-pretty">
-                            {story}
-                          </p>
-                          <p className="mt-2 text-[11px] font-medium text-[#C8D3CD] truncate">
-                            {highlights}
-                          </p>
-                        </div>
-
-                        <div className="pt-3 border-t border-[#EFE6D5]/18 flex items-center justify-between gap-3">
-                          <span className="text-[11px] font-medium text-[#C8D3CD] truncate">
-                            {routeText}
-                          </span>
-                          <span className="inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-[#D4A017] group-hover:bg-[#E09F3E] text-[#0D261C] text-xs font-bold transition-colors shrink-0 shadow-md">
-                            <span>{t("exploreVibe")}</span>
-                            <span className="w-6 h-6 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center">
-                              <ArrowRightIcon className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" />
-                            </span>
-                          </span>
-                        </div>
                       </div>
                     </Link>
                   </div>
@@ -921,20 +784,20 @@ export function VibeSection() {
           ))}
         </div>
 
-        {/* Soft Edge Fade Masks */}
+        {/* Soft Edge Fade Masks (mobile/tablet only so desktop 3-up strip stays crisp edge-to-edge) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-5 sm:w-14 lg:w-24 bg-gradient-to-r from-[#FDFEFD] via-[#FDFEFD]/65 to-transparent z-10"
+          className="pointer-events-none lg:hidden absolute inset-y-0 left-0 w-4 sm:w-8 bg-gradient-to-r from-[#FDFEFD] via-[#FDFEFD]/50 to-transparent z-10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-5 sm:w-14 lg:w-24 bg-gradient-to-l from-[#FDFEFD] via-[#FDFEFD]/65 to-transparent z-10"
+          className="pointer-events-none lg:hidden absolute inset-y-0 right-0 w-4 sm:w-8 bg-gradient-to-l from-[#FDFEFD] via-[#FDFEFD]/50 to-transparent z-10"
         />
       </div>
 
-      {/* Bottom Controls (aligned to page container) */}
+      {/* Subtle Bottom Controls (aligned to page container) */}
       <div className="w-full max-w-[1280px] mx-auto px-4 md:px-6">
-        <div className="mt-4 flex items-center justify-between gap-4">
+        <div className="mt-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 flex-1 min-w-0">
             <div className="flex items-center gap-1.5" role="group" aria-label={t("swipeHint")}>
               {vibes.map((vibe, idx) => {
@@ -946,34 +809,30 @@ export function VibeSection() {
                     onClick={() => jumpToVibe(idx)}
                     aria-label={`${vibe.num} ${t(`items.${vibe.id}.title`)}`}
                     aria-current={isSelected ? "true" : undefined}
-                    className={`h-2 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
                       isSelected
-                        ? "w-9 bg-[#0D261C]"
-                        : "w-2 bg-[#D4C4A8]/80 hover:bg-[#A0762A]"
+                        ? "w-8 bg-[#093C2F]"
+                        : "w-1.5 bg-[#A0762A]/35 hover:bg-[#A0762A]"
                     }`}
                   />
                 );
               })}
             </div>
-
-            <span className="hidden sm:inline-block text-xs font-medium text-[#465C50] ml-2">
-              {t("swipeHint")}
-            </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs font-semibold text-[#0D261C] tabular-nums mr-1">
+            <span className="text-xs font-medium text-[#093C2F]/70 tabular-nums mr-1">
               {t("cardCounter", { current: formattedCurrent, total: formattedTotal })}
             </span>
 
-            {/* Mobile Thumb Controls */}
-            <div className="inline-flex sm:hidden items-center gap-1.5">
+            <div className="inline-flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleAutoPlay}
                 aria-pressed={!isAutoPlaying}
                 aria-label={isAutoPlaying ? t("autoplayPause") : t("autoplayPlay")}
-                className="w-9 h-9 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] text-[#0D261C] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                title={isAutoPlaying ? t("autoplayPause") : t("autoplayPlay")}
+                className="w-8 h-8 rounded-full border border-[#093C2F]/20 hover:border-[#093C2F] text-[#093C2F] flex items-center justify-center transition-colors cursor-pointer"
               >
                 {isAutoPlaying ? (
                   <PauseIcon className="w-3 h-3" />
@@ -985,17 +844,17 @@ export function VibeSection() {
                 type="button"
                 onClick={() => stepByCard(-1)}
                 aria-label={t("prevPhoto")}
-                className="w-9 h-9 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] text-[#0D261C] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="w-8 h-8 rounded-full border border-[#093C2F]/20 hover:border-[#093C2F] hover:bg-[#093C2F] hover:text-[#FDFEFD] text-[#093C2F] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronLeftIcon className="w-4 h-4" />
+                <ChevronLeftIcon className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => stepByCard(1)}
                 aria-label={t("nextPhoto")}
-                className="w-9 h-9 rounded-full bg-[#0D261C] text-[#E09F3E] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="w-8 h-8 rounded-full border border-[#093C2F]/20 hover:border-[#093C2F] hover:bg-[#093C2F] hover:text-[#FDFEFD] text-[#093C2F] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronRightIcon className="w-4 h-4" />
+                <ChevronRightIcon className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

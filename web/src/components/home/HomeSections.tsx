@@ -6,15 +6,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
-import { RENTAL_INVENTORY } from "@/data/rentals";
+import { useCatalog } from "@/context/CatalogContext";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import {
   ArrowRightIcon,
   CheckIcon,
-  ScooterIcon,
   StarIcon,
   TelegramIcon,
-  TukTukIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
 
@@ -26,6 +24,9 @@ const REVIEW_KEYS = [
 
 const TOPIC_KEYS = ["tour", "rental", "transfer", "custom"] as const;
 type TopicKey = (typeof TOPIC_KEYS)[number];
+
+const TUKTUK_IMG = "/imgs/Gemini_Generated_Image_9dc4cf1dccfb0943.jpeg";
+const SCOOTER_IMG = "/imgs/Gemini_Generated_Image_5417cb42899f279d.jpeg";
 
 function PinIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -86,18 +87,20 @@ export function HomeSections() {
   const tReviews = useTranslations("reviews");
   const tContact = useTranslations("contactSection");
   const { formatPrice, openConversionModal, currency } = useAppState();
+  const { rentalInventory } = useCatalog();
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactName, setContactName] = useState("");
   const [contactReply, setContactReply] = useState("");
   const [contactTopic, setContactTopic] = useState<TopicKey>("tour");
   const [contactMessage, setContactMessage] = useState("");
+  const [activeRentalType, setActiveRentalType] = useState<"tuktuk" | "scooter">("tuktuk");
 
   const isRussian = locale === "ru";
 
   const spotlightRentals = [
-    RENTAL_INVENTORY.find((v) => v.id === "honda-dio") ?? RENTAL_INVENTORY[0],
-    RENTAL_INVENTORY.find((v) => v.id === "bajaj-re-tuk") ?? RENTAL_INVENTORY[1],
-  ];
+    rentalInventory.find((v) => v.id === "bajaj-re-tuk") ?? rentalInventory[1],
+    rentalInventory.find((v) => v.id === "honda-dio") ?? rentalInventory[0],
+  ].filter(Boolean);
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,26 +123,19 @@ export function HomeSections() {
   return (
     <>
       {/* ================================================================= */}
-      {/* 4. RENT A RIDE — SELF-DRIVE SCOOTERS & TUK-TUKS                   */}
+      {/* 4. RENT A RIDE - SELF-DRIVE SCOOTERS & TUK-TUKS                   */}
       {/* ================================================================= */}
       <section
         aria-labelledby="rent-a-ride-heading"
         className="w-full max-w-[1280px] mx-auto px-4 md:px-6 pt-4 pb-14 md:pb-20"
       >
         <div className="relative overflow-hidden rounded-[28px] bg-[#0D261C] text-[#F7F1E5] border border-[#EFE6D5]/12 shadow-[0_24px_60px_rgba(13,38,28,0.20)] grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Copy & CTAs */}
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-between gap-6">
+          {/* Left Copy & Primary Action (Distilled to Essentials) */}
+          <div className="lg:col-span-5 p-7 sm:p-9 lg:p-11 flex flex-col justify-between gap-8">
             <div className="flex flex-col items-start gap-4">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#D4A017] text-[#0D261C] text-[11px] font-bold uppercase tracking-[0.16em]">
-                  <ScooterIcon className="w-3.5 h-3.5" />
-                  <span>{tRentals("badge")}</span>
-                </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#15382A] border border-[#EFE6D5]/15 text-[11px] font-medium text-[#C8D3CD]">
-                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
-                  <span>{tRentals("readyBadge")}</span>
-                </span>
-              </div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E09F3E]">
+                {tRentals("badge")}
+              </span>
 
               <h2
                 id="rent-a-ride-heading"
@@ -149,24 +145,17 @@ export function HomeSections() {
                 <span className="text-[#E09F3E]">{tRentals("headingAccent")}</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#C8D3CD] max-w-xl leading-relaxed text-pretty">
-                {tRentals("description")}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                {(["helmets", "insurance", "permit", "hubs"] as const).map((perkKey) => (
-                  <span
-                    key={perkKey}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F7F1E5]/[0.07] border border-[#EFE6D5]/12 text-xs font-medium text-[#EFE6D5]"
-                  >
-                    <CheckIcon className="w-3.5 h-3.5 text-[#E09F3E]" />
+              <ul className="flex flex-col gap-2 pt-1 text-sm text-[#C8D3CD]">
+                {(["helmets", "insurance", "hubs"] as const).map((perkKey) => (
+                  <li key={perkKey} className="inline-flex items-center gap-2.5">
+                    <CheckIcon className="w-3.5 h-3.5 text-[#E09F3E] shrink-0" />
                     <span>{tRentals(`perks.${perkKey}`)}</span>
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <Link
                 href="/rentals"
                 className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#D4A017] hover:bg-[#E09F3E] text-[#0D261C] text-xs sm:text-sm font-bold shadow-lg transition-colors whitespace-nowrap"
@@ -179,74 +168,89 @@ export function HomeSections() {
 
               <Link
                 href="/fleet?vehicle=scooter"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#15382A] hover:bg-[#1D4837] border border-[#EFE6D5]/20 text-[#F7F1E5] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                className="text-xs sm:text-sm font-semibold text-[#EFE6D5]/80 hover:text-[#E09F3E] underline underline-offset-4 decoration-[#EFE6D5]/30 hover:decoration-[#E09F3E] transition-colors whitespace-nowrap"
               >
-                <span>{tRentals("inspectFleet")}</span>
+                {tRentals("inspectFleet")}
               </Link>
             </div>
           </div>
 
-          {/* Right Atmospheric Visual + Live Fleet Rate Cards */}
-          <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full overflow-hidden border-t lg:border-t-0 lg:border-l border-[#EFE6D5]/12">
+          {/* Right Full-Bleed Vehicle Showcase + Compact Rate Selector */}
+          <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden border-t lg:border-t-0 lg:border-l border-[#EFE6D5]/12 bg-[#0D261C]">
             <Image
-              src="/imgs/sebastian-latorre-VqPOeYqzK-M-unsplash.jpg"
-              alt="Palm-lined coastal headland road in Mirissa ideal for scooter and tuk-tuk rides"
+              src={TUKTUK_IMG}
+              alt="Travelers smiling inside a red Bajaj RE tuk-tuk cruising along a palm-lined Sri Lankan coastal road"
               fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className={`object-cover object-center transition-all duration-700 ease-out ${
+                activeRentalType === "tuktuk"
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-105"
+              }`}
+            />
+            <Image
+              src={SCOOTER_IMG}
+              alt="Group of travelers riding Honda Dio scooters along a sunny Sri Lankan beach road"
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className={`object-cover object-center transition-all duration-700 ease-out ${
+                activeRentalType === "scooter"
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-105"
+              }`}
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(13, 38, 28, 0.45) 0%, rgba(13, 38, 28, 0.72) 55%, rgba(13, 38, 28, 0.96) 100%)",
+                  "linear-gradient(180deg, rgba(13, 38, 28, 0.04) 0%, rgba(13, 38, 28, 0.14) 55%, rgba(13, 38, 28, 0.84) 100%)",
               }}
             />
 
-            <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D261C]/75 backdrop-blur-md border border-[#EFE6D5]/20 text-[11px] font-semibold uppercase tracking-wider text-[#E09F3E]">
-                  {tRentals("liveRates")}
-                </span>
-                <span className="text-[11px] font-medium text-[#EFE6D5]/85">
-                  {tRentals("instantHold")}
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3">
+            <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-end">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {spotlightRentals.map((vehicle) => {
                   const isScooter = vehicle.type === "scooter";
+                  const cardType: "tuktuk" | "scooter" = isScooter ? "scooter" : "tuktuk";
+                  const isActive = activeRentalType === cardType;
+                  const thumbSrc = isScooter ? SCOOTER_IMG : TUKTUK_IMG;
+                  const thumbAlt = isScooter
+                    ? "Travelers riding Honda Dio scooters on the Sri Lankan coast"
+                    : "Red Bajaj RE tuk-tuk driving along a palm-lined coastal road";
+
                   return (
                     <Link
                       key={vehicle.id}
                       href={`/rentals?type=${vehicle.type}`}
-                      className="group rounded-2xl bg-[#0D261C]/85 hover:bg-[#15382A]/95 backdrop-blur-md border border-[#EFE6D5]/18 hover:border-[#D4A017]/70 p-4 flex items-center justify-between gap-3 transition-all duration-300"
+                      onMouseEnter={() => setActiveRentalType(cardType)}
+                      onFocus={() => setActiveRentalType(cardType)}
+                      className={`group rounded-2xl backdrop-blur-md border p-3 flex items-center gap-3 transition-all duration-300 ${
+                        isActive
+                          ? "bg-[#FDFEFD] border-[#C79940] shadow-[0_12px_28px_rgba(9,60,47,0.22)]"
+                          : "bg-[#FDFEFD]/90 hover:bg-[#FDFEFD] border-white/80 hover:border-[#C79940]/80 shadow-md"
+                      }`}
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-11 h-11 rounded-xl bg-[#15382A] border border-[#EFE6D5]/15 text-[#E09F3E] flex items-center justify-center shrink-0">
-                          {isScooter ? (
-                            <ScooterIcon className="w-5 h-5" />
-                          ) : (
-                            <TukTukIcon className="w-5 h-5" />
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <span className="block font-display text-sm sm:text-base font-bold text-[#F7F1E5] truncate">
-                            {vehicle.name}
-                          </span>
-                          <span className="block text-[11px] text-[#C8D3CD] truncate mt-0.5">
-                            {vehicle.specs.join(" · ")}
-                          </span>
-                        </div>
+                      <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-[#093C2F]/10 shrink-0 bg-[#FFFDFC]">
+                        <Image
+                          src={thumbSrc}
+                          alt={thumbAlt}
+                          fill
+                          sizes="48px"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
+                        />
                       </div>
-
-                      <div className="text-right shrink-0">
-                        <span className="block font-display text-sm sm:text-base font-extrabold text-[#E09F3E] tabular-nums whitespace-nowrap">
-                          {formatPrice(vehicle.dailyRateLkr)}
+                      <div className="min-w-0 flex-1">
+                        <span className="block font-display text-sm font-bold text-[#093C2F] truncate">
+                          {vehicle.name}
                         </span>
-                        <span className="block text-[10px] uppercase tracking-wider text-[#C8D3CD]">
-                          {tRentals("perDay")}
+                        <span className="mt-0.5 inline-flex items-baseline gap-1 text-xs">
+                          <span className="font-display font-extrabold text-[#A0762A] tabular-nums whitespace-nowrap">
+                            {formatPrice(vehicle.dailyRateLkr)}
+                          </span>
+                          <span className="text-[11px] text-[#093C2F]/60 whitespace-nowrap">
+                            / {tRentals("perDay")}
+                          </span>
                         </span>
                       </div>
                     </Link>
@@ -259,12 +263,12 @@ export function HomeSections() {
       </section>
 
       {/* ================================================================= */}
-      {/* 5. HOW IT WORKS — INTERACTIVE ANIMATED LIVE FLOW PREVIEW          */}
+      {/* 5. HOW IT WORKS - INTERACTIVE ANIMATED LIVE FLOW PREVIEW          */}
       {/* ================================================================= */}
       <HowItWorksSection />
 
       {/* ================================================================= */}
-      {/* 6. TRAVELER REVIEWS — VERIFIED GUEST STORIES                      */}
+      {/* 6. TRAVELER REVIEWS - VERIFIED GUEST STORIES                      */}
       {/* ================================================================= */}
       <section
         aria-labelledby="traveler-reviews-heading"
@@ -391,7 +395,7 @@ export function HomeSections() {
       </section>
 
       {/* ================================================================= */}
-      {/* 7. CONTACT US — SPLIT EDITORIAL COLOMBO DESK & INQUIRY FORM       */}
+      {/* 7. CONTACT US - SPLIT EDITORIAL COLOMBO DESK & INQUIRY FORM       */}
       {/* ================================================================= */}
       <section
         id="contact"

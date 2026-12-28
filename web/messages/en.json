@@ -1,22 +1,22 @@
 {
   "metadata": {
-    "title": "TrueWay Lanka — Private Sri Lanka Tours, Chauffeurs & Rentals",
+    "title": "TrueWay Lanka - Private Sri Lanka Tours, Chauffeurs & Rentals",
     "description": "Handcrafted private Sri Lanka tours with licensed chauffeur-guides, transparent USD/EUR/LKR quotes, and self-drive scooter & tuk-tuk rentals.",
     "contactTitle": "Contact Us | TrueWay Lanka",
     "contactDescription": "Reach our Colombo travel desk 24/7 via WhatsApp or email for bespoke Sri Lanka itineraries, chauffeur-driven tours, and vehicle rentals.",
     "mapTitle": "Interactive Sri Lanka Map & Special Packages | TrueWay Lanka",
-    "mapDescription": "Explore 12 pinned Sri Lanka destinations on our interactive satellite & topographic map—discover special tour packages, preview multi-stop routes, and customize your private journey.",
+    "mapDescription": "Explore 12 pinned Sri Lanka destinations on our interactive satellite & topographic map - discover special tour packages, preview multi-stop routes, and customize your private journey.",
     "packagesTitle": "Private Sri Lanka Tour Packages | TrueWay Lanka",
     "packagesDescription": "Browse curated private Sri Lanka tour itineraries with licensed chauffeurs, flexible boutique or BYO hotels, transparent USD/EUR/LKR pricing, and one-click route customization.",
     "builderTitle": "Build Your Custom Sri Lanka Trip | TrueWay Lanka",
-    "builderDescription": "Design your private Sri Lanka itinerary—pick stops, dates, vehicle class, boutique or bring-your-own hotels, see live USD/EUR/LKR totals, and share your plan with friends.",
-    "sharedTripTitle": "{tripName} | Shared Sri Lanka Trip — TrueWay Lanka",
+    "builderDescription": "Design your private Sri Lanka itinerary - pick stops, dates, vehicle class, boutique or bring-your-own hotels, see live USD/EUR/LKR totals, and share your plan with friends.",
+    "sharedTripTitle": "{tripName} | Shared Sri Lanka Trip - TrueWay Lanka",
     "sharedTripDescription": "{route} · {nights} nights · {vehicle} · Est. {total} ({perPerson}/person). Review or customize this shared private Sri Lanka itinerary.",
     "fleetTitle": "Interactive 3D Fleet Showcase | TrueWay Lanka",
     "fleetDescription": "Inspect TrueWay Lanka's private sedans, Toyota KDH high-roof vans in interactive 3D, 25-seat Rosa coaches, scooters, and tuk-tuks with transparent daily rates.",
     "rentalsTitle": "Self-Drive Scooter & Tuk-Tuk Rentals | TrueWay Lanka",
     "rentalsDescription": "Check live date and hub availability for Honda Dio, NMAX, PCX scooters and Bajaj RE tuk-tuks across Colombo, Galle, Mirissa, Ella, and Kandy with zero upfront card payment.",
-    "adventureTitle": "Sri Lanka Adventure Tours — White-Water Rafting & Hiking | TrueWay Lanka",
+    "adventureTitle": "Sri Lanka Adventure Tours - White-Water Rafting & Hiking | TrueWay Lanka",
     "adventureDescription": "Private Kitulgala white-water rafting, highland waterfall treks, rainforest canyoning, and Knuckles ridge hikes with certified local guides and door-to-door A/C transfers."
   },
   "nav": {
@@ -106,7 +106,7 @@
   "vibes": {
     "eyebrow": "Travel by Feeling",
     "heading": "Start with a Vibe",
-    "subtitle": "From barefoot bays and misty tea ridges to waterfall hikes and Kitulgala rapids—pick the rhythm you're craving and we'll shape the route around it.",
+    "subtitle": "From barefoot bays and misty tea ridges to waterfall hikes and Kitulgala rapids - pick the rhythm you're craving and we'll shape the route around it.",
     "exploreAll": "Explore All Routes",
     "momentsClickHint": "{count} moments · Click to preview",
     "journeysReady": "{count, plural, one {# curated journey} other {# curated journeys}}",
@@ -262,7 +262,7 @@
   "rentals": {
     "badge": "Self-Drive Rentals",
     "readyBadge": "12 Scooters & 8 Tuk-Tuks Ready",
-    "headingLead": "Rent a Ride —",
+    "headingLead": "Rent a Ride:",
     "headingAccent": "Scooters & Tuk-Tuks",
     "description": "Skip the street haggling. Check live date availability for well-maintained Honda Dio scooters and Bajaj RE tuk-tuks with two clean helmets, local insurance, and island-wide pickup across Colombo, Galle, Mirissa, Ella, and Kandy.",
     "perks": {
@@ -281,7 +281,7 @@
     "eyebrow": "Seamless Booking Flow",
     "headingLead": "How Your Journey",
     "headingAccent": "Comes Together",
-    "subtitle": "Watch how a trip goes from idea to confirmed private chauffeur in three effortless steps—with transparent pricing and zero upfront forms.",
+    "subtitle": "Watch how a trip goes from idea to confirmed private chauffeur in three effortless steps - with transparent pricing and zero upfront forms.",
     "tryBuilder": "Try the Trip Builder",
     "stepCounter": "Step {num} / 03",
     "startStep": "Start Step 01 Now",
@@ -299,8 +299,8 @@
         "stage": "Direct Colombo Desk",
         "pill": "Replies in ~15 mins",
         "title": "Send via WhatsApp",
-        "desc": "No rigid credit card forms—send your tailored route or rental dates straight to a real local coordinator.",
-        "footerNote": "One tap sends your full summary—zero form fatigue."
+        "desc": "No rigid credit card forms - send your tailored route or rental dates straight to a real local coordinator.",
+        "footerNote": "One tap sends your full summary - zero form fatigue."
       },
       "s3": {
         "short": "Confirmed",
@@ -325,7 +325,7 @@
       "youTag": "You · Pre-filled from Trip Builder",
       "youMsg": "Ayubowan! I'd like the 4-Day Misty Ella route with a KDH Van (est. {price}) for Dec 20–24.",
       "agentTag": "TrueWay Specialist · Colombo",
-      "agentMsg": "Ayubowan! Our KDH Van & chauffeur Chaminda are open for Dec 20–24. We'll hold your dates now—no credit card needed upfront.",
+      "agentMsg": "Ayubowan! Our KDH Van & chauffeur Chaminda are open for Dec 20–24. We'll hold your dates now - no credit card needed upfront.",
       "confirmedTag": "Booking Confirmed",
       "passTitle": "Misty Ella & Highlands",
       "pickupLabel": "Meet & Greet Pickup",
@@ -380,7 +380,7 @@
     "chatWhatsApp": "Chat Directly on WhatsApp",
     "chatTelegram": "Chat Directly on Telegram",
     "formTitle": "Send a Quick Note",
-    "formSubtitle": "Share your rough dates or travel style—we'll reply with tailored options.",
+    "formSubtitle": "Share your rough dates or travel style - we'll reply with tailored options.",
     "topicLabel": "What can we help with?",
     "topics": {
       "tour": "Private Tour",
@@ -401,7 +401,7 @@
     "modalMessage": "[EN] Ayubowan TrueWay Lanka! I have a question regarding {topic} in Sri Lanka."
   },
   "footer": {
-    "eyebrow": "Ayubowan — Welcome",
+    "eyebrow": "Ayubowan - Welcome",
     "headline1": "Let's plan",
     "headline2": "something",
     "headline3": "unforgettable.",
@@ -825,7 +825,7 @@
       "colombo": {
         "name": "Colombo",
         "tagline": "Arrival & Coastal Hub",
-        "description": "Vibrant capital gateway linking Bandaranaike Airport to every corner of the island—colonial heritage, Galle Face sunsets, and modern dining.",
+        "description": "Vibrant capital gateway linking Bandaranaike Airport to every corner of the island - colonial heritage, Galle Face sunsets, and modern dining.",
         "h1": "VIP Airport Meet & Greet",
         "h2": "Galle Face Green Sunset",
         "h3": "Gangaramaya Temple",
@@ -944,7 +944,7 @@
       "p3Title": "Transparent door-to-door quotes",
       "p3Desc": "Live pricing in USD, EUR, or LKR covering chauffeur, fuel, tolls, and driver accommodation.",
       "p4Title": "Direct human confirmation",
-      "p4Desc": "No rigid checkout forms or card holds upfront—confirm dates directly with our local Colombo team."
+      "p4Desc": "No rigid checkout forms or card holds upfront - confirm dates directly with our local Colombo team."
     },
     "faq": {
       "eyebrow": "Good to Know",
@@ -954,7 +954,7 @@
       "q2": "Can I book my own hotels and only hire the vehicle and driver?",
       "a2": "Yes. Choose Bring Your Own Stay inside the Custom Trip Builder and pay strictly for private transport, chauffeur-guide, and any optional safaris or activities.",
       "q3": "Do I need to pay online right now to reserve dates?",
-      "a3": "No. Send your itinerary via WhatsApp or Telegram to our Colombo desk—we check live chauffeur and vehicle availability and confirm everything with you before any deposit is discussed.",
+      "a3": "No. Send your itinerary via WhatsApp or Telegram to our Colombo desk - we check live chauffeur and vehicle availability and confirm everything with you before any deposit is discussed.",
       "q4": "Can airport pickup and drop-off be included?",
       "a4": "Every package can begin directly at Bandaranaike International Airport (BIA) arrivals or any hotel in Colombo and Negombo, adjusted to your flight times."
     },
@@ -980,7 +980,7 @@
     "eyebrow": "Interactive Private Trip Configurator",
     "headingLead": "Build Your Custom",
     "headingAccent": "Sri Lanka Trip",
-    "subtitle": "Pick your stops, dates, private vehicle, and hotel preference—see transparent live pricing and share your itinerary link with friends before confirming.",
+    "subtitle": "Pick your stops, dates, private vehicle, and hotel preference - see transparent live pricing and share your itinerary link with friends before confirming.",
     "browsePackages": "Browse Curated Packages",
     "openMap": "Open Island Map",
     "prefillFromPackage": "Loaded from package: {title}",
@@ -998,7 +998,7 @@
       "badge": "Shared Itinerary",
       "sharedBy": "{name} shared a custom Sri Lanka trip with you",
       "sharedAnon": "A friend shared a custom Sri Lanka trip with you",
-      "editedNotice": "You have customized this shared trip—send your updated version back to the group.",
+      "editedNotice": "You have customized this shared trip - send your updated version back to the group.",
       "reviewHint": "Review every stop, vehicle, and per-person split below. Feel free to tweak anything and share an updated link back.",
       "shareUpdated": "Share Updated Trip",
       "shareAgain": "Share Link",
@@ -1022,7 +1022,7 @@
     },
     "step2": {
       "title": "Dates & Travelers",
-      "subtitle": "Set your travel window and group size—vehicle capacity and per-person splits update automatically.",
+      "subtitle": "Set your travel window and group size - vehicle capacity and per-person splits update automatically.",
       "startDate": "Start date",
       "endDate": "End date",
       "quickNights": "Quick length",
@@ -1079,7 +1079,7 @@
       "addons": "Experiences & Add-ons",
       "estimatedTotal": "Estimated Total",
       "perPerson": "≈ {price} / person ({count} travelers)",
-      "disclaimer": "Transparent baseline estimate—final quote confirmed directly with our Colombo desk with zero upfront card charge.",
+      "disclaimer": "Transparent baseline estimate - final quote confirmed directly with our Colombo desk with zero upfront card charge.",
       "confirmWhatsApp": "Confirm via WhatsApp",
       "confirmTelegram": "Confirm via Telegram",
       "shareWithFriends": "Share with Friends",
@@ -1093,7 +1093,7 @@
     "shareModal": {
       "eyebrow": "Collaborate Before Confirming",
       "title": "Share Your Custom Trip",
-      "subtitle": "Send a live link so friends or family can inspect the route, check the per-person split, and suggest tweaks—no sign-up needed.",
+      "subtitle": "Send a live link so friends or family can inspect the route, check the per-person split, and suggest tweaks - no sign-up needed.",
       "tripNameLabel": "Trip name (optional)",
       "tripNamePlaceholder": "e.g. Dec 2026 Sri Lanka Loop",
       "senderNameLabel": "Your name (optional)",
@@ -1178,9 +1178,9 @@
   },
   "rentalsPage": {
     "eyebrow": "Self-Drive Island Rentals",
-    "headingLead": "Rent a Ride —",
+    "headingLead": "Rent a Ride:",
     "headingAccent": "Scooters & Tuk-Tuks",
-    "subtitle": "Check live date and hub availability across Colombo, Galle, Mirissa, Ella, and Kandy—every ride includes clean helmets, insurance, permit assistance, and zero street haggling.",
+    "subtitle": "Check live date and hub availability across Colombo, Galle, Mirissa, Ella, and Kandy - every ride includes clean helmets, insurance, permit assistance, and zero street haggling.",
     "inspectFleet": "Inspect in 3D Fleet",
     "heroStats": {
       "hubsValue": "5 Hubs",
@@ -1270,7 +1270,7 @@
     "eyebrow": "Active Sri Lanka · Private Expeditions",
     "headingLead": "Rivers, ridges &",
     "headingAccent": "raw island trails",
-    "subtitle": "Grade II–III Kelani River rapids in Kitulgala, mist-wrapped highland waterfall treks, and UNESCO ridge climbs—each paired with certified local guides and a private A/C vehicle waiting at the trail finish.",
+    "subtitle": "Grade II–III Kelani River rapids in Kitulgala, mist-wrapped highland waterfall treks, and UNESCO ridge climbs - each paired with certified local guides and a private A/C vehicle waiting at the trail finish.",
     "primaryCta": "Explore Expeditions",
     "secondaryCta": "Build Adventure Route",
     "heroCard": {
@@ -1315,7 +1315,7 @@
     "planner": {
       "eyebrow": "Custom Adventure Day",
       "heading": "Selected expeditions ({count})",
-      "subtitle": "Combine morning rapids with an afternoon canyon or mountain trek—your private chauffeur carries dry clothes and luggage between stops.",
+      "subtitle": "Combine morning rapids with an afternoon canyon or mountain trek - your private chauffeur carries dry clothes and luggage between stops.",
       "travelersLabel": "Travelers",
       "pickupLabel": "Private pickup hub",
       "estimatedTotal": "Estimated activities total",
@@ -1327,10 +1327,10 @@
     "dualSpotlight": {
       "eyebrow": "Two Signature Terrains",
       "heading": "From rainforest rapids to cloud-forest cascades",
-      "subtitle": "Sri Lanka compresses white-water gorges and misty 1,500-meter ridges into a two-hour scenic drive—making it effortless to experience both in a single trip.",
+      "subtitle": "Sri Lanka compresses white-water gorges and misty 1,500-meter ridges into a two-hour scenic drive - making it effortless to experience both in a single trip.",
       "waterTag": "01 · Kelani River Gorge",
       "waterTitle": "Kitulgala White-Water & Stream Canyoning",
-      "waterBody": "Fed by highland streams and timed hydro releases, Kitulgala delivers lively Grade II–III rapids framed by emerald rainforest—ideal for first-time paddlers and thrill-seekers alike.",
+      "waterBody": "Fed by highland streams and timed hydro releases, Kitulgala delivers lively Grade II–III rapids framed by emerald rainforest - ideal for first-time paddlers and thrill-seekers alike.",
       "waterPoint1": "International-grade helmets, buoyancy vests & self-bailing rafts",
       "waterPoint2": "Safety kayaker escort and riverside changing facilities",
       "waterPoint3": "Easy transit stop between Colombo, Kandy, and Nuwara Eliya",
@@ -1374,7 +1374,7 @@
       "q2": "What happens to our suitcases and cameras while we raft or hike?",
       "a2": "Everything stays locked safely inside your private TrueWay Lanka vehicle with your dedicated chauffeur waiting at the river lodge or trail exit. Waterproof dry bags are also provided for essentials.",
       "q3": "Can we fit Kitulgala rafting on our transfer day between Colombo and Kandy or Ella?",
-      "a3": "Yes—Kitulgala sits right along the scenic route connecting Colombo/BIA to Kandy, Nuwara Eliya, and Hatton. Most travelers raft in the morning, enjoy a riverside rice-and-curry lunch, and arrive in the Hill Country by late afternoon.",
+      "a3": "Yes - Kitulgala sits right along the scenic route connecting Colombo/BIA to Kandy, Nuwara Eliya, and Hatton. Most travelers raft in the morning, enjoy a riverside rice-and-curry lunch, and arrive in the Hill Country by late afternoon.",
       "q4": "What is the minimum age and fitness level for waterfall treks and canyoning?",
       "a4": "Our Highland Waterfall Trek welcomes ages 8+ at an unhurried pace, Kitulgala rafting starts at age 10+, canyoning at age 12+ (with walk-around paths for every jump), and the 14 km Knuckles Ridge Expedition suits active travelers aged 14+."
     },

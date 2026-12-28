@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useState } from "react";
 import type { CurrencyCode, LanguageCode } from "@/data/destinations";
 import { formatMoney } from "@/data/destinations";
 import { LOCALE_METADATA } from "@/i18n/routing";
+import { CatalogProvider, useCatalog } from "@/context/CatalogContext";
 
 export interface ConversionPayload {
   channel: "whatsapp" | "telegram" | "email";
@@ -28,13 +29,14 @@ interface AppStateContextValue {
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
 
-export function AppStateProvider({
+function AppStateInner({
   children,
   initialLocale = "en",
 }: {
   children: React.ReactNode;
   initialLocale?: LanguageCode;
 }) {
+  const { settings } = useCatalog();
   const [userCurrency, setUserCurrency] = useState<CurrencyCode | null>(null);
   const [lang, setLang] = useState<LanguageCode>(initialLocale);
   const [conversionModal, setConversionModal] = useState<ConversionPayload | null>(null);
@@ -63,7 +65,8 @@ export function AppStateProvider({
   const value: AppStateContextValue = {
     currency,
     setCurrency,
-    formatPrice: (amountLkr: number) => formatMoney(amountLkr, currency, activeLocale),
+    formatPrice: (amountLkr: number) =>
+      formatMoney(amountLkr, currency, activeLocale, settings.currencyRates),
     lang: activeLocale ?? lang,
     setLang,
     conversionModal,
@@ -74,6 +77,20 @@ export function AppStateProvider({
   };
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
+}
+
+export function AppStateProvider({
+  children,
+  initialLocale = "en",
+}: {
+  children: React.ReactNode;
+  initialLocale?: LanguageCode;
+}) {
+  return (
+    <CatalogProvider>
+      <AppStateInner initialLocale={initialLocale}>{children}</AppStateInner>
+    </CatalogProvider>
+  );
 }
 
 export function useAppState(): AppStateContextValue {

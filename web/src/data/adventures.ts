@@ -235,7 +235,7 @@ export const ADVENTURES: AdventureExperience[] = [
     hoverScaleClass: "group-hover:scale-[1.23]",
     builderPresetId: "misty-ella",
     summary:
-      "Hike 1.5 km into a clear mountain stream and descend back through polished granite chutes, emerald rock pools, and optional cliff confidence jumps—every drop has a walk-around line.",
+      "Hike 1.5 km into a clear mountain stream and descend back through polished granite chutes, emerald rock pools, and optional cliff confidence jumps - every drop has a walk-around line.",
     highlights: [
       "Seven emerald rainforest rock pools fed by crystal mountain springs",
       "Smooth natural stone slides and optional 3 m to 6 m confidence jumps",
@@ -304,7 +304,7 @@ export const ADVENTURES: AdventureExperience[] = [
     hoverScaleClass: "group-hover:scale-[1.09]",
     builderPresetId: "cultural-triangle",
     summary:
-      "A true full-day alpine-style ridge traverse through Sri Lanka's rugged Knuckles massif—crossing pygmy cloud forest, exposed granite plateaus, terraced mountain villages, and dramatic escarpment drops.",
+      "A true full-day alpine-style ridge traverse through Sri Lanka's rugged Knuckles massif - crossing pygmy cloud forest, exposed granite plateaus, terraced mountain villages, and dramatic escarpment drops.",
     highlights: [
       "UNESCO World Heritage wilderness with fewer crowds than Horton Plains",
       "Sweeping 1,500 m+ escarpment views and terraced village lunch stop",

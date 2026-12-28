@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "TrueWay Lanka — Sri Lanka Privatrundreisen mit Fahrer & Mietroller",
+    "title": "TrueWay Lanka - Sri Lanka Privatrundreisen mit Fahrer & Mietroller",
     "description": "Maßgeschneiderte Sri Lanka Rundreisen mit lizenziertem Chauffeur-Guide, transparenten EUR-Preisen sowie Roller- & Tuk-Tuk-Verleih.",
     "contactTitle": "Kontakt | TrueWay Lanka",
     "contactDescription": "Erreichen Sie unser lokales Team in Colombo rund um die Uhr per WhatsApp oder E-Mail für individuelle Sri Lanka Rundreisen.",
@@ -10,13 +10,13 @@
     "packagesDescription": "Entdecken Sie kuratierte Sri-Lanka-Privatrundreisen mit lizenziertem Chauffeur, flexiblen Hotels oder Eigenbuchung und transparenten EUR/USD/LKR-Preisen.",
     "builderTitle": "Individuelle Sri Lanka Reise planen | TrueWay Lanka",
     "builderDescription": "Stellen Sie Ihre private Sri-Lanka-Route zusammen: Stopps, Reisedaten, Fahrzeug, eigene oder kuratierte Hotels, Live-Preis in EUR/USD/LKR und Link zum Teilen mit Freunden.",
-    "sharedTripTitle": "{tripName} | Geteilte Sri-Lanka-Reise — TrueWay Lanka",
+    "sharedTripTitle": "{tripName} | Geteilte Sri-Lanka-Reise - TrueWay Lanka",
     "sharedTripDescription": "{route} · {nights} Nächte · {vehicle} · ca. {total} ({perPerson}/Person). Gemeinsam prüfen oder direkt anpassen.",
     "fleetTitle": "Interaktive 3D-Fahrzeugflotte | TrueWay Lanka",
     "fleetDescription": "Entdecken Sie unsere Privatlimousinen, Toyota KDH Vans in interaktivem 3D, 25-Sitzer Rosa Coach sowie Roller und Tuk-Tuks mit transparenten Tagespreisen.",
     "rentalsTitle": "Roller & Tuk-Tuk mieten in Sri Lanka | TrueWay Lanka",
-    "rentalsDescription": "Prüfen Sie Live-Verfügbarkeit für Honda Dio, NMAX, PCX Roller und Bajaj RE Tuk-Tuks in Colombo, Galle, Mirissa, Ella und Kandy — ohne Kreditkarte vorab.",
-    "adventureTitle": "Sri Lanka Abenteuer — Rafting in Kitulgala & Wandern | TrueWay Lanka",
+    "rentalsDescription": "Prüfen Sie Live-Verfügbarkeit für Honda Dio, NMAX, PCX Roller und Bajaj RE Tuk-Tuks in Colombo, Galle, Mirissa, Ella und Kandy - ohne Kreditkarte vorab.",
+    "adventureTitle": "Sri Lanka Abenteuer - Rafting in Kitulgala & Wandern | TrueWay Lanka",
     "adventureDescription": "Privates Wildwasser-Rafting in Kitulgala, Wasserfall-Wanderungen im Hochland, Regenwald-Canyoning und Knuckles-Touren mit zertifizierten Guides und Privattransfer."
   },
   "nav": {
@@ -106,7 +106,7 @@
   "vibes": {
     "eyebrow": "Nach Reisestil wählen",
     "heading": "Wählen Sie Ihr Reisegefühl",
-    "subtitle": "Von palmenumsäumten Buchten und Teehochland bis zu Wasserfall-Wanderungen und Wildwasser-Rafting — wählen Sie die Stimmung, wir planen den Rest.",
+    "subtitle": "Von palmenumsäumten Buchten und Teehochland bis zu Wasserfall-Wanderungen und Wildwasser-Rafting - wählen Sie die Stimmung, wir planen den Rest.",
     "exploreAll": "Alle Routen entdecken",
     "momentsClickHint": "{count} Eindrücke · Zum Öffnen klicken",
     "journeysReady": "{count, plural, one {# kuratierte Route} other {# kuratierte Routen}}",
@@ -262,7 +262,7 @@
   "rentals": {
     "badge": "Selbstfahrer-Verleih",
     "readyBadge": "12 Roller & 8 Tuk-Tuks verfügbar",
-    "headingLead": "Selbst fahren —",
+    "headingLead": "Selbst fahren:",
     "headingAccent": "Roller & Tuk-Tuks",
     "description": "Kein langes Verhandeln vor Ort. Prüfen Sie freie Termine für gepflegte Honda Dio Roller und Bajaj RE Tuk-Tuks inklusive 2 Helmen, lokaler Versicherung und Übergabe in Colombo, Galle, Mirissa, Ella und Kandy.",
     "perks": {
@@ -281,7 +281,7 @@
     "eyebrow": "Einfacher Ablauf",
     "headingLead": "So entsteht Ihre",
     "headingAccent": "Traumreise",
-    "subtitle": "Erleben Sie, wie Ihre private Sri-Lanka-Reise in drei einfachen Schritten entsteht — mit klaren Preisen und ohne Vorab-Kreditkarte.",
+    "subtitle": "Erleben Sie, wie Ihre private Sri-Lanka-Reise in drei einfachen Schritten entsteht - mit klaren Preisen und ohne Vorab-Kreditkarte.",
     "tryBuilder": "Reiseplaner starten",
     "stepCounter": "Schritt {num} / 03",
     "startStep": "Jetzt Schritt 01 starten",
@@ -299,8 +299,8 @@
         "stage": "Direktes Colombo-Team",
         "pill": "Antwort in ~15 Min.",
         "title": "Unverbindlich per WhatsApp senden",
-        "desc": "Keine starren Zahlungsformulare — senden Sie Ihre Wunschroute direkt an unsere lokalen Reiseberater.",
-        "footerNote": "Ein Klick sendet Ihre Zusammenfassung — ganz ohne Formularstress."
+        "desc": "Keine starren Zahlungsformulare - senden Sie Ihre Wunschroute direkt an unsere lokalen Reiseberater.",
+        "footerNote": "Ein Klick sendet Ihre Zusammenfassung - ganz ohne Formularstress."
       },
       "s3": {
         "short": "Bestätigt",
@@ -380,7 +380,7 @@
     "chatWhatsApp": "Direkt per WhatsApp schreiben",
     "chatTelegram": "Direkt per Telegram schreiben",
     "formTitle": "Kurze Nachricht senden",
-    "formSubtitle": "Teilen Sie uns Ihren Reisezeitraum oder Ihre Wünsche mit — wir senden passende Vorschläge.",
+    "formSubtitle": "Teilen Sie uns Ihren Reisezeitraum oder Ihre Wünsche mit - wir senden passende Vorschläge.",
     "topicLabel": "Wobei können wir helfen?",
     "topics": {
       "tour": "Privatrundreise",
@@ -401,7 +401,7 @@
     "modalMessage": "[DE] Ayubowan TrueWay Lanka! Ich habe eine Frage zum Thema {topic} in Sri Lanka."
   },
   "footer": {
-    "eyebrow": "Ayubowan — Willkommen",
+    "eyebrow": "Ayubowan - Willkommen",
     "headline1": "Planen wir",
     "headline2": "etwas",
     "headline3": "Unvergessliches.",
@@ -825,7 +825,7 @@
       "colombo": {
         "name": "Colombo",
         "tagline": "Ankunft & Küstenmetropole",
-        "description": "Lebendiges Tor zur Insel ab dem Flughafen Bandaranaike — mit kolonialer Architektur, Galle Face Promenade und moderner Küche.",
+        "description": "Lebendiges Tor zur Insel ab dem Flughafen Bandaranaike - mit kolonialer Architektur, Galle Face Promenade und moderner Küche.",
         "h1": "VIP-Flughafenabholung",
         "h2": "Galle Face Green",
         "h3": "Gangaramaya Tempel",
@@ -944,7 +944,7 @@
       "p3Title": "Transparente Komplettpreise",
       "p3Desc": "Sofortige Anzeige in EUR, USD oder LKR inkl. Chauffeur, Kraftstoff, Maut und Fahrerunterkunft.",
       "p4Title": "Persönliche Bestätigung",
-      "p4Desc": "Keine Kreditkarte vorab — stimmen Sie Ihre Termine direkt mit unserem Team in Colombo ab."
+      "p4Desc": "Keine Kreditkarte vorab - stimmen Sie Ihre Termine direkt mit unserem Team in Colombo ab."
     },
     "faq": {
       "eyebrow": "Gut zu wissen",
@@ -954,7 +954,7 @@
       "q2": "Kann ich meine Hotels selbst buchen und nur Fahrer und Fahrzeug mieten?",
       "a2": "Ja. Wählen Sie im Reiseplaner einfach eigene Hotels und zahlen Sie ausschließlich für Privatfahrzeug, Chauffeur und gewünschte Ausflüge.",
       "q3": "Muss ich sofort online bezahlen?",
-      "a3": "Nein. Senden Sie Ihre Wunschroute per WhatsApp oder Telegram an unser Team in Colombo — wir prüfen erst die Verfügbarkeit und klären alles persönlich.",
+      "a3": "Nein. Senden Sie Ihre Wunschroute per WhatsApp oder Telegram an unser Team in Colombo - wir prüfen erst die Verfügbarkeit und klären alles persönlich.",
       "q4": "Ist die Abholung am Flughafen möglich?",
       "a4": "Jede Rundreise kann direkt am Flughafen Bandaranaike (BIA) oder an Ihrem Hotel in Colombo bzw. Negombo starten."
     },
@@ -980,7 +980,7 @@
     "eyebrow": "Interaktiver Privatrundreise-Planer",
     "headingLead": "Individuelle",
     "headingAccent": "Sri-Lanka-Reise planen",
-    "subtitle": "Wählen Sie Stopps, Daten, Privatfahrzeug und Hotels — sehen Sie transparente Live-Preise und teilen Sie Ihren Entwurf vor der Bestätigung mit Freunden.",
+    "subtitle": "Wählen Sie Stopps, Daten, Privatfahrzeug und Hotels - sehen Sie transparente Live-Preise und teilen Sie Ihren Entwurf vor der Bestätigung mit Freunden.",
     "browsePackages": "Fertige Pakete ansehen",
     "openMap": "Inselkarte öffnen",
     "prefillFromPackage": "Geladen aus Paket: {title}",
@@ -998,7 +998,7 @@
       "badge": "Geteilter Reiseplan",
       "sharedBy": "{name} hat eine Sri-Lanka-Reise mit Ihnen geteilt",
       "sharedAnon": "Ein Freund hat eine Sri-Lanka-Reise mit Ihnen geteilt",
-      "editedNotice": "Sie haben diesen Plan angepasst — senden Sie Ihre aktualisierte Version zurück an die Gruppe.",
+      "editedNotice": "Sie haben diesen Plan angepasst - senden Sie Ihre aktualisierte Version zurück an die Gruppe.",
       "reviewHint": "Prüfen Sie Route, Fahrzeug und Preis pro Person. Sie können alles frei anpassen und einen neuen Link zurücksenden.",
       "shareUpdated": "Änderungen teilen",
       "shareAgain": "Link teilen",
@@ -1022,7 +1022,7 @@
     },
     "step2": {
       "title": "Reisedaten & Reisende",
-      "subtitle": "Legen Sie Zeitraum und Gruppengröße fest — Fahrzeugkapazität und Preis pro Person aktualisieren sich live.",
+      "subtitle": "Legen Sie Zeitraum und Gruppengröße fest - Fahrzeugkapazität und Preis pro Person aktualisieren sich live.",
       "startDate": "Startdatum",
       "endDate": "Enddatum",
       "quickNights": "Schnellwahl",
@@ -1079,7 +1079,7 @@
       "addons": "Erlebnisse & Extras",
       "estimatedTotal": "Geschätzter Gesamtpreis",
       "perPerson": "ca. {price} / Person ({count} Reisende)",
-      "disclaimer": "Transparenter Richtpreis — endgültige Bestätigung direkt über unser Team in Colombo ohne Vorkasse.",
+      "disclaimer": "Transparenter Richtpreis - endgültige Bestätigung direkt über unser Team in Colombo ohne Vorkasse.",
       "confirmWhatsApp": "Per WhatsApp bestätigen",
       "confirmTelegram": "Per Telegram bestätigen",
       "shareWithFriends": "Mit Freunden teilen",
@@ -1093,7 +1093,7 @@
     "shareModal": {
       "eyebrow": "Gemeinsam abstimmen",
       "title": "Individuelle Reise teilen",
-      "subtitle": "Senden Sie einen Live-Link an Freunde oder Familie — jeder sieht Route, Preis pro Person und kann direkt Änderungen vorschlagen.",
+      "subtitle": "Senden Sie einen Live-Link an Freunde oder Familie - jeder sieht Route, Preis pro Person und kann direkt Änderungen vorschlagen.",
       "tripNameLabel": "Reisetitel (optional)",
       "tripNamePlaceholder": "z. B. Sri Lanka Dezember 2026",
       "senderNameLabel": "Ihr Name (optional)",
@@ -1180,7 +1180,7 @@
     "eyebrow": "Selbstfahrer-Verleih",
     "headingLead": "Roller & Tuk-Tuk",
     "headingAccent": "direkt mieten",
-    "subtitle": "Prüfen Sie Live-Verfügbarkeit in Colombo, Galle, Mirissa, Ella und Kandy — inklusive sauberer Helme, Versicherung, Genehmigungshilfe und fairer Festpreise.",
+    "subtitle": "Prüfen Sie Live-Verfügbarkeit in Colombo, Galle, Mirissa, Ella und Kandy - inklusive sauberer Helme, Versicherung, Genehmigungshilfe und fairer Festpreise.",
     "inspectFleet": "In 3D-Flotte ansehen",
     "heroStats": {
       "hubsValue": "5 Standorte",
@@ -1270,7 +1270,7 @@
     "eyebrow": "Aktives Sri Lanka · Private Expeditionen",
     "headingLead": "Flüsse, Gipfel &",
     "headingAccent": "wilde Inselpfade",
-    "subtitle": "Wildwasser-Stromschnellen Grad II–III am Kelani River in Kitulgala, nebelverhangene Wasserfall-Wanderungen und UNESCO-Bergkämme — stets mit zertifizierten lokalen Guides und privatem A/C-Fahrzeug am Zielpunkt.",
+    "subtitle": "Wildwasser-Stromschnellen Grad II–III am Kelani River in Kitulgala, nebelverhangene Wasserfall-Wanderungen und UNESCO-Bergkämme - stets mit zertifizierten lokalen Guides und privatem A/C-Fahrzeug am Zielpunkt.",
     "primaryCta": "Touren entdecken",
     "secondaryCta": "Abenteuer-Route planen",
     "heroCard": {
@@ -1315,7 +1315,7 @@
     "planner": {
       "eyebrow": "Individueller Abenteuertag",
       "heading": "Ausgewählte Aktivitäten ({count})",
-      "subtitle": "Kombinieren Sie morgendliches Rafting mit Canyoning oder einer Wasserfall-Wanderung — Ihr privater Chauffeur verwahrt trockene Kleidung und Gepäck.",
+      "subtitle": "Kombinieren Sie morgendliches Rafting mit Canyoning oder einer Wasserfall-Wanderung - Ihr privater Chauffeur verwahrt trockene Kleidung und Gepäck.",
       "travelersLabel": "Reisende",
       "pickupLabel": "Abholort",
       "estimatedTotal": "Richtpreis Aktivitäten",
@@ -1327,10 +1327,10 @@
     "dualSpotlight": {
       "eyebrow": "Zwei Welten der Insel",
       "heading": "Von Regenwald-Stromschnellen zu Nebelwald-Wasserfällen",
-      "subtitle": "Nur zwei Fahrstunden trennen Sri Lankas Wildwasser-Schluchten von 1.500 Meter hohen Bergkämmen — perfekt für eine abwechslungsreiche Rundreise.",
+      "subtitle": "Nur zwei Fahrstunden trennen Sri Lankas Wildwasser-Schluchten von 1.500 Meter hohen Bergkämmen - perfekt für eine abwechslungsreiche Rundreise.",
       "waterTag": "01 · Kelani-Flussschlucht",
       "waterTitle": "Kitulgala Wildwasser-Rafting & Canyoning",
-      "waterBody": "Gespeist von Hochlandflüssen bietet Kitulgala spritzige Stromschnellen der Klassen II–III mitten im Regenwald — ideal für Einsteiger wie erfahrene Paddler.",
+      "waterBody": "Gespeist von Hochlandflüssen bietet Kitulgala spritzige Stromschnellen der Klassen II–III mitten im Regenwald - ideal für Einsteiger wie erfahrene Paddler.",
       "waterPoint1": "Geprüfte Helme, Schwimmwesten & selbstlenzende Boote",
       "waterPoint2": "Sicherheits-Kajak-Begleitung und Umkleiden direkt am Fluss",
       "waterPoint3": "Perfekter Zwischenstopp zwischen Colombo, Kandy und Nuwara Eliya",
@@ -1356,7 +1356,7 @@
     "safety": {
       "eyebrow": "Sicher & durchdacht",
       "heading": "Ausrüstung, Sicherheit & Privattransfer inklusive",
-      "subtitle": "Sie genießen Fluss und Pfad — unser Team in Colombo koordiniert Genehmigungen, Dry-Bags und Timing.",
+      "subtitle": "Sie genießen Fluss und Pfad - unser Team in Colombo koordiniert Genehmigungen, Dry-Bags und Timing.",
       "p1Title": "Zertifizierte Fluss- & Bergführer",
       "p1Desc": "IRF-geschulte Guides in Kitulgala und lizenzierte Naturführer im Hochland prüfen Pegel und Wetter vor jedem Start.",
       "p2Title": "Geprüfte Ausrüstung & Dry-Bags",
@@ -1374,7 +1374,7 @@
       "q2": "Wo bleiben Koffer und Wertsachen während der Tour?",
       "a2": "Ihr Gepäck bleibt sicher verschlossen im klimatisierten TrueWay-Fahrzeug bei Ihrem Chauffeur am Zielpunkt. Zusätzlich stehen wasserdichte Dry-Bags bereit.",
       "q3": "Lässt sich Kitulgala-Rafting auf dem Weg nach Kandy oder Ella einbauen?",
-      "a3": "Ja — Kitulgala liegt direkt an der landschaftlich schönen Verbindung zwischen Colombo/Flughafen und dem Hochland. Vormittags raften, mittags am Fluss essen und nachmittags entspannt in den Bergen ankommen.",
+      "a3": "Ja - Kitulgala liegt direkt an der landschaftlich schönen Verbindung zwischen Colombo/Flughafen und dem Hochland. Vormittags raften, mittags am Fluss essen und nachmittags entspannt in den Bergen ankommen.",
       "q4": "Ab welchem Alter sind Wanderungen und Canyoning geeignet?",
       "a4": "Unsere Wasserfall-Wanderung ist ab 8 Jahren geeignet, Rafting ab 10 Jahren, Canyoning ab 12 Jahren (jeder Sprung kann umgangen werden) und die 14-km-Knuckles-Tour ab 14 Jahren."
     },

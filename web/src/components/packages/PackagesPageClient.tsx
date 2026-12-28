@@ -7,12 +7,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import {
   DESTINATIONS,
   type CurrencyCode,
   type VibeId,
 } from "@/data/destinations";
-import { PACKAGES, VIBES, type TravelPackage } from "@/data/packages";
+import { VIBES, type TravelPackage } from "@/data/packages";
 import { PackageCard } from "@/components/packages/PackageCard";
 import { PackageDetailDrawer } from "@/components/packages/PackageDetailDrawer";
 import { PackageCompareModal } from "@/components/packages/PackageCompareModal";
@@ -73,6 +74,7 @@ export function PackagesPageClient() {
   const initialStop = searchParams.get("stop");
 
   const { currency, setCurrency, formatPrice, openConversionModal } = useAppState();
+  const { packages, destinations } = useCatalog();
 
   const [selectedVibe, setSelectedVibe] = useState<VibeId | "all">(
     initialVibe && VIBES.some((v) => v.id === initialVibe) ? initialVibe : "all",
@@ -94,22 +96,22 @@ export function PackagesPageClient() {
 
   const vibeCounts = useMemo(() => {
     const counts: Record<VibeId | "all", number> = {
-      all: PACKAGES.length,
+      all: packages.length,
       beach: 0,
       hill: 0,
       wildlife: 0,
       family: 0,
     };
-    for (const pkg of PACKAGES) {
+    for (const pkg of packages) {
       counts[pkg.vibe] += 1;
     }
     return counts;
-  }, []);
+  }, [packages]);
 
   const filteredPackages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const matched = PACKAGES.filter((pkg) => {
+    const matched = packages.filter((pkg) => {
       if (selectedVibe !== "all" && pkg.vibe !== selectedVibe) return false;
       if (selectedStop !== "all" && !pkg.stops.includes(selectedStop)) return false;
       if (specialOnly && !pkg.isSpecialOffer) return false;
@@ -122,7 +124,7 @@ export function PackagesPageClient() {
       if (q) {
         const stopText = pkg.stops
           .map((id) => {
-            const d = DESTINATIONS.find((dest) => dest.id === id);
+            const d = destinations.find((dest) => dest.id === id);
             return d ? `${d.name} ${d.landmark} ${d.region} ${d.keywords.join(" ")}` : id;
           })
           .join(" ");
@@ -152,14 +154,14 @@ export function PackagesPageClient() {
       const scoreB = (b.featured ? 2 : 0) + (b.isSpecialOffer ? 1 : 0);
       return scoreB - scoreA;
     });
-  }, [selectedVibe, selectedStop, durationFilter, specialOnly, searchQuery, sortBy]);
+  }, [packages, destinations, selectedVibe, selectedStop, durationFilter, specialOnly, searchQuery, sortBy]);
 
   const comparePackages = useMemo(
     () =>
       compareIds
-        .map((id) => PACKAGES.find((p) => p.id === id))
+        .map((id) => packages.find((p) => p.id === id))
         .filter((p): p is TravelPackage => Boolean(p)),
-    [compareIds],
+    [compareIds, packages],
   );
 
   const hasActiveFilters =
@@ -190,7 +192,7 @@ export function PackagesPageClient() {
 
   const handleEnquirePackage = (pkg: TravelPackage) => {
     const route = pkg.stops
-      .map((id) => DESTINATIONS.find((d) => d.id === id)?.name ?? id)
+      .map((id) => destinations.find((d) => d.id === id)?.name ?? id)
       .join(" → ");
     const priceLabel = formatPrice(pkg.startingLkr);
 
@@ -232,7 +234,7 @@ export function PackagesPageClient() {
 
   const selectedStopName =
     selectedStop !== "all"
-      ? DESTINATIONS.find((d) => d.id === selectedStop)?.name ?? selectedStop
+      ? destinations.find((d) => d.id === selectedStop)?.name ?? selectedStop
       : "";
 
   const flexibilityItems = [
@@ -408,7 +410,7 @@ export function PackagesPageClient() {
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-[400px] shrink-0">
               <div className="rounded-2xl bg-[#15382A]/85 backdrop-blur-md border border-[#EFE6D5]/14 px-3.5 py-3.5 flex flex-col justify-center">
                 <span className="font-display font-bold text-base sm:text-lg text-[#E09F3E] tabular-nums leading-tight">
-                  {t("heroStats.routesValue", { count: PACKAGES.length })}
+                  {t("heroStats.routesValue", { count: packages.length })}
                 </span>
                 <span className="mt-1 text-[11px] text-[#C8D3CD] leading-snug">
                   {t("heroStats.routesLabel")}
@@ -595,7 +597,7 @@ export function PackagesPageClient() {
                 className="appearance-none rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] pl-3.5 pr-8 py-2 text-xs font-semibold text-[#0D261C] focus:outline-none focus:border-[#0D261C] transition-colors cursor-pointer"
               >
                 <option value="all">{t("allDestinations")}</option>
-                {DESTINATIONS.filter((d) => d.id !== "colombo").map((dest) => (
+                {destinations.filter((d) => d.id !== "colombo").map((dest) => (
                   <option key={dest.id} value={dest.id}>
                     {dest.name}
                   </option>

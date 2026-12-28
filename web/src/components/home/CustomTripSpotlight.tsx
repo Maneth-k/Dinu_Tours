@@ -433,7 +433,7 @@ export function CustomTripSpotlight() {
               );
             })}
 
-            {/* Editorial Directional Evergreen Scrim — Keeps Left Copy Crisp & Right Scenery Rich */}
+            {/* Editorial Directional Evergreen Scrim - Keeps Left Copy Crisp & Right Scenery Rich */}
             <div
               className="absolute inset-0"
               style={{

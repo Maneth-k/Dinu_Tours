@@ -8,16 +8,13 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { CurrencyCode } from "@/data/destinations";
 import {
-  ADVENTURE_PICKUP_HUBS,
-  ADVENTURE_SEASON_MATRIX,
-  ADVENTURES,
   MONTH_LABELS,
   type AdventureCategory,
   type AdventureDifficulty,
   type AdventureExperience,
-  type AdventurePickupHub,
 } from "@/data/adventures";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import { AdventureDetailDrawer } from "@/components/adventure/AdventureDetailDrawer";
 import {
   ArrowRightIcon,
@@ -151,6 +148,7 @@ export function AdventurePageClient() {
       : "all";
 
   const { currency, setCurrency, formatPrice, openConversionModal } = useAppState();
+  const { adventures, adventureSeasons, adventurePickupHubs } = useCatalog();
   const isRussian = locale === "ru";
 
   const [selectedCategory, setSelectedCategory] = useState<AdventureCategory | "all">(
@@ -161,39 +159,39 @@ export function AdventurePageClient() {
   >(initialDifficulty);
   const [selectedDayIds, setSelectedDayIds] = useState<string[]>([]);
   const [travelers, setTravelers] = useState<number>(2);
-  const [pickupHub, setPickupHub] = useState<AdventurePickupHub>("Colombo / BIA");
+  const [pickupHub, setPickupHub] = useState<string>("Colombo / BIA");
   const [activeAdventureId, setActiveAdventureId] = useState<string | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<AdventureCategory | "all", number> = {
-      all: ADVENTURES.length,
+      all: adventures.length,
       water: 0,
       hiking: 0,
       canyoning: 0,
     };
-    for (const adv of ADVENTURES) {
+    for (const adv of adventures) {
       counts[adv.category] += 1;
     }
     return counts;
-  }, []);
+  }, [adventures]);
 
   const filteredAdventures = useMemo(() => {
-    return ADVENTURES.filter((adv) => {
+    return adventures.filter((adv) => {
       if (selectedCategory !== "all" && adv.category !== selectedCategory) return false;
       if (selectedDifficulty !== "all" && adv.difficulty !== selectedDifficulty) {
         return false;
       }
       return true;
     });
-  }, [selectedCategory, selectedDifficulty]);
+  }, [adventures, selectedCategory, selectedDifficulty]);
 
   const selectedDayAdventures = useMemo(
     () =>
       selectedDayIds
-        .map((id) => ADVENTURES.find((adv) => adv.id === id))
+        .map((id) => adventures.find((adv) => adv.id === id))
         .filter((adv): adv is AdventureExperience => Boolean(adv)),
-    [selectedDayIds],
+    [selectedDayIds, adventures],
   );
 
   const bundleTotalLkr = useMemo(
@@ -204,8 +202,8 @@ export function AdventurePageClient() {
   );
 
   const activeAdventure = useMemo(
-    () => ADVENTURES.find((adv) => adv.id === activeAdventureId) ?? null,
-    [activeAdventureId],
+    () => adventures.find((adv) => adv.id === activeAdventureId) ?? null,
+    [activeAdventureId, adventures],
   );
 
   const hasActiveFilters = selectedCategory !== "all" || selectedDifficulty !== "all";
@@ -361,7 +359,7 @@ export function AdventurePageClient() {
     { q: t("faq.q4"), a: t("faq.a4") },
   ];
 
-  const heroRafting = ADVENTURES[0];
+  const heroRafting = adventures[0];
 
   return (
     <main className="flex-1 w-full pb-12">
@@ -639,7 +637,7 @@ export function AdventurePageClient() {
                   <span>
                     {t("filters.showing", {
                       count: filteredAdventures.length,
-                      total: ADVENTURES.length,
+                      total: adventures.length,
                     })}
                   </span>
                   {hasActiveFilters && (
@@ -749,10 +747,10 @@ export function AdventurePageClient() {
                   <select
                     id="adventure-pickup-hub"
                     value={pickupHub}
-                    onChange={(e) => setPickupHub(e.target.value as AdventurePickupHub)}
+                    onChange={(e) => setPickupHub(e.target.value)}
                     className="rounded-full bg-[#15382A] border border-[#EFE6D5]/20 px-3.5 py-1.5 text-xs font-semibold text-[#F7F1E5] focus:outline-none focus:border-[#E09F3E] cursor-pointer"
                   >
-                    {ADVENTURE_PICKUP_HUBS.map((hub) => (
+                    {adventurePickupHubs.map((hub) => (
                       <option key={hub} value={hub} className="bg-[#0D261C] text-[#F7F1E5]">
                         {hub}
                       </option>
@@ -1143,7 +1141,7 @@ export function AdventurePageClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFE6D5]">
-                {ADVENTURE_SEASON_MATRIX.map((row) => (
+                {adventureSeasons.map((row) => (
                   <tr key={row.id} className="align-middle">
                     <td className="py-4 pr-4">
                       <span className="block text-sm font-bold text-[#0D261C]">

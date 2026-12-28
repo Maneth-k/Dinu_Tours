@@ -221,6 +221,13 @@ export function calculateTripQuote(input: {
   stayTier: StayTier;
   partnerHotelId?: string;
   enabledAddonIds: string[];
+  overrides?: {
+    presets?: typeof ROUTE_PRESETS;
+    vehicles?: typeof BUILDER_VEHICLES;
+    hotels?: typeof PARTNER_HOTELS;
+    addons?: typeof BUILDER_ADDONS;
+    stayTierRates?: Record<StayTier, number>;
+  };
 }): TripQuoteBreakdown {
   const s = new Date(input.startDate);
   const e = new Date(input.endDate);
@@ -230,30 +237,40 @@ export function calculateTripQuote(input: {
 
   const totalTravelers = Math.max(1, input.adults + input.children);
 
+  const presetsList = input.overrides?.presets ?? ROUTE_PRESETS;
+  const vehiclesList = input.overrides?.vehicles ?? BUILDER_VEHICLES;
+  const hotelsList = input.overrides?.hotels ?? PARTNER_HOTELS;
+  const addonsList = input.overrides?.addons ?? BUILDER_ADDONS;
+  const tierRates = input.overrides?.stayTierRates;
+
   let distanceKm = calculateRouteDistanceKm(input.stops);
   if (input.routeMode === "fixed" && input.selectedPresetId) {
-    const preset = ROUTE_PRESETS.find((r) => r.id === input.selectedPresetId);
+    const preset = presetsList.find((r) => r.id === input.selectedPresetId);
     if (preset) distanceKm = preset.distanceKm;
   }
 
   const selectedVehicle =
-    BUILDER_VEHICLES.find((v) => v.id === input.vehicleId) ?? BUILDER_VEHICLES[1];
+    vehiclesList.find((v) => v.id === input.vehicleId) ?? vehiclesList[1] ?? BUILDER_VEHICLES[1];
   const selectedHotel =
-    PARTNER_HOTELS.find((h) => h.id === input.partnerHotelId) ?? PARTNER_HOTELS[0];
+    hotelsList.find((h) => h.id === input.partnerHotelId) ?? hotelsList[0] ?? PARTNER_HOTELS[0];
 
   const vehicleSubtotal = selectedVehicle.dailyRateLkr * nights;
+
+  const curatedNightly = tierRates
+    ? tierRates[input.stayTier]
+    : TIER_NIGHTLY_LKR[input.stayTier].rate;
 
   const stayNightly =
     input.stayMode === "byo"
       ? 0
       : input.stayMode === "partner"
         ? selectedHotel.nightlyLkr
-        : TIER_NIGHTLY_LKR[input.stayTier].rate;
+        : curatedNightly;
 
   const staySubtotal = stayNightly * nights;
-  const byoSavingsLkr = TIER_NIGHTLY_LKR[input.stayTier].rate * nights;
+  const byoSavingsLkr = curatedNightly * nights;
 
-  const addonsSubtotal = BUILDER_ADDONS.reduce(
+  const addonsSubtotal = addonsList.reduce(
     (sum, addon) => (input.enabledAddonIds.includes(addon.id) ? sum + addon.priceLkr : sum),
     0,
   );

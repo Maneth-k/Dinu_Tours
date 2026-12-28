@@ -8,10 +8,9 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { CurrencyCode } from "@/data/destinations";
 import { useAppState } from "@/context/AppStateContext";
+import { useCatalog } from "@/context/CatalogContext";
 import {
   isVehicleAvailable,
-  RENTAL_INVENTORY,
-  RENTAL_LOCATIONS,
   type RentalVehicle,
   type RentalVehicleType,
 } from "@/data/rentals";
@@ -45,6 +44,7 @@ export function RentalsPageClient() {
     initialType === "scooter" || initialType === "tuk" ? initialType : "all";
 
   const { currency, setCurrency, formatPrice, openConversionModal } = useAppState();
+  const { rentalInventory, rentalLocations } = useCatalog();
   const isRussian = locale === "ru";
 
   const [pickupDate, setPickupDate] = useState("2026-12-15");
@@ -64,13 +64,13 @@ export function RentalsPageClient() {
   }, [pickupDate, returnDate]);
 
   const evaluatedVehicles = useMemo(() => {
-    return RENTAL_INVENTORY.filter(
+    return rentalInventory.filter(
       (v) => vehicleType === "all" || v.type === vehicleType,
     ).map((vehicle) => ({
       vehicle,
       status: isVehicleAvailable(vehicle, pickupDate, returnDate, location),
     }));
-  }, [vehicleType, pickupDate, returnDate, location]);
+  }, [rentalInventory, vehicleType, pickupDate, returnDate, location]);
 
   const availableCount = useMemo(
     () => evaluatedVehicles.filter((item) => item.status.available).length,
@@ -87,8 +87,8 @@ export function RentalsPageClient() {
   }, [evaluatedVehicles, availableOnly]);
 
   const selectedVehicle: RentalVehicle | null = useMemo(
-    () => RENTAL_INVENTORY.find((v) => v.id === selectedVehicleId) ?? null,
-    [selectedVehicleId],
+    () => rentalInventory.find((v) => v.id === selectedVehicleId) ?? null,
+    [rentalInventory, selectedVehicleId],
   );
 
   const handleReserve = (vehicle: RentalVehicle) => {
@@ -381,7 +381,7 @@ export function RentalsPageClient() {
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full rounded-xl border border-[#D4C4A8] bg-[#F7F1E5]/45 px-3 py-2 text-xs font-semibold text-[#0D261C] focus:outline-none focus:border-[#0D261C] focus:bg-[#FFFDFC] cursor-pointer"
                   >
-                    {RENTAL_LOCATIONS.map((loc) => (
+                    {rentalLocations.map((loc) => (
                       <option key={loc} value={loc}>
                         {loc}
                       </option>

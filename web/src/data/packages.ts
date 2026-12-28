@@ -158,7 +158,7 @@ export const PACKAGES: TravelPackage[] = [
     stops: ["colombo", "kandy", "nuwara-eliya", "ella"],
     presetId: "misty-ella",
     summary:
-      "Tea plantations, waterfalls, and Ella Ridge views — bring your own hotel or pick curated stays along the scenic train route.",
+      "Tea plantations, waterfalls, and Ella Ridge views - bring your own hotel or pick curated stays along the scenic train route.",
     image: "/imgs/hendrik-cornelissen-jpTT_SAU034-unsplash.jpg",
     imageAlt: "Iconic blue highland train crossing the Nine Arch Bridge in Ella",
     imageClass: "object-center",

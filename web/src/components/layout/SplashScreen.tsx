@@ -375,7 +375,7 @@ export function SplashScreen() {
           />
         </g>
 
-        {/* Crisp Cream Letter Outline Stroke — scales smoothly toward the screen in lockstep with the hollow mask */}
+        {/* Crisp Cream Letter Outline Stroke - scales smoothly toward the screen in lockstep with the hollow mask */}
         <g
           style={{
             ...portalTransformStyle,
@@ -508,7 +508,7 @@ export function SplashScreen() {
         </div>
       </header>
 
-      {/* 2A. EYEBROW PILL — Positioned cleanly above the SVG Title */}
+      {/* 2A. EYEBROW PILL - Positioned cleanly above the SVG Title */}
       <div
         className={`absolute inset-x-0 z-20 flex justify-center px-4 transition-all duration-500 ${
           zoomingOut ? "opacity-0 -translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
@@ -524,7 +524,7 @@ export function SplashScreen() {
         </div>
       </div>
 
-      {/* 2B. DESTINATION TICKER + SOUND PROMPT — Positioned cleanly below the SVG Title */}
+      {/* 2B. DESTINATION TICKER + SOUND PROMPT - Positioned cleanly below the SVG Title */}
       <div
         className={`absolute inset-x-0 z-20 flex flex-col items-center gap-3 px-4 transition-all duration-500 ${
           zoomingOut ? "opacity-0 translate-y-4" : entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
