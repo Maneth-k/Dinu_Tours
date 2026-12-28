@@ -11,6 +11,7 @@ import { LanguageSuggestionBanner } from "@/components/layout/LanguageSuggestion
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFabAndModal } from "@/components/layout/WhatsAppFabAndModal";
 import { SplashScreen } from "@/components/layout/SplashScreen";
+import { Analytics } from "@vercel/analytics/next";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -112,6 +113,7 @@ export default async function LocaleLayout({
             <WhatsAppFabAndModal />
           </AppStateProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

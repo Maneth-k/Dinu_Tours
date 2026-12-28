@@ -99,26 +99,26 @@ export function Navbar() {
                 : "opacity-0 -translate-y-3 pointer-events-none"
             }`
           : "sticky top-0 z-40"
-      } pointer-events-none flex flex-col items-center px-4`}
+      } pointer-events-none flex flex-col items-center px-3 sm:px-4`}
     >
       {/* Motion Shell: Docked at top -> Floating pill with all-side margins on scroll */}
       <div
         data-scrolled={isScrolled ? "true" : "false"}
         className="tw-navbar-shell flex flex-col items-center"
       >
-        <div className="tw-navbar-surface pointer-events-auto w-full flex items-center justify-between gap-4 px-5 sm:px-7 py-2.5 text-[#15382A]">
+        <div className="tw-navbar-surface pointer-events-auto w-full flex items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-7 py-2 sm:py-2.5 text-[#15382A]">
           {/* TrueWay Lanka Brand Emblem & Name */}
-          <Link href="/" className="inline-flex items-center gap-3 shrink-0 group">
+          <Link href="/" className="inline-flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
             <BrandLogo
-              className="w-10 h-10 ring-1 ring-[#D4C4A8] shadow-sm"
-              sizes="40px"
+              className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 ring-1 ring-[#D4C4A8] shadow-sm"
+              sizes="(max-width: 639px) 36px, 40px"
               priority
             />
-            <span className="leading-tight">
-              <span className="block font-display font-bold text-sm text-[#15382A] tracking-wide whitespace-nowrap">
+            <span className="leading-tight min-w-0">
+              <span className="block font-display font-bold text-[13px] sm:text-sm text-[#15382A] tracking-wide whitespace-nowrap">
                 TrueWay Lanka
               </span>
-              <span className="block text-[10px] font-medium tracking-widest text-[#465C50] uppercase whitespace-nowrap">
+              <span className="block text-[9px] sm:text-[10px] font-medium tracking-wider sm:tracking-widest text-[#465C50] uppercase truncate">
                 {t("brandSubtitle")}
               </span>
             </span>
@@ -146,7 +146,7 @@ export function Navbar() {
           </nav>
 
           {/* Right: Native-Name Language Switcher + Mobile Menu Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Desktop / Tablet Language Dropdown (Native names, no country flags) */}
             <div ref={langMenuRef} className="relative">
               <button
@@ -155,10 +155,11 @@ export function Navbar() {
                 aria-haspopup="listbox"
                 aria-expanded={langMenuOpen}
                 aria-label={t("languageLabel")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] px-3 py-1.5 text-xs font-semibold text-[#15382A] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#D4C4A8] bg-[#FFFDFC] hover:border-[#0D261C] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#15382A] transition-colors cursor-pointer"
               >
-                <GlobeIcon className="w-3.5 h-3.5 text-[#A0762A]" />
-                <span>{LOCALE_METADATA[locale].nativeName}</span>
+                <GlobeIcon className="w-3.5 h-3.5 text-[#A0762A] shrink-0" />
+                <span className="sm:hidden">{LOCALE_METADATA[locale].shortCode}</span>
+                <span className="hidden sm:inline">{LOCALE_METADATA[locale].nativeName}</span>
                 <svg
                   className={`w-3 h-3 text-[#465C50] transition-transform duration-200 ${
                     langMenuOpen ? "rotate-180" : ""
